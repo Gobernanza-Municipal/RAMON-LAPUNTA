@@ -1,0 +1,25 @@
+{
+  "name": "ramon-garay-lapunta-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portal oficial de gestión municipal Ramón Ricardo Garay León — Distrito de La Punta (2023–2026). Cuidamos La Punta, cerca de ti.",
+  "author": "Ricardo Alonso Rodriguez Malaver (DNI: 74909613)",
+  "homepage": "https://github.com/ROMA147258",
+  "workspaces": [
+    "packages/*",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=backend run dev",
+    "dev:web": "npm --workspace=frontend run dev",
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "build": "npm --workspace=frontend run build",
+    "test": "vitest run",
+    "lint": "eslint packages/shared/src backend/src frontend/src"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "vitest": "^3.0.7"
+  }
+}

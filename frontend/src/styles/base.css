@@ -1,0 +1,324 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+html {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Indicador de progreso de lectura nativo CSS Scroll-Driven */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, var(--color-sea-turquoise), var(--color-gold-accent), #38bdf8);
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes growOceanProgress {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .scroll-progress-bar {
+    animation: growOceanProgress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* Reglas obligatorias de <dialog> nativo */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(92vw, 48rem);
+  max-height: 90dvh;
+}
+
+dialog::backdrop {
+  background: rgba(4, 33, 60, 0.76);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), overlay 0.28s ease, display 0.28s ease;
+    transition-behavior: allow-discrete;
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.95);
+    }
+  }
+}
+
+/* Olas GPU-composited en 3 capas de profundidad */
+@keyframes seaWaveBack {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(-2.8%, 2px, 0);
+  }
+}
+
+@keyframes seaWaveMid {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(2.4%, -2px, 0);
+  }
+}
+
+@keyframes seaWaveFront {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(-1.8%, 0, 0);
+  }
+}
+
+.ocean-wave-back {
+  will-change: transform;
+  animation: seaWaveBack 14s ease-in-out infinite;
+}
+
+.ocean-wave-mid {
+  will-change: transform;
+  animation: seaWaveMid 10s ease-in-out infinite;
+}
+
+.ocean-wave-front {
+  will-change: transform;
+  animation: seaWaveFront 7.5s ease-in-out infinite;
+}
+
+/* Scroll-Reveal GPU (exclusivamente transform + opacity) */
+.reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up {
+  transform: translate3d(0, 28px, 0);
+}
+
+.reveal-left {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(28px, 0, 0);
+}
+
+.reveal-scale {
+  transform: scale(0.94) translate3d(0, 12px, 0);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Animación de entrada de panel/pestaña */
+@keyframes coastalPanelEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-panel-enter {
+  animation: coastalPanelEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Pulso sonar marino para pines activos en mapas */
+@keyframes oceanPulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.map-pin-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid #F5B800;
+  animation: oceanPulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+/* Flotación suave costera */
+@keyframes gentleFloat {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.coastal-float {
+  animation: gentleFloat 5.5s ease-in-out infinite;
+}
+
+/* Ken Burns sutil para fondos marítimos */
+@keyframes heroKenBurns {
+  0% { transform: scale(1.02) translate3d(0, 0, 0); }
+  50% { transform: scale(1.08) translate3d(-1%, -0.8%, 0); }
+  100% { transform: scale(1.02) translate3d(0, 0, 0); }
+}
+
+.hero-ken-burns {
+  will-change: transform;
+  animation: heroKenBurns 22s ease-in-out infinite;
+}
+
+/* Entrada escalonada para tarjetas al cambiar de pestaña */
+@keyframes cardStaggerIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.stagger-card {
+  animation: cardStaggerIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 85ms);
+}
+
+/* Ondas concéntricas del preloader y botón Play */
+@keyframes maritimeRipple {
+  0% { transform: scale(0.92); opacity: 0.8; }
+  75% { transform: scale(1.55); opacity: 0; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+.maritime-ripple::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid rgba(245, 184, 0, 0.75);
+  animation: maritimeRipple 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+/* Gradiente vivo para el banner de cierre */
+@keyframes coastalShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.coastal-shimmer {
+  background-size: 200% 200%;
+  animation: coastalShimmer 9s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ocean-wave-back,
+  .ocean-wave-mid,
+  .ocean-wave-front,
+  .animate-panel-enter,
+  .map-pin-pulse::before,
+  .coastal-float,
+  .hero-ken-burns,
+  .stagger-card,
+  .maritime-ripple::after,
+  .coastal-shimmer {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 720px;
+}
+
+.gpu-card {
+  contain: layout style;
+  transform: translateZ(0);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.25s ease;
+}
+
+.gpu-card:hover {
+  transform: translate3d(0, -5px, 0);
+  box-shadow: 0 22px 44px -18px rgba(4, 33, 60, 0.35);
+}
+
+.img-zoom {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.group:hover .img-zoom {
+  transform: scale(1.06);
+}

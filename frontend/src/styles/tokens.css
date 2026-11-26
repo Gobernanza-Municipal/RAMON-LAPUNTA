@@ -1,0 +1,16 @@
+:root {
+  /* Regla 60-30-10 Marítimo + Goberna La Punta */
+  --color-navy-deep: #04213C;
+  --color-navy-ocean: #073358;
+  --color-pacific-blue: #0D5E8C;
+  --color-sea-turquoise: #14B8C4;
+  --color-sea-foam: #E0F7FA;
+  --color-coastal-ivory: #FAF7F2;
+  --color-sand-soft: #F3ECE1;
+  --color-gold-accent: #F5B800;
+  --color-gold-hover: #E0A600;
+  --color-ink: #0B2239;
+  --color-ink-muted: #475569;
+  --radius-card: 1rem;
+  --shadow-coastal: 0 18px 40px -15px rgba(4, 33, 60, 0.25);
+}

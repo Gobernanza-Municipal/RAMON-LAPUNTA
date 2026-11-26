@@ -1,0 +1,87 @@
+/* Acordeón nativo <details> con animación ::details-content (modern-web-guidance/accordion.md) */
+.recon-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.recon-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .recon-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+.recon-accordion summary {
+  list-style: none;
+}
+
+.recon-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Carrusel nativo CSS Scroll Snap (modern-web-guidance/carousel.md) */
+.coastal-carousel-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: manipulation;
+}
+
+.coastal-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Accesibilidad visualmente oculta */
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Validación no intrusiva solo después de interacción (modern-web-guidance/forms.md) */
+.coastal-input:user-invalid {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15);
+}
+
+/* Microinteracción elástica Thumb-Zone */
+.touch-target {
+  min-width: 48px;
+  min-height: 48px;
+  transition: transform 0.16s ease, background-color 0.2s ease;
+}
+
+.touch-target:active {
+  transform: scale(0.96);
+}
+
+/* Pulso sonar en pines georreferenciados de Leaflet */
+.coastal-leaflet-pin {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.leaflet-pin-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid #F5B800;
+  animation: oceanPulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
