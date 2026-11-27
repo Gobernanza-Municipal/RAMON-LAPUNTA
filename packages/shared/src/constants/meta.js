@@ -6,6 +6,11 @@ export const MAYOR_PROFILE = {
   shortName: 'Ramón Garay',
   role: 'Alcalde distrital de La Punta',
   period: '2023–2026',
+  heroEyebrow: 'RAMÓN GARAY LEÓN / LA PUNTA 2023-2026',
+  heroHeadlineLine1: '¡LA PUNTA AVANZA',
+  heroHeadlineLine2: 'CON HECHOS!',
+  heroSubtext:
+    '4 años de obras, seguridad y bienestar que transformaron nuestro distrito de corazón. ¡Gracias por ser parte del cambio!',
   headline: 'Soy Ramón Garay: vecino antes que alcalde, y punteño de corazón.',
   subheadline:
     'Cuatro años sirviendo al distrito que me vio crecer, con la convicción de que las grandes transformaciones empiezan escuchando en la calle y cumpliendo en los hechos.',
@@ -40,38 +45,42 @@ export const MAYOR_PROFILE = {
   previewCards: [
     {
       id: 'obras',
-      icon: 'malecon',
-      title: 'Obras entregadas',
-      line1: 'Unión de Malecones',
-      line2: '366 metros de conexión',
-      subtitle: 'Unión de Malecones · 366 metros de conexión',
+      icon: 'briefcase',
+      metric: '+50',
+      inlineLabel: 'Obras',
+      line1: 'Entregadas',
+      title: '+50 Obras',
+      subtitle: 'Entregadas · Unión de Malecones',
       targetHref: '#impacto'
     },
     {
       id: 'vecinos',
-      icon: 'vecinos',
-      title: 'Vecinos beneficiados',
-      line1: 'Obras y servicios',
-      line2: 'para la comunidad',
-      subtitle: 'Obras y servicios para la comunidad',
+      icon: 'handUsers',
+      metric: '+15,000',
+      line1: 'Vecinos',
+      line2: 'Beneficiados',
+      title: '+15,000 Vecinos',
+      subtitle: 'Beneficiados en la comunidad',
       targetHref: '#cifras'
     },
     {
       id: 'reconocimiento',
-      icon: 'sello',
-      title: 'Reconocimiento de gestión',
-      line1: 'Sello Municipal Platinum',
-      line2: '2024 y 2025',
-      subtitle: 'Sello Municipal Platinum 2024 y 2025',
+      icon: 'award',
+      metric: '7',
+      line1: 'Reconocimientos',
+      line2: 'Nacionales',
+      title: '7 Reconocimientos',
+      subtitle: 'Nacionales · Sello Municipal Platinum',
       targetHref: '#reconocimientos'
     },
     {
       id: 'plan-verano',
-      icon: 'verano',
+      icon: 'sun',
+      metric: '',
+      line1: 'Plan Verano',
+      line2: '100% Exitoso',
       title: 'Plan Verano',
-      line1: 'Temporada 2026',
-      line2: 'Tránsito, vigilancia y salvataje',
-      subtitle: 'Temporada 2026 · Tránsito, vigilancia y salvataje',
+      subtitle: '100% Exitoso · Temporada 2026',
       targetHref: '#plan-verano'
     }
   ]

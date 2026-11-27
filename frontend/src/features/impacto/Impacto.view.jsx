@@ -38,16 +38,16 @@ export function ImpactoView() {
       aria-labelledby="impacto-title"
       className="below-fold-section relative overflow-hidden bg-[#072642] py-14 text-white"
     >
-      {/* Fondo fotográfico del Mirador y Malecón Pardo iluminado de noche como en Canva */}
+      {/* Fondo fotográfico del Mirador y Malecón Pardo iluminado de noche exactamente igual al Canva */}
       <div className="absolute inset-0">
         <img
-          src="/img/malecon-pardo-noche.jpg"
-          alt="Fondo del Malecón Pardo iluminado sobre el mar de La Punta"
+          src="/img/impacto-fondo-limpio.jpg"
+          alt="Fondo del Mirador y Malecón Pardo iluminado sobre el mar de La Punta"
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover object-center opacity-70"
+          className="h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#04213C]/70 via-[#04213C]/50 to-[#04213C]/85" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#04213C]/35 via-[#04213C]/25 to-[#04213C]/65" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">

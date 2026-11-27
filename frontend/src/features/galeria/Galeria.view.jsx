@@ -3,57 +3,16 @@ import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Calendar, X } from 'luci
 import { Reveal } from '../../components/Reveal.view.jsx';
 import { useGaleria } from './useGaleria.hook.js';
 
-// Geometría exacta de las 7 tarjetas en arco cóncavo del diseño de Canva (06 · La Punta en imágenes)
+// Geometría 3D en abanico cóncavo de 7 tarjetas: cada foto mantiene sus esquinas redondeadas de tarjeta
+// al moverse y rotar en perspectiva 3D (rotateY), sin perder forma de tarjeta durante la transición.
 const SLOT_LAYOUT = {
-  '-3': {
-    x: -535,
-    w: 175,
-    h: 325,
-    z: 10,
-    clipPath: 'polygon(0% 14%, 100% 0%, 100% 100%, 0% 86%)'
-  },
-  '-2': {
-    x: -362,
-    w: 158,
-    h: 248,
-    z: 15,
-    clipPath: 'polygon(0% 11%, 100% 0%, 100% 100%, 0% 89%)'
-  },
-  '-1': {
-    x: -202,
-    w: 148,
-    h: 196,
-    z: 20,
-    clipPath: 'polygon(0% 8%, 100% 0%, 100% 100%, 0% 92%)'
-  },
-  '0': {
-    x: 0,
-    w: 240,
-    h: 168,
-    z: 30,
-    clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)'
-  },
-  '1': {
-    x: 202,
-    w: 148,
-    h: 196,
-    z: 20,
-    clipPath: 'polygon(0% 0%, 100% 8%, 100% 92%, 0% 100%)'
-  },
-  '2': {
-    x: 362,
-    w: 158,
-    h: 248,
-    z: 15,
-    clipPath: 'polygon(0% 0%, 100% 11%, 100% 89%, 0% 100%)'
-  },
-  '3': {
-    x: 535,
-    w: 175,
-    h: 325,
-    z: 10,
-    clipPath: 'polygon(0% 0%, 100% 14%, 100% 86%, 0% 100%)'
-  }
+  '-3': { x: -535, w: 175, h: 320, rotateY: 36, scale: 0.96, z: 10 },
+  '-2': { x: -362, w: 160, h: 252, rotateY: 26, scale: 0.97, z: 15 },
+  '-1': { x: -202, w: 150, h: 200, rotateY: 16, scale: 0.98, z: 20 },
+  '0':  { x: 0,    w: 248, h: 174, rotateY: 0,  scale: 1.0,  z: 30 },
+  '1':  { x: 202,  w: 150, h: 200, rotateY: -16, scale: 0.98, z: 20 },
+  '2':  { x: 362,  w: 160, h: 252, rotateY: -26, scale: 0.97, z: 15 },
+  '3':  { x: 535,  w: 175, h: 320, rotateY: -36, scale: 0.96, z: 10 }
 };
 
 export function GaleriaView() {
@@ -181,7 +140,7 @@ export function GaleriaView() {
           )}
         </Reveal>
 
-        {/* Carrusel en abanico cóncavo de 7 fotos idéntico a Canva */}
+        {/* Carrusel 3D en abanico cóncavo donde cada elemento mantiene siempre su marco y bordes redondeados de tarjeta al moverse */}
         <Reveal variant="scale" delay={90} className="mt-4">
           <div
             onPointerDown={handlePointerDown}
@@ -189,7 +148,7 @@ export function GaleriaView() {
             onPointerUp={finishDrag}
             onPointerCancel={finishDrag}
             style={{ touchAction: 'pan-y' }}
-            className={`relative mx-auto h-[350px] w-full max-w-[1280px] overflow-hidden select-none ${
+            className={`relative mx-auto h-[355px] w-full max-w-[1280px] overflow-hidden select-none [perspective:1100px] ${
               isDragging ? 'cursor-grabbing' : 'cursor-grab'
             }`}
           >
@@ -205,7 +164,8 @@ export function GaleriaView() {
               const slot = SLOT_LAYOUT[clampedKey];
               const isCenter = offset === 0;
               const isVisible = Math.abs(offset) <= 3;
-              const xPos = slot.x + dragOffset * 0.65;
+              const xPos = slot.x + dragOffset * 0.72;
+              const dynRotateY = slot.rotateY - dragOffset * 0.06;
 
               return (
                 <button
@@ -220,30 +180,34 @@ export function GaleriaView() {
                     height: `${slot.h}px`,
                     zIndex: slot.z,
                     opacity: isVisible ? 1 : 0,
-                    clipPath: slot.clipPath,
                     pointerEvents: isVisible ? 'auto' : 'none',
-                    transform: `translate3d(calc(-50% + ${xPos}px), -50%, 0)`,
+                    transformStyle: 'preserve-3d',
+                    transform: `translate3d(calc(-50% + ${xPos}px), -50%, 0) rotateY(${dynRotateY}deg) scale(${slot.scale})`,
                     transition: isDragging
                       ? 'none'
-                      : 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1), width 480ms cubic-bezier(0.22, 1, 0.36, 1), height 480ms cubic-bezier(0.22, 1, 0.36, 1), clip-path 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease'
+                      : 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1), width 480ms cubic-bezier(0.22, 1, 0.36, 1), height 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease, box-shadow 380ms ease'
                   }}
-                  className="group absolute left-1/2 top-1/2 overflow-hidden rounded-2xl bg-slate-200 shadow-md focus-visible:outline-2 focus-visible:outline-[#0D5E8C]"
+                  className={`group absolute left-1/2 top-1/2 overflow-hidden rounded-2xl bg-white p-1.5 shadow-[0_18px_38px_-12px_rgba(4,33,60,0.32)] ring-1 focus-visible:outline-2 focus-visible:outline-[#0D5E8C] ${
+                    isCenter ? 'ring-2 ring-[#F6C826]' : 'ring-slate-200/90'
+                  }`}
                 >
-                  <img
-                    src={photo.image}
-                    alt={photo.alt}
-                    draggable={false}
-                    loading="lazy"
-                    decoding="async"
-                    className="img-zoom pointer-events-none h-full w-full object-cover object-center"
-                  />
+                  <div className="h-full w-full overflow-hidden rounded-xl bg-slate-100">
+                    <img
+                      src={photo.image}
+                      alt={photo.alt}
+                      draggable={false}
+                      loading="lazy"
+                      decoding="async"
+                      className="img-zoom pointer-events-none h-full w-full object-cover object-center"
+                    />
+                  </div>
                 </button>
               );
             })}
           </div>
         </Reveal>
 
-        {/* Controles inferiores (<  • • •  >) exactamente como en Canva */}
+        {/* Controles inferiores (<  • • •  >) */}
         <div className="mt-2 flex items-center justify-center gap-5">
           <button
             type="button"

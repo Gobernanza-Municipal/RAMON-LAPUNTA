@@ -1,5 +1,20 @@
 import React, { useRef, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Clock, MoveVertical, Play, X } from 'lucide-react';
+import {
+  Anchor,
+  ArrowRight,
+  Award,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Compass,
+  Images,
+  Lock,
+  MessageCircle,
+  MoveVertical,
+  Play,
+  Wifi,
+  X
+} from 'lucide-react';
 import { calculateReadingTime } from '@ramon-lapunta/shared';
 import { Reveal } from '../../components/Reveal.view.jsx';
 import { useMedios } from './useMedios.hook.js';
@@ -101,10 +116,10 @@ export function MediosView() {
             <ChevronLeft className="h-6 w-6 stroke-[2.5]" />
           </button>
 
-          {/* Tarjeta lateral izquierda idéntica a Canva */}
+          {/* Tarjeta lateral izquierda */}
           <article
             key={`left-${leftItem.slug}`}
-            className="animate-panel-enter gpu-card group hidden w-full max-w-[335px] overflow-hidden rounded-[1.5rem] bg-white shadow-[0_18px_40px_-15px_rgba(4,33,60,0.18)] lg:block"
+            className="animate-panel-enter gpu-card group hidden w-full max-w-[330px] overflow-hidden rounded-[1.5rem] bg-white shadow-[0_18px_40px_-15px_rgba(4,33,60,0.18)] lg:block"
           >
             <div className="m-zoom overflow-hidden">
               <img
@@ -131,65 +146,142 @@ export function MediosView() {
             </div>
           </article>
 
-          {/* iPhone central realista idéntico a Canva */}
+          {/* iPhone idéntico a la captura "GUIA DE TELEFONO" de Canva (bisel titanio plateado-violeta, Dynamic Island, 23:26, barra app y barra inferior) */}
           <div
             onPointerDown={handlePointerDownY}
             onPointerMove={handlePointerMoveY}
             onPointerUp={handlePointerUpY}
             onPointerCancel={handlePointerUpY}
             style={{ touchAction: 'none' }}
-            className={`relative mx-auto w-full max-w-[300px] select-none ${
+            className={`relative mx-auto w-full max-w-[315px] select-none ${
               isDraggingY ? 'cursor-grabbing' : 'cursor-grab'
             }`}
           >
-            {/* Chasis de titanio azul oscuro del iPhone con bisel fino y lente frontal centrado como en Canva */}
-            <div className="relative overflow-hidden rounded-[2.9rem] border-[7px] border-[#1A2E52] bg-[#0B1930] p-[4px] shadow-[0_28px_55px_-12px_rgba(4,33,60,0.65)] ring-1 ring-white/25">
-              {/* Cámara punch-hole superior central exactamente como en Canva */}
-              <div className="pointer-events-none absolute inset-x-0 top-3.5 z-30 flex justify-center">
-                <div className="h-3.5 w-3.5 rounded-full bg-[#070B12] ring-1 ring-slate-700/80" />
-              </div>
+            {/* Botones físicos laterales del iPhone (Action, Volumen+, Volumen- a la izquierda; Power a la derecha) */}
+            <div aria-hidden="true" className="pointer-events-none absolute -left-[3px] top-24 h-7 w-[3px] rounded-l bg-[#9B96A8]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -left-[3px] top-36 h-12 w-[3px] rounded-l bg-[#9B96A8]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -left-[3px] top-52 h-12 w-[3px] rounded-l bg-[#9B96A8]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-[3px] top-40 h-16 w-[3px] rounded-r bg-[#9B96A8]" />
 
-              {/* Pantalla del iPhone */}
-              <div
-                style={{
-                  transform: `translate3d(0, ${dragY * 0.75}px, 0)`,
-                  transition: isDraggingY ? 'none' : 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)'
-                }}
-                className="relative h-[515px] overflow-hidden rounded-[2.45rem] bg-[#04213C] text-white"
-              >
-                <img
-                  src={centerItem.image}
-                  alt={centerItem.title}
-                  draggable={false}
-                  loading="lazy"
-                  className="img-zoom pointer-events-none h-full w-full object-cover object-top"
-                />
-                {/* Degradado oscuro suave en la mitad inferior para legibilidad del titular */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#031528]/95 via-[#04213C]/45 via-48% to-transparent" />
+            {/* Marco exterior metálico plateado-violeta de la GUIA DE TELEFONO */}
+            <div className="relative overflow-hidden rounded-[3.3rem] border-[3.5px] border-[#AFA8BA] bg-[#0B0D13] p-[10px] shadow-[0_28px_60px_-12px_rgba(4,33,60,0.65)] ring-1 ring-black/60">
+              {/* Pantalla interna del iPhone */}
+              <div className="relative flex h-[565px] flex-col overflow-hidden rounded-[2.65rem] bg-[#07223B] text-white">
+                {/* 1. Barra de estado iOS (23:26 + Dynamic Island + Señal / Wi-Fi / Batería) igual a GUIA DE TELEFONO */}
+                <div className="relative z-30 flex items-center justify-between bg-[#07223B] px-5 pb-2 pt-3 text-[11px] font-bold text-white">
+                  <span className="tracking-tight">23:26</span>
+                  {/* Dynamic Island */}
+                  <div className="flex h-6 w-24 items-center justify-end rounded-full bg-black px-2.5 shadow-inner ring-1 ring-white/10">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#121D38] ring-1 ring-[#263C66]" />
+                  </div>
+                  {/* Iconos de estado derecha */}
+                  <div className="flex items-center gap-1.5">
+                    <span className="flex items-end gap-[1.5px]" aria-hidden="true">
+                      <span className="h-1.5 w-[2px] rounded-xs bg-white" />
+                      <span className="h-2 w-[2px] rounded-xs bg-white" />
+                      <span className="h-2.5 w-[2px] rounded-xs bg-white" />
+                      <span className="h-3 w-[2px] rounded-xs bg-white/45" />
+                    </span>
+                    <Wifi className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="flex h-2.5 w-5 items-center rounded-[3px] border border-white/80 p-[1px]" aria-hidden="true">
+                      <span className="h-full w-3.5 rounded-[1.5px] bg-white" />
+                    </span>
+                  </div>
+                </div>
 
-                {/* Botón Play amarillo circular en el centro-bajo del pecho y textos exactamente como en Canva */}
-                <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-5 pb-4 pt-8 text-center">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!movedYRef.current) openItem(centerItem);
-                    }}
-                    aria-label={`${centerItem.ctaLabel}: ${centerItem.title}`}
-                    className="maritime-ripple m-btn relative mb-3.5 flex h-16 w-16 items-center justify-center rounded-full bg-[#F6C826] text-[#04213C] shadow-2xl"
-                  >
-                    <Play className="ml-1 h-7 w-7 fill-[#04213C] text-[#04213C]" aria-hidden="true" />
-                  </button>
+                {/* 2. Barra de progreso cian-amarillo + Header de la App igual a GUIA DE TELEFONO */}
+                <div className="relative z-30 border-b border-white/10 bg-[#0F2C48]">
+                  <div className="h-[2.5px] w-full bg-[#071C30]">
+                    <div className="h-full w-3/5 bg-gradient-to-r from-[#27C2E8] to-[#F5C418]" />
+                  </div>
+                  <div className="flex items-center gap-2.5 px-3.5 py-2">
+                    <img
+                      src="/favicon.svg"
+                      alt=""
+                      width="26"
+                      height="26"
+                      className="h-6 w-6 rounded-md"
+                    />
+                    <div className="leading-tight">
+                      <span className="block text-xs font-extrabold text-white">Ramón Garay</span>
+                      <span className="block text-[9px] font-medium text-[#75B8D8]">La Punta · 2023–2026</span>
+                    </div>
+                  </div>
+                </div>
 
-                  <h3 className="text-2xl font-extrabold leading-[1.12] tracking-tight text-white">
-                    {centerItem.title}
-                  </h3>
+                {/* 3. Contenido central interactivo del teléfono (con soporte swipe vertical) */}
+                <div
+                  style={{
+                    transform: `translate3d(0, ${dragY * 0.75}px, 0)`,
+                    transition: isDraggingY ? 'none' : 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)'
+                  }}
+                  className="relative flex-1 overflow-hidden bg-[#04213C]"
+                >
+                  <img
+                    src={centerItem.image}
+                    alt={centerItem.title}
+                    draggable={false}
+                    loading="lazy"
+                    className="img-zoom pointer-events-none h-full w-full object-cover object-top"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#031528]/95 via-[#04213C]/45 via-50% to-transparent" />
 
-                  <p className="mt-2 inline-flex items-center gap-2 text-xs font-semibold text-white/95 sm:text-sm">
-                    <span aria-hidden="true" className="inline-block h-4 w-[3px] rounded-full bg-[#F6C826]" />
-                    <span>{centerItem.category}</span>
-                  </p>
+                  <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-4 pb-3 pt-6 text-center">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!movedYRef.current) openItem(centerItem);
+                      }}
+                      aria-label={`${centerItem.ctaLabel}: ${centerItem.title}`}
+                      className="maritime-ripple m-btn relative mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#F6C826] text-[#04213C] shadow-2xl"
+                    >
+                      <Play className="ml-0.5 h-6 w-6 fill-[#04213C] text-[#04213C]" aria-hidden="true" />
+                    </button>
 
-                  <span className="mt-4 block text-[11px] italic text-white/80">Vista ilustrativa</span>
+                    <h3 className="text-xl font-extrabold leading-tight tracking-tight text-white">
+                      {centerItem.title}
+                    </h3>
+
+                    <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-white/95">
+                      <span aria-hidden="true" className="inline-block h-3.5 w-[2.5px] rounded-full bg-[#F6C826]" />
+                      <span>{centerItem.category}</span>
+                    </p>
+
+                    <span className="mt-2 block text-[10px] italic text-white/75">Vista ilustrativa</span>
+                  </div>
+                </div>
+
+                {/* 4. Barra de navegación inferior móvil (Inicio, Impacto, Verano, Galería, Hablemos) igual a GUIA DE TELEFONO */}
+                <div className="relative z-30 grid grid-cols-5 border-t border-white/10 bg-[#0D2944] px-2 py-1.5 text-center text-[8.5px] font-semibold text-[#D0DCE8]">
+                  <span className="flex flex-col items-center gap-0.5">
+                    <Anchor className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Inicio</span>
+                  </span>
+                  <span className="flex flex-col items-center gap-0.5">
+                    <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Impacto</span>
+                  </span>
+                  <span className="flex flex-col items-center gap-0.5 text-[#F6C826]">
+                    <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Verano</span>
+                  </span>
+                  <span className="flex flex-col items-center gap-0.5">
+                    <Images className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Galería</span>
+                  </span>
+                  <span className="flex flex-col items-center gap-0.5">
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Hablemos</span>
+                  </span>
+                </div>
+
+                {/* 5. Barra inferior del navegador iOS + Home Indicator negro/gris igual a GUIA DE TELEFONO */}
+                <div className="relative z-30 flex flex-col items-center bg-[#181B20] pb-2 pt-1.5 text-[9.5px] font-medium text-slate-300">
+                  <div className="flex items-center gap-1">
+                    <Lock className="h-2.5 w-2.5 text-slate-400" aria-hidden="true" />
+                    <span>ramongaray-lapunta.pe</span>
+                  </div>
+                  <div className="mt-1.5 h-1 w-24 rounded-full bg-black/85 ring-1 ring-white/15" />
                 </div>
               </div>
             </div>
@@ -200,10 +292,10 @@ export function MediosView() {
             </p>
           </div>
 
-          {/* Tarjeta lateral derecha idéntica a Canva */}
+          {/* Tarjeta lateral derecha */}
           <article
             key={`right-${rightItem.slug}`}
-            className="animate-panel-enter gpu-card group hidden w-full max-w-[335px] overflow-hidden rounded-[1.5rem] bg-white shadow-[0_18px_40px_-15px_rgba(4,33,60,0.18)] lg:block"
+            className="animate-panel-enter gpu-card group hidden w-full max-w-[330px] overflow-hidden rounded-[1.5rem] bg-white shadow-[0_18px_40px_-15px_rgba(4,33,60,0.18)] lg:block"
           >
             <div className="m-zoom overflow-hidden">
               <img
@@ -241,7 +333,7 @@ export function MediosView() {
           </button>
         </Reveal>
 
-        {/* 3 puntos paginadores debajo del iPhone como en Canva */}
+        {/* 3 puntos paginadores debajo del iPhone */}
         <div className="mt-6 flex items-center justify-center gap-2.5">
           {items.map((item, idx) => {
             const isSelected = idx === activeIndex;

@@ -21,7 +21,7 @@ export default function App() {
       <NavbarView />
       <main id="contenido-principal">
         <ConocemeView />
-        <OceanWaveDivider topColor="#04213C" bottomColor="#072642" />
+        <OceanWaveDivider topColor="#FFFFFF" bottomColor="#072642" />
         <ImpactoView />
         <OceanWaveDivider topColor="#04213C" bottomColor="#FAF7F2" />
         <PlanVeranoView />
