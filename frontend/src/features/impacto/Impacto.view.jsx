@@ -1,9 +1,18 @@
 import React, { useMemo } from 'react';
-import { ArrowRight, MapPin } from 'lucide-react';
-import { IMPACTO_INTRO, PLAN_VERANO_POINTS, UNION_MALECONES_ROUTE } from '@ramon-lapunta/shared';
+import { ArrowRight, HardHat, HeartPulse, MapPin, Shield, TrendingUp, Users, CircleDot } from 'lucide-react';
+import { PLAN_VERANO_POINTS, UNION_MALECONES_ROUTE } from '@ramon-lapunta/shared';
 import { Reveal } from '../../components/Reveal.view.jsx';
 import { CoastalGoogleMapView } from '../../core/map/CoastalGoogleMap.view.jsx';
 import { useImpacto } from './useImpacto.hook.js';
+
+const CATEGORY_ICONS = {
+  seguridad: Shield,
+  infraestructura: HardHat,
+  educacion: TrendingUp,
+  salud: HeartPulse,
+  proteccion: Users,
+  deporte: CircleDot
+};
 
 export function ImpactoView() {
   const {
@@ -24,46 +33,49 @@ export function ImpactoView() {
   );
 
   return (
-    <section id="impacto" aria-labelledby="impacto-title" className="below-fold-section relative overflow-hidden bg-[#072642] py-16 text-white">
+    <section
+      id="impacto"
+      aria-labelledby="impacto-title"
+      className="below-fold-section relative overflow-hidden bg-[#072642] py-14 text-white"
+    >
+      {/* Fondo fotográfico del Mirador y Malecón Pardo iluminado de noche como en Canva */}
       <div className="absolute inset-0">
         <img
           src="/img/malecon-pardo-noche.jpg"
           alt="Fondo del Malecón Pardo iluminado sobre el mar de La Punta"
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover opacity-40"
+          className="h-full w-full object-cover object-center opacity-70"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#04213C]/90 via-[#04213C]/70 to-[#04213C]/95" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#04213C]/70 via-[#04213C]/50 to-[#04213C]/85" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal variant="up" className="mx-auto max-w-3xl text-center">
-          <span className="inline-block rounded-full border border-[#F5B800]/40 bg-[#F5B800]/15 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#F5B800]">
-            02 · Impacto en la comunidad
-          </span>
-          <h2 id="impacto-title" className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h2 id="impacto-title" className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
             Impacto en la comunidad
           </h2>
-          <div className="mx-auto mt-2 h-1 w-24 rounded-full bg-[#F5B800]" />
-          <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#7DD3FC]">
+          <div className="mx-auto mt-3 h-1.5 w-32 rounded-full bg-[#FBC91B]" />
+          <p className="mt-3 text-base font-medium text-white sm:text-lg">
             La Punta · Resultados documentados de 2025
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200">{IMPACTO_INTRO}</p>
 
-          <div className="mt-5 inline-flex rounded-full border border-white/20 bg-[#04213C]/75 p-1 backdrop-blur-sm">
+          <div className="mt-4 inline-flex rounded-full border border-white/25 bg-[#04213C]/70 p-1 backdrop-blur-sm">
             <button
               type="button"
               onClick={() => setViewMode('cards')}
-              className={`m-btn rounded-full px-4 py-2 text-xs font-bold ${viewMode === 'cards' ? 'bg-[#F5B800] text-[#04213C] shadow' : 'text-white/85 hover:text-white'
-                }`}
+              className={`m-btn rounded-full px-4 py-1.5 text-xs font-bold ${
+                viewMode === 'cards' ? 'bg-[#FBC91B] text-[#04213C] shadow' : 'text-white/90 hover:text-white'
+              }`}
             >
               Acciones por categoría
             </button>
             <button
               type="button"
               onClick={() => setViewMode('map')}
-              className={`m-btn inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold ${viewMode === 'map' ? 'bg-[#F5B800] text-[#04213C] shadow' : 'text-white/85 hover:text-white'
-                }`}
+              className={`m-btn inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold ${
+                viewMode === 'map' ? 'bg-[#FBC91B] text-[#04213C] shadow' : 'text-white/90 hover:text-white'
+              }`}
             >
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Mapa georreferenciado de obras</span>
@@ -73,9 +85,15 @@ export function ImpactoView() {
 
         {viewMode === 'cards' ? (
           <>
-            <div role="tablist" aria-label="Categorías de impacto" className="mt-8 flex flex-wrap justify-center gap-2">
+            {/* 6 pestañas horizontales glassmorphic con íconos a la izquierda como en Canva */}
+            <div
+              role="tablist"
+              aria-label="Categorías de impacto"
+              className="mt-7 flex flex-wrap items-center justify-center gap-2.5"
+            >
               {categorias.map((cat) => {
                 const isActive = cat.id === activeCategoryId;
+                const CatIcon = CATEGORY_ICONS[cat.id] || Shield;
                 return (
                   <button
                     key={cat.id}
@@ -83,43 +101,48 @@ export function ImpactoView() {
                     type="button"
                     aria-selected={isActive}
                     onClick={() => setActiveCategoryId(cat.id)}
-                    className={`touch-target m-btn rounded-xl px-4 py-2.5 text-xs font-extrabold ${isActive
-                      ? 'scale-105 bg-[#F5B800] text-[#04213C] shadow-lg'
-                      : 'border border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20'
-                      }`}
+                    className={`touch-target m-btn inline-flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-xs font-bold sm:text-sm ${
+                      isActive
+                        ? 'bg-[#FBC91B] text-[#04213C] shadow-lg ring-1 ring-[#FBC91B]'
+                        : 'border border-white/45 bg-[#2A435E]/75 text-white backdrop-blur-md hover:bg-[#345373]/85'
+                    }`}
                   >
-                    {cat.label}
+                    <CatIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{cat.label}</span>
                   </button>
                 );
               })}
             </div>
 
+            {/* 3 tarjetas verticales translúcidas con borde blanco, texto arriba y foto grande abajo como en Canva */}
             <div key={activeCategoryId} className="mt-8 grid gap-6 md:grid-cols-3">
               {activeCategory.cards.map((card, idx) => (
                 <article
                   key={card.slug}
                   style={{ '--stagger': idx }}
-                  className="stagger-card gpu-card group flex flex-col justify-between rounded-2xl border border-white/20 bg-[#0D3554]/80 p-5 shadow-xl backdrop-blur-md hover:border-[#F5B800]/60"
+                  className="stagger-card gpu-card group flex flex-col justify-between rounded-[1.35rem] border-[1.5px] border-white/50 bg-[#3B556E]/80 p-5 shadow-2xl backdrop-blur-md hover:border-[#FBC91B]"
                 >
                   <div>
-                    <h3 className="text-lg font-extrabold text-white">{card.title}</h3>
-                    <p className="mt-1 text-base font-extrabold text-[#F5B800]">{card.result}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-200">{card.benefit}</p>
+                    <h3 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">{card.title}</h3>
+                    <p className="mt-1.5 text-xl font-extrabold leading-snug text-[#FBC91B] sm:text-2xl">
+                      {card.result}
+                    </p>
+                    <p className="mt-1.5 text-sm font-medium text-white/95 sm:text-base">{card.benefit}</p>
                   </div>
                   <div className="mt-4">
-                    <div className="m-zoom overflow-hidden rounded-xl ring-1 ring-white/20">
+                    <div className="m-zoom overflow-hidden rounded-2xl">
                       <img
                         src={card.image}
                         alt={card.alt}
                         loading="lazy"
                         decoding="async"
-                        className="img-zoom aspect-[4/3] w-full object-cover object-top"
+                        className="img-zoom aspect-[16/13] w-full object-cover object-top"
                       />
                     </div>
                     {card.linkHref && (
                       <a
                         href={card.linkHref}
-                        className="m-link-draw mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#7DD3FC] hover:text-[#F5B800]"
+                        className="m-link-draw mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#7DD3FC] hover:text-[#FBC91B]"
                       >
                         <span>{card.linkLabel}</span>
                         <ArrowRight className="m-arrow-icon h-3.5 w-3.5" aria-hidden="true" />
@@ -163,10 +186,11 @@ export function ImpactoView() {
                     key={pt.id}
                     type="button"
                     onClick={() => setSelectedPointId(pt.id)}
-                    className={`flex items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-bold transition ${pt.id === selectedPoint.id
-                      ? 'bg-[#F5B800] text-[#04213C]'
-                      : 'bg-white/10 text-white hover:bg-white/20'
-                      }`}
+                    className={`flex items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-bold transition ${
+                      pt.id === selectedPoint.id
+                        ? 'bg-[#F5B800] text-[#04213C]'
+                        : 'bg-white/10 text-white hover:bg-white/20'
+                    }`}
                   >
                     <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#04213C] text-[10px] text-white">
                       {pt.id}
@@ -179,8 +203,8 @@ export function ImpactoView() {
           </div>
         )}
 
-        <p className="mt-6 text-center text-[11px] text-white/65">
-          Imágenes editoriales referenciales · Mapa georreferenciado de Google Maps — Distrito de La Punta, Callao
+        <p className="mt-6 text-center text-xs italic text-white/90">
+          Imágenes de tarjetas ilustrativas · Fondo: Malecón Pardo
         </p>
       </div>
     </section>

@@ -42,6 +42,8 @@ export const MAYOR_PROFILE = {
       id: 'obras',
       icon: 'malecon',
       title: 'Obras entregadas',
+      line1: 'Unión de Malecones',
+      line2: '366 metros de conexión',
       subtitle: 'Unión de Malecones · 366 metros de conexión',
       targetHref: '#impacto'
     },
@@ -49,6 +51,8 @@ export const MAYOR_PROFILE = {
       id: 'vecinos',
       icon: 'vecinos',
       title: 'Vecinos beneficiados',
+      line1: 'Obras y servicios',
+      line2: 'para la comunidad',
       subtitle: 'Obras y servicios para la comunidad',
       targetHref: '#cifras'
     },
@@ -56,6 +60,8 @@ export const MAYOR_PROFILE = {
       id: 'reconocimiento',
       icon: 'sello',
       title: 'Reconocimiento de gestión',
+      line1: 'Sello Municipal Platinum',
+      line2: '2024 y 2025',
       subtitle: 'Sello Municipal Platinum 2024 y 2025',
       targetHref: '#reconocimientos'
     },
@@ -63,6 +69,8 @@ export const MAYOR_PROFILE = {
       id: 'plan-verano',
       icon: 'verano',
       title: 'Plan Verano',
+      line1: 'Temporada 2026',
+      line2: 'Tránsito, vigilancia y salvataje',
       subtitle: 'Temporada 2026 · Tránsito, vigilancia y salvataje',
       targetHref: '#plan-verano'
     }

@@ -1,8 +1,60 @@
 import React, { useRef, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Hand, MapPin, Calendar, X } from 'lucide-react';
-import { GALERIA_INTRO } from '@ramon-lapunta/shared';
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Calendar, X } from 'lucide-react';
 import { Reveal } from '../../components/Reveal.view.jsx';
 import { useGaleria } from './useGaleria.hook.js';
+
+// Geometría exacta de las 7 tarjetas en arco cóncavo del diseño de Canva (06 · La Punta en imágenes)
+const SLOT_LAYOUT = {
+  '-3': {
+    x: -535,
+    w: 175,
+    h: 325,
+    z: 10,
+    clipPath: 'polygon(0% 14%, 100% 0%, 100% 100%, 0% 86%)'
+  },
+  '-2': {
+    x: -362,
+    w: 158,
+    h: 248,
+    z: 15,
+    clipPath: 'polygon(0% 11%, 100% 0%, 100% 100%, 0% 89%)'
+  },
+  '-1': {
+    x: -202,
+    w: 148,
+    h: 196,
+    z: 20,
+    clipPath: 'polygon(0% 8%, 100% 0%, 100% 100%, 0% 92%)'
+  },
+  '0': {
+    x: 0,
+    w: 240,
+    h: 168,
+    z: 30,
+    clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)'
+  },
+  '1': {
+    x: 202,
+    w: 148,
+    h: 196,
+    z: 20,
+    clipPath: 'polygon(0% 0%, 100% 8%, 100% 92%, 0% 100%)'
+  },
+  '2': {
+    x: 362,
+    w: 158,
+    h: 248,
+    z: 15,
+    clipPath: 'polygon(0% 0%, 100% 11%, 100% 89%, 0% 100%)'
+  },
+  '3': {
+    x: 535,
+    w: 175,
+    h: 325,
+    z: 10,
+    clipPath: 'polygon(0% 0%, 100% 14%, 100% 86%, 0% 100%)'
+  }
+};
 
 export function GaleriaView() {
   const {
@@ -27,7 +79,6 @@ export function GaleriaView() {
   const [isDragging, setIsDragging] = useState(false);
   const dragStateRef = useRef({ active: false, startX: 0, startTime: 0, moved: false });
 
-  // Damping past boundaries (Emil Kowalski RECIPES.md: Drag to dismiss / Friction, not a wall)
   const dampDelta = (delta) => {
     const sign = Math.sign(delta);
     const abs = Math.abs(delta);
@@ -36,7 +87,7 @@ export function GaleriaView() {
   };
 
   const handlePointerDown = (e) => {
-    if (dragStateRef.current.active) return; // Multi-touch protection
+    if (dragStateRef.current.active) return;
     if (e.button !== undefined && e.button !== 0) return;
     dragStateRef.current = { active: true, startX: e.clientX, startTime: Date.now(), moved: false };
     setIsDragging(true);
@@ -85,25 +136,29 @@ export function GaleriaView() {
       id="galeria"
       aria-labelledby="galeria-title"
       aria-roledescription="carousel"
-      className="below-fold-section bg-gradient-to-b from-white via-[#F0F9FF] to-[#FAF7F2] py-16 text-[#04213C]"
+      className="below-fold-section border-t-4 border-[#F6C826] bg-white py-14 text-[#04213C]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal variant="up" className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-[#0D5E8C]">06 · Galería</p>
-          <h2 id="galeria-title" className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#0F2C4C] sm:text-sm">GALERÍA</p>
+          <h2
+            id="galeria-title"
+            className="mt-2 text-3xl font-extrabold tracking-tight text-[#04213C] sm:text-5xl"
+          >
             La Punta en imágenes
           </h2>
-          <p className="mt-1 text-sm font-semibold text-slate-600">Ramón Garay y los vecinos de La Punta</p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">{GALERIA_INTRO}</p>
+          <p className="mt-2 text-sm font-medium text-[#415A77] sm:text-base">
+            Ramón Garay y los vecinos de La Punta
+          </p>
 
           <button
             type="button"
             onClick={() => setShowAlbums((prev) => !prev)}
             aria-expanded={showAlbums}
-            className="touch-target group mt-5 inline-flex items-center gap-2 rounded-full bg-[#F5B800] px-5 py-2.5 text-xs font-extrabold text-[#04213C] shadow-sm transition hover:bg-[#E0A600]"
+            className="touch-target m-btn group mt-4 inline-flex items-center gap-2 rounded-full bg-[#FAD046] px-6 py-2 text-xs font-extrabold text-[#04213C] shadow-sm hover:bg-[#F5B800] sm:text-sm"
           >
             <span>{showAlbums ? 'Ocultar álbumes' : 'Ver álbumes'}</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            <ArrowRight className="m-arrow-icon h-4 w-4" aria-hidden="true" />
           </button>
 
           {showAlbums && (
@@ -113,10 +168,11 @@ export function GaleriaView() {
                   key={album}
                   type="button"
                   onClick={() => selectAlbum(album)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${activeAlbum === album
-                    ? 'scale-105 bg-[#04213C] text-white shadow'
-                    : 'border border-[#04213C]/20 bg-white text-[#04213C] hover:bg-slate-100'
-                    }`}
+                  className={`m-btn rounded-full px-3.5 py-1.5 text-xs font-bold ${
+                    activeAlbum === album
+                      ? 'bg-[#04213C] text-white shadow'
+                      : 'border border-[#04213C]/20 bg-white text-[#04213C] hover:bg-slate-100'
+                  }`}
                 >
                   {album}
                 </button>
@@ -125,15 +181,17 @@ export function GaleriaView() {
           )}
         </Reveal>
 
-        <Reveal variant="scale" delay={100} className="mt-8">
+        {/* Carrusel en abanico cóncavo de 7 fotos idéntico a Canva */}
+        <Reveal variant="scale" delay={90} className="mt-4">
           <div
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={finishDrag}
             onPointerCancel={finishDrag}
             style={{ touchAction: 'pan-y' }}
-            className={`relative mx-auto h-[230px] w-full overflow-hidden select-none [perspective:1200px] sm:h-[300px] md:h-[340px] ${isDragging ? 'cursor-grabbing' : 'cursor-grab'
-              }`}
+            className={`relative mx-auto h-[350px] w-full max-w-[1280px] overflow-hidden select-none ${
+              isDragging ? 'cursor-grabbing' : 'cursor-grab'
+            }`}
           >
             {photos.map((photo, idx) => {
               let offset = idx - activeIndex;
@@ -142,28 +200,12 @@ export function GaleriaView() {
                 if (offset > half) offset -= photos.length;
                 if (offset < -half) offset += photos.length;
               }
-              const isCenter = offset === 0;
-              const absOffset = Math.abs(offset);
-              const stepPx = 230;
-              const xPos = offset * stepPx + dragOffset * 0.85;
-              const rotateY = offset * -28 + dragOffset / 20;
-              const scale = isCenter ? 1 : Math.max(0.68, 1 - absOffset * 0.16);
-              const opacity = absOffset > 3 ? 0 : isCenter ? 1 : absOffset === 1 ? 0.92 : 0.65;
-              const zIndex = 30 - absOffset * 8;
 
-              // Trapezoidal perspective clip like the Canva whiteboard mockup
-              let clipPath = 'none';
-              if (offset === -2) {
-                clipPath = 'polygon(0% 12%, 100% 28%, 100% 72%, 0% 88%)';
-              } else if (offset === -1) {
-                clipPath = 'polygon(0% 6%, 100% 16%, 100% 84%, 0% 94%)';
-              } else if (offset === 0) {
-                clipPath = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
-              } else if (offset === 1) {
-                clipPath = 'polygon(0% 16%, 100% 6%, 100% 94%, 0% 84%)';
-              } else if (offset === 2) {
-                clipPath = 'polygon(0% 28%, 100% 12%, 100% 88%, 0% 72%)';
-              }
+              const clampedKey = String(Math.max(-3, Math.min(3, offset)));
+              const slot = SLOT_LAYOUT[clampedKey];
+              const isCenter = offset === 0;
+              const isVisible = Math.abs(offset) <= 3;
+              const xPos = slot.x + dragOffset * 0.65;
 
               return (
                 <button
@@ -174,18 +216,18 @@ export function GaleriaView() {
                   aria-label={`${idx + 1} de ${photos.length}: ${photo.title}`}
                   onClick={() => handleCardClick(photo, idx, isCenter)}
                   style={{
-                    zIndex,
-                    opacity,
-                    clipPath,
-                    pointerEvents: absOffset > 3 ? 'none' : 'auto',
-                    transform: `translate3d(calc(-50% + ${xPos}px), -50%, 0) rotateY(${rotateY}deg) scale(${scale})`,
+                    width: `${slot.w}px`,
+                    height: `${slot.h}px`,
+                    zIndex: slot.z,
+                    opacity: isVisible ? 1 : 0,
+                    clipPath: slot.clipPath,
+                    pointerEvents: isVisible ? 'auto' : 'none',
+                    transform: `translate3d(calc(-50% + ${xPos}px), -50%, 0)`,
                     transition: isDragging
                       ? 'none'
-                      : 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease, clip-path 420ms ease'
+                      : 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1), width 480ms cubic-bezier(0.22, 1, 0.36, 1), height 480ms cubic-bezier(0.22, 1, 0.36, 1), clip-path 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease'
                   }}
-                  className={`group absolute left-1/2 top-1/2 w-[72vw] max-w-[340px] overflow-hidden rounded-xl shadow-2xl focus-visible:outline-2 focus-visible:outline-[#0D5E8C] sm:w-[320px] md:w-[350px] ${
-                    isCenter ? 'ring-4 ring-[#F5B800]' : 'ring-1 ring-black/20'
-                  }`}
+                  className="group absolute left-1/2 top-1/2 overflow-hidden rounded-2xl bg-slate-200 shadow-md focus-visible:outline-2 focus-visible:outline-[#0D5E8C]"
                 >
                   <img
                     src={photo.image}
@@ -193,64 +235,59 @@ export function GaleriaView() {
                     draggable={false}
                     loading="lazy"
                     decoding="async"
-                    className="img-zoom pointer-events-none aspect-[16/10] w-full object-cover object-center"
+                    className="img-zoom pointer-events-none h-full w-full object-cover object-center"
                   />
-                  {isCenter && (
-                    <span className="absolute bottom-2.5 right-2.5 rounded-full bg-[#04213C]/85 px-3 py-1 text-[10px] font-bold text-white backdrop-blur-sm">
-                      Ampliar foto
-                    </span>
-                  )}
                 </button>
               );
             })}
           </div>
-
-          <p className="mt-1 flex items-center justify-center gap-1.5 text-[11px] font-semibold text-slate-500">
-            <Hand className="h-3.5 w-3.5 text-[#0D5E8C]" aria-hidden="true" />
-            <span>Arrastra con el mouse o desliza para recorrer la galería</span>
-          </p>
         </Reveal>
 
-        <div className="mt-3 flex items-center justify-center gap-4">
+        {/* Controles inferiores (<  • • •  >) exactamente como en Canva */}
+        <div className="mt-2 flex items-center justify-center gap-5">
           <button
             type="button"
             onClick={goPrev}
             aria-label="Fotografía anterior"
-            className="touch-target flex items-center justify-center rounded-full border border-[#04213C]/20 bg-white text-[#04213C] shadow-sm transition hover:scale-105 hover:bg-[#F5B800]"
+            className="touch-target m-btn flex h-9 w-9 items-center justify-center rounded-full bg-[#EDF2F7] text-[#04213C] hover:bg-[#FAD046]"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="h-4 w-4" />
           </button>
 
           <div className="flex items-center gap-2" role="tablist" aria-label="Seleccionar fotografía">
-            {photos.map((photo, idx) => (
-              <button
-                key={photo.slug}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                aria-label={`Ir a ${photo.title}`}
-                aria-current={idx === activeIndex ? 'true' : undefined}
-                className={`h-3 rounded-full transition-all duration-300 ${idx === activeIndex ? 'w-7 bg-[#F5B800]' : 'w-3 bg-slate-300 hover:bg-slate-400'
+            {photos.map((photo, idx) => {
+              const isSelected = idx === activeIndex;
+              return (
+                <button
+                  key={photo.slug}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`Ir a ${photo.title}`}
+                  aria-current={isSelected ? 'true' : undefined}
+                  className={`rounded-full transition-all duration-300 ${
+                    isSelected ? 'h-3 w-3 bg-[#F5B800] scale-110' : 'h-2.5 w-2.5 bg-slate-400/70 hover:bg-slate-500'
                   }`}
-              />
-            ))}
+                />
+              );
+            })}
           </div>
 
           <button
             type="button"
             onClick={goNext}
             aria-label="Siguiente fotografía"
-            className="touch-target flex items-center justify-center rounded-full border border-[#04213C]/20 bg-white text-[#04213C] shadow-sm transition hover:scale-105 hover:bg-[#F5B800]"
+            className="touch-target m-btn flex h-9 w-9 items-center justify-center rounded-full bg-[#EDF2F7] text-[#04213C] hover:bg-[#FAD046]"
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="h-4 w-4" />
           </button>
         </div>
 
-        <div key={currentPhoto.slug} className="animate-panel-enter mt-5 text-center" role="status" aria-live="polite">
-          <h3 className="text-base font-extrabold text-[#04213C]">{currentPhoto.title}</h3>
-          <p className="mt-1 text-xs font-medium text-slate-600">
+        <div key={currentPhoto.slug} className="animate-panel-enter mt-4 text-center" role="status" aria-live="polite">
+          <h3 className="text-lg font-extrabold text-[#04213C] sm:text-xl">{currentPhoto.title}</h3>
+          <p className="mt-1 text-xs font-medium text-[#415A77] sm:text-sm">
             {currentPhoto.date} · {currentPhoto.location}
           </p>
-          <p className="mt-2 text-[11px] text-slate-500">Fotografías · {currentPhoto.credit}</p>
+          <p className="mt-4 text-xs text-[#415A77]">Fotografías · {currentPhoto.credit}</p>
         </div>
       </div>
 
@@ -258,7 +295,7 @@ export function GaleriaView() {
         {lightboxPhoto && (
           <div className="w-full overflow-hidden rounded-3xl bg-white text-[#04213C] shadow-2xl">
             <div className="relative">
-              <img src={lightboxPhoto.image} alt={lightboxPhoto.alt} className="max-h-[60dvh] w-full object-cover" />
+              <img src={lightboxPhoto.image} alt={lightboxPhoto.alt} className="max-h-[65dvh] w-full object-contain bg-[#04213C]" />
               <button
                 type="button"
                 onClick={closeLightbox}

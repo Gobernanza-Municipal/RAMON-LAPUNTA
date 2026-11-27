@@ -19,7 +19,7 @@ export const RECONOCIMIENTOS_LIST = [
     entity: 'Ministerio de Desarrollo e Inclusión Social (MIDIS)',
     achievement: 'Insignia Platinum del Midis',
     howObtained:
-      'Por cumplir metas de desarrollo infantil temprano e inclusión social, consolidando el trabajo del CIAM, OMAPED y servicios de salud preventiva.',
+      'Por cumplir metas de desarrollo infantil temprano e inclusión social.',
     defaultOpen: true
   },
   {

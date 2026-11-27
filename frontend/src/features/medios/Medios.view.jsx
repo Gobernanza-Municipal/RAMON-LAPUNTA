@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Clock, MoveVertical, Play, X } from 'lucide-react';
-import { MEDIOS_INTRO, calculateReadingTime } from '@ramon-lapunta/shared';
+import { calculateReadingTime } from '@ramon-lapunta/shared';
 import { Reveal } from '../../components/Reveal.view.jsx';
 import { useMedios } from './useMedios.hook.js';
 
@@ -20,7 +20,6 @@ export function MediosView() {
     closeItem
   } = useMedios();
 
-  // Vertical drag state for mobile phone view with velocity flick & damping (Emil Kowalski RECIPES.md)
   const [dragY, setDragY] = useState(0);
   const [isDraggingY, setIsDraggingY] = useState(false);
   const dragStartYRef = useRef(0);
@@ -61,92 +60,102 @@ export function MediosView() {
   };
 
   return (
-    <section id="medios" aria-labelledby="medios-title" className="below-fold-section relative overflow-hidden bg-[#E7F4FC] py-16 text-[#04213C]">
+    <section
+      id="medios"
+      aria-labelledby="medios-title"
+      className="below-fold-section relative overflow-hidden bg-[#E7F4FC] py-14 text-[#04213C]"
+    >
+      {/* Fondo costero luminoso de La Punta como en Canva */}
       <div className="absolute inset-0">
         <img
-          src="/img/la-punta-hero-mar.jpg"
+          src="/img/alcalde-retrato.jpg"
           alt="Cielo y litoral marino de La Punta"
           loading="lazy"
-          className="h-full w-full object-cover opacity-20"
+          className="h-full w-full object-cover object-right opacity-25 blur-[2px]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#E7F4FC]/90 via-[#E7F4FC]/70 to-[#FAF7F2]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#E6F4FC]/95 via-[#EBF6FC]/80 to-[#FAF7F2]/95" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal variant="up" className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-[#0D5E8C]">07 · Blog y medios</p>
-          <h2 id="medios-title" className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h2
+            id="medios-title"
+            className="text-4xl font-extrabold tracking-tight text-[#081F3F] sm:text-5xl"
+          >
             Blog y medios
           </h2>
-          <p className="mt-1 text-sm font-bold text-[#073358]">Entrevistas y presentaciones de Ramón Garay</p>
-          <div className="mx-auto mt-2 h-1 w-24 rounded-full bg-[#F5B800]" />
-          <p className="mt-3 text-sm leading-relaxed text-slate-700">{MEDIOS_INTRO}</p>
+          <p className="mt-2 text-base font-semibold text-[#081F3F] sm:text-xl">
+            Entrevistas y presentaciones de Ramón Garay
+          </p>
+          <div className="mx-auto mt-3 h-1.5 w-32 rounded-full bg-[#F6C826]" />
         </Reveal>
 
-        <Reveal variant="scale" delay={100} className="mt-10 flex flex-col items-center justify-center gap-6 lg:flex-row">
-          {/* Botón previo en escritorio */}
+        <Reveal variant="scale" delay={100} className="mt-9 flex flex-col items-center justify-center gap-6 lg:flex-row lg:gap-7">
+          {/* Botón circular blanco izquierdo (<) */}
           <button
             type="button"
             onClick={prev}
             aria-label="Publicación anterior"
-            className="touch-target hidden items-center justify-center rounded-full bg-white text-[#04213C] shadow-md transition hover:scale-105 hover:bg-[#F5B800] lg:flex"
+            className="touch-target m-btn hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[#04213C] shadow-lg hover:bg-[#F6C826] lg:flex"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="h-6 w-6 stroke-[2.5]" />
           </button>
 
-          {/* Tarjeta lateral izquierda (visible solo en pantallas grandes) */}
+          {/* Tarjeta lateral izquierda idéntica a Canva */}
           <article
             key={`left-${leftItem.slug}`}
-            className="animate-panel-enter gpu-card group hidden w-full max-w-xs overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-slate-200 lg:block"
+            className="animate-panel-enter gpu-card group hidden w-full max-w-[335px] overflow-hidden rounded-[1.5rem] bg-white shadow-[0_18px_40px_-15px_rgba(4,33,60,0.18)] lg:block"
           >
-            <div className="overflow-hidden">
-              <img src={leftItem.image} alt={leftItem.title} loading="lazy" className="img-zoom aspect-[16/9] w-full object-cover object-top" />
+            <div className="m-zoom overflow-hidden">
+              <img
+                src={leftItem.image}
+                alt={leftItem.title}
+                loading="lazy"
+                className="img-zoom aspect-[16/10] w-full object-cover object-top"
+              />
             </div>
-            <div className="p-5">
-              <h3 className="text-lg font-extrabold leading-snug">{leftItem.title}</h3>
-              <p className="mt-1 border-l-4 border-[#F5B800] pl-2.5 text-xs font-semibold text-slate-600">{leftItem.category}</p>
+            <div className="p-6">
+              <h3 className="text-2xl font-extrabold leading-tight text-[#081F3F]">{leftItem.title}</h3>
+              <p className="mt-2.5 flex items-center gap-2 text-sm font-medium text-[#1E3A5F]">
+                <span aria-hidden="true" className="inline-block h-4 w-[3px] rounded-full bg-[#F6C826]" />
+                <span>{leftItem.category}</span>
+              </p>
               <button
                 type="button"
                 onClick={() => openItem(leftItem)}
-                className="touch-target mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#F5B800] px-4 py-2 text-xs font-extrabold text-[#04213C] transition hover:bg-[#E0A600]"
+                className="touch-target m-btn mt-4 inline-flex items-center gap-2 rounded-full bg-[#F6C826] px-5 py-2 text-xs font-extrabold text-[#04213C] hover:bg-[#E5B716] sm:text-sm"
               >
                 <span>{leftItem.ctaLabel}</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                <ArrowRight className="m-arrow-icon h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </article>
 
-          {/* Smartphone realista central */}
+          {/* iPhone central realista idéntico a Canva */}
           <div
             onPointerDown={handlePointerDownY}
             onPointerMove={handlePointerMoveY}
             onPointerUp={handlePointerUpY}
             onPointerCancel={handlePointerUpY}
             style={{ touchAction: 'none' }}
-            className={`relative mx-auto w-full max-w-[310px] select-none ${isDraggingY ? 'cursor-grabbing' : 'cursor-grab'}`}
+            className={`relative mx-auto w-full max-w-[300px] select-none ${
+              isDraggingY ? 'cursor-grabbing' : 'cursor-grab'
+            }`}
           >
-            {/* Chasis exterior del teléfono (Bisel metálico, botones y reflejos) */}
-            <div className="relative overflow-hidden rounded-[3.2rem] border-[10px] border-[#1e293b] bg-slate-900 shadow-[0_25px_60px_-15px_rgba(4,33,60,0.6),0_0_0_1px_rgba(255,255,255,0.15)] ring-2 ring-slate-800">
-              {/* Botón de encendido y volumen en el borde simulado */}
-              <div className="pointer-events-none absolute -left-3 top-24 h-12 w-1 rounded-l-md bg-slate-600" />
-              <div className="pointer-events-none absolute -left-3 top-40 h-16 w-1 rounded-l-md bg-slate-600" />
-              <div className="pointer-events-none absolute -right-3 top-28 h-14 w-1 rounded-r-md bg-slate-600" />
-
-              {/* Dynamic Island / Cámara frontal punch-hole */}
-              <div className="absolute inset-x-0 top-3 z-30 flex justify-center">
-                <div className="flex h-4 w-20 items-center justify-center rounded-full bg-black px-2 shadow-sm">
-                  <div className="h-2 w-2 rounded-full bg-[#0a192f] ring-1 ring-slate-700" />
-                  <div className="ml-2 h-1.5 w-1.5 rounded-full bg-emerald-500/80 animate-pulse" />
-                </div>
+            {/* Chasis de titanio azul oscuro del iPhone con bisel fino y lente frontal centrado como en Canva */}
+            <div className="relative overflow-hidden rounded-[2.9rem] border-[7px] border-[#1A2E52] bg-[#0B1930] p-[4px] shadow-[0_28px_55px_-12px_rgba(4,33,60,0.65)] ring-1 ring-white/25">
+              {/* Cámara punch-hole superior central exactamente como en Canva */}
+              <div className="pointer-events-none absolute inset-x-0 top-3.5 z-30 flex justify-center">
+                <div className="h-3.5 w-3.5 rounded-full bg-[#070B12] ring-1 ring-slate-700/80" />
               </div>
 
-              {/* Pantalla del teléfono */}
+              {/* Pantalla del iPhone */}
               <div
                 style={{
                   transform: `translate3d(0, ${dragY * 0.75}px, 0)`,
                   transition: isDraggingY ? 'none' : 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)'
                 }}
-                className="relative h-[490px] overflow-hidden bg-[#04213C] text-white"
+                className="relative h-[515px] overflow-hidden rounded-[2.45rem] bg-[#04213C] text-white"
               >
                 <img
                   src={centerItem.image}
@@ -155,97 +164,100 @@ export function MediosView() {
                   loading="lazy"
                   className="img-zoom pointer-events-none h-full w-full object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#04213C] via-[#04213C]/50 to-transparent" />
+                {/* Degradado oscuro suave en la mitad inferior para legibilidad del titular */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#031528]/95 via-[#04213C]/45 via-48% to-transparent" />
 
-                {/* Contenido en la pantalla del celular */}
-                <div className="absolute inset-x-0 bottom-0 p-5 pt-8 text-center">
+                {/* Botón Play amarillo circular en el centro-bajo del pecho y textos exactamente como en Canva */}
+                <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-5 pb-4 pt-8 text-center">
                   <button
                     type="button"
                     onClick={() => {
                       if (!movedYRef.current) openItem(centerItem);
                     }}
                     aria-label={`${centerItem.ctaLabel}: ${centerItem.title}`}
-                    className="maritime-ripple relative mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#F5B800] text-[#04213C] shadow-xl transition-transform hover:scale-110 active:scale-95"
+                    className="maritime-ripple m-btn relative mb-3.5 flex h-16 w-16 items-center justify-center rounded-full bg-[#F6C826] text-[#04213C] shadow-2xl"
                   >
-                    <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
+                    <Play className="ml-1 h-7 w-7 fill-[#04213C] text-[#04213C]" aria-hidden="true" />
                   </button>
-                  <span className="inline-block rounded-full bg-[#F5B800]/25 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#FDE047]">
-                    {centerItem.category}
-                  </span>
-                  <h3 className="mt-1 text-lg font-extrabold leading-tight">{centerItem.title}</h3>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!movedYRef.current) openItem(centerItem);
-                    }}
-                    className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/20 px-4 py-1.5 text-xs font-bold text-white backdrop-blur-md transition hover:bg-[#F5B800] hover:text-[#04213C]"
-                  >
-                    <span>{centerItem.ctaLabel}</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
 
-              {/* Barra inferior de inicio (Home indicator) */}
-              <div className="absolute inset-x-0 bottom-2 z-30 flex justify-center pointer-events-none">
-                <div className="h-1 w-28 rounded-full bg-white/60" />
+                  <h3 className="text-2xl font-extrabold leading-[1.12] tracking-tight text-white">
+                    {centerItem.title}
+                  </h3>
+
+                  <p className="mt-2 inline-flex items-center gap-2 text-xs font-semibold text-white/95 sm:text-sm">
+                    <span aria-hidden="true" className="inline-block h-4 w-[3px] rounded-full bg-[#F6C826]" />
+                    <span>{centerItem.category}</span>
+                  </p>
+
+                  <span className="mt-4 block text-[11px] italic text-white/80">Vista ilustrativa</span>
+                </div>
               </div>
             </div>
 
-            {/* Indicador para móvil de arrastre vertical */}
-            <p className="mt-3 flex items-center justify-center gap-1 text-[11px] font-semibold text-slate-500 lg:hidden">
+            <p className="mt-3 flex items-center justify-center gap-1 text-[11px] font-semibold text-slate-600 lg:hidden">
               <MoveVertical className="h-3.5 w-3.5 text-[#0D5E8C]" aria-hidden="true" />
               <span>Desliza arriba o abajo para cambiar publicación</span>
             </p>
           </div>
 
-          {/* Tarjeta lateral derecha (visible solo en pantallas grandes) */}
+          {/* Tarjeta lateral derecha idéntica a Canva */}
           <article
             key={`right-${rightItem.slug}`}
-            className="animate-panel-enter gpu-card group hidden w-full max-w-xs overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-slate-200 lg:block"
+            className="animate-panel-enter gpu-card group hidden w-full max-w-[335px] overflow-hidden rounded-[1.5rem] bg-white shadow-[0_18px_40px_-15px_rgba(4,33,60,0.18)] lg:block"
           >
-            <div className="overflow-hidden">
-              <img src={rightItem.image} alt={rightItem.title} loading="lazy" className="img-zoom aspect-[16/9] w-full object-cover object-top" />
+            <div className="m-zoom overflow-hidden">
+              <img
+                src={rightItem.image}
+                alt={rightItem.title}
+                loading="lazy"
+                className="img-zoom aspect-[16/10] w-full object-cover object-top"
+              />
             </div>
-            <div className="p-5">
-              <h3 className="text-lg font-extrabold leading-snug">{rightItem.title}</h3>
-              <p className="mt-1 border-l-4 border-[#F5B800] pl-2.5 text-xs font-semibold text-slate-600">{rightItem.category}</p>
+            <div className="p-6">
+              <h3 className="text-2xl font-extrabold leading-tight text-[#081F3F]">{rightItem.title}</h3>
+              <p className="mt-2.5 flex items-center gap-2 text-sm font-medium text-[#1E3A5F]">
+                <span aria-hidden="true" className="inline-block h-4 w-[3px] rounded-full bg-[#F6C826]" />
+                <span>{rightItem.category}</span>
+              </p>
               <button
                 type="button"
                 onClick={() => openItem(rightItem)}
-                className="touch-target mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#F5B800] px-4 py-2 text-xs font-extrabold text-[#04213C] transition hover:bg-[#E0A600]"
+                className="touch-target m-btn mt-4 inline-flex items-center gap-2 rounded-full bg-[#F6C826] px-5 py-2 text-xs font-extrabold text-[#04213C] hover:bg-[#E5B716] sm:text-sm"
               >
                 <span>{rightItem.ctaLabel}</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                <ArrowRight className="m-arrow-icon h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </article>
 
-          {/* Botón siguiente en escritorio */}
+          {/* Botón circular blanco derecho (>) */}
           <button
             type="button"
             onClick={next}
             aria-label="Siguiente publicación"
-            className="touch-target hidden items-center justify-center rounded-full bg-white text-[#04213C] shadow-md transition hover:scale-105 hover:bg-[#F5B800] lg:flex"
+            className="touch-target m-btn hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[#04213C] shadow-lg hover:bg-[#F6C826] lg:flex"
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="h-6 w-6 stroke-[2.5]" />
           </button>
         </Reveal>
 
-        {/* Paginadores inferiores */}
-        <div className="mt-6 flex items-center justify-center gap-2">
-          {items.map((item, idx) => (
-            <button
-              key={item.slug}
-              type="button"
-              onClick={() => setActiveIndex(idx)}
-              aria-label={`Destacar ${item.title}`}
-              aria-current={idx === activeIndex ? 'true' : undefined}
-              className={`h-3 rounded-full transition-all duration-300 ${
-                idx === activeIndex ? 'w-7 bg-[#F5B800]' : 'w-3 bg-[#04213C]/25'
-              }`}
-            />
-          ))}
+        {/* 3 puntos paginadores debajo del iPhone como en Canva */}
+        <div className="mt-6 flex items-center justify-center gap-2.5">
+          {items.map((item, idx) => {
+            const isSelected = idx === activeIndex;
+            return (
+              <button
+                key={item.slug}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`Destacar ${item.title}`}
+                aria-current={isSelected ? 'true' : undefined}
+                className={`rounded-full transition-all duration-300 ${
+                  isSelected ? 'h-3.5 w-3.5 bg-[#F6C826] scale-110' : 'h-2.5 w-2.5 bg-slate-400/75 hover:bg-slate-500'
+                }`}
+              />
+            );
+          })}
         </div>
       </div>
 

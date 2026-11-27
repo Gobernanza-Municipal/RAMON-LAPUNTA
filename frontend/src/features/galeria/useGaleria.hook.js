@@ -5,7 +5,7 @@ import { useDialogLightDismiss } from '../../core/hooks/useDialogFallback.js';
 export function useGaleria() {
   const [activeAlbum, setActiveAlbum] = useState('Todos');
   const [showAlbums, setShowAlbums] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(2);
+  const [activeIndex, setActiveIndex] = useState(3);
   const [lightboxPhoto, setLightboxPhoto] = useState(null);
   const dialogRef = useRef(null);
 

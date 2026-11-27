@@ -1,92 +1,146 @@
-import React from 'react';
-import { ChevronDown } from 'lucide-react';
-import { RECONOCIMIENTOS_INTRO, RECONOCIMIENTOS_LIST, SLOGAN } from '@ramon-lapunta/shared';
+import React, { useState } from 'react';
+import { ChevronDown, ChevronUp, X } from 'lucide-react';
+import { RECONOCIMIENTOS_LIST, SLOGAN } from '@ramon-lapunta/shared';
 import { Reveal } from '../../components/Reveal.view.jsx';
 
 export function ReconocimientosView() {
+  const [openSlug, setOpenSlug] = useState('sello-municipal-platinum-2025');
+
+  const toggleItem = (slug) => {
+    setOpenSlug((prev) => (prev === slug ? null : slug));
+  };
+
   return (
     <section
       id="reconocimientos"
       aria-labelledby="reconocimientos-title"
-      className="below-fold-section relative overflow-hidden bg-gradient-to-br from-[#04213C] via-[#073358] to-[#04213C] py-16 text-white"
+      className="below-fold-section relative overflow-hidden bg-[#04213C] py-12 text-white lg:py-16"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
-        <Reveal variant="left" className="relative flex justify-center lg:col-span-5">
-          {/* Tarjeta mitad fondo fotográfico del mar con degradado azul al centro como en Canva */}
-          <div className="relative w-full max-w-md overflow-hidden rounded-3xl border-2 border-[#F5B800]/40 bg-[#04213C] shadow-2xl">
-            {/* Mitad izquierda: mar de La Punta */}
-            <div className="absolute inset-0">
-              <img
-                src="/img/alcalde-sello.jpg"
-                alt="Fondo del mar y malecón de La Punta"
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover object-left"
-              />
-              {/* Degradado azul horizontal intenso hacia la derecha exactamente como en Canva */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#04213C]/80 to-[#04213C]" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#04213C] via-transparent to-transparent" />
-            </div>
+      {/* Fondo marino desenfocado a la izquierda que se funde con azul marino profundo #04213C a la derecha como en Canva */}
+      <div className="absolute inset-0">
+        <img
+          src="/img/alcalde-sello.jpg"
+          alt="Fondo del mar y malecón de La Punta"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-left opacity-45 blur-[2px] lg:w-3/5"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#04213C]/35 via-[#04213C]/90 via-46% to-[#04213C]"
+        />
+      </div>
 
-            {/* Recorte del personaje sosteniendo el reconocimiento y medalla */}
-            <div className="relative pt-4">
-              <img
-                src="/img/alcalde-reconocimiento-canva.png"
-                alt="Ramón Garay sosteniendo el reconocimiento Sello Municipal frente al mar de La Punta"
-                loading="lazy"
-                decoding="async"
-                className="img-zoom mx-auto aspect-[4/5] w-full object-contain object-bottom drop-shadow-[0_20px_25px_rgba(4,33,60,0.85)]"
-              />
-            </div>
-            <figcaption className="relative border-t border-white/10 bg-[#04213C]/95 px-4 py-2 text-center text-[11px] text-white/80">
-              Distinciones institucionales 2024–2026 · La Punta
+      <div className="relative mx-auto grid max-w-7xl items-end gap-8 px-4 sm:px-6 lg:grid-cols-12">
+        {/* Columna izquierda: Ramón Garay sosteniendo el Sello Municipal sin caja que lo encierre, igual a Canva */}
+        <Reveal variant="left" className="relative flex justify-center lg:col-span-5 lg:-mb-16">
+          <figure className="relative w-full max-w-md lg:max-w-none">
+            <img
+              src="/img/alcalde-reconocimiento-canva.png"
+              alt="Ramón Garay sosteniendo el reconocimiento Sello Municipal frente al mar de La Punta"
+              loading="lazy"
+              decoding="async"
+              className="mx-auto block w-full object-contain object-bottom drop-shadow-[0_24px_32px_rgba(4,33,60,0.85)]"
+            />
+            <figcaption className="absolute bottom-4 left-6 text-xs italic text-white/90 lg:bottom-20">
+              Imagen ilustrativa
             </figcaption>
-          </div>
+          </figure>
         </Reveal>
 
-        <Reveal variant="right" delay={100} className="lg:col-span-7">
-          <span className="inline-block rounded-full border border-[#14B8C4]/40 bg-[#14B8C4]/15 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#7DD3FC]">
-            04 · Reconocimientos
-          </span>
-          <h2 id="reconocimientos-title" className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+        {/* Columna derecha: Título grande, subtítulo amarillo, línea de tiempo amarilla con nodos y acordeón fiel a Canva */}
+        <Reveal variant="right" delay={100} className="lg:col-span-7 lg:pb-4">
+          <h2
+            id="reconocimientos-title"
+            className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem]"
+          >
             Reconocimientos
           </h2>
-          <p className="mt-1 text-base font-extrabold text-[#F5B800]">El trabajo detrás de cada distinción</p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200">{RECONOCIMIENTOS_INTRO}</p>
+          <p className="mt-1 text-lg font-extrabold text-[#F6C826] sm:text-2xl">
+            El trabajo detrás de cada distinción
+          </p>
 
-          <div className="recon-accordion relative mt-6 space-y-3 border-l-2 border-[#F5B800]/70 pl-6">
-            {RECONOCIMIENTOS_LIST.map((item) => (
-              <details
-                key={item.slug}
-                name="reconocimientos-lapunta"
-                open={item.defaultOpen}
-                className="group relative rounded-2xl border border-white/25 bg-[#04213C]/80 transition-all duration-300 open:border-[#F5B800] open:shadow-lg"
-              >
-                <summary className="touch-target flex cursor-pointer items-center justify-between gap-3 rounded-2xl px-5 py-3.5 text-sm font-extrabold text-white transition group-open:rounded-b-none group-open:bg-[#F5B800] group-open:text-[#04213C]">
-                  <span className="flex items-center gap-3">
+          <div className="relative mt-7 pl-9 sm:pl-11">
+            {/* Línea vertical amarilla continua entre los nodos */}
+            <div
+              aria-hidden="true"
+              className="
+                absolute bottom-6 left-[11px] top-6 w-[3px] bg-[#F6C826]
+                sm:left-[13px]
+              "
+            />
+
+            <div className="space-y-4">
+              {RECONOCIMIENTOS_LIST.map((item) => {
+                const isOpen = openSlug === item.slug;
+                return (
+                  <div key={item.slug} className="relative">
+                    {/* Nodo circular en la línea de tiempo (doble aro amarillo cuando está activo) */}
                     <span
                       aria-hidden="true"
-                      className="absolute -left-[31px] h-3.5 w-3.5 rounded-full border-2 border-[#F5B800] bg-[#04213C] transition-colors group-open:bg-[#F5B800]"
-                    />
-                    <span>{item.title}</span>
-                  </span>
-                  <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-300 group-open:rotate-180" aria-hidden="true" />
-                </summary>
+                      className={`absolute -left-9 top-3.5 flex items-center justify-center rounded-full transition-all sm:-left-11 ${
+                        isOpen
+                          ? 'h-7 w-7 border-[3px] border-[#F6C826] bg-[#FAF5E8] shadow-[0_0_0_4px_rgba(246,200,38,0.28)]'
+                          : 'left-[-33px] sm:left-[-41px] h-5 w-5 border-[3px] border-[#F6C826] bg-[#FAF5E8]'
+                      }`}
+                    >
+                      {isOpen && <span className="h-2.5 w-2.5 rounded-full bg-[#F6C826]" />}
+                    </span>
 
-                <div className="rounded-b-2xl bg-[#FAF7F2] p-5 text-[#04213C]">
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#0D5E8C]">El logro</p>
-                  <p className="mt-1 text-sm font-bold">{item.achievement}</p>
-                  <p className="mt-3 text-xs font-extrabold uppercase tracking-wider text-[#0D5E8C]">¿Cómo se obtuvo?</p>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-700">{item.howObtained}</p>
-                  <p className="mt-3 border-t border-slate-200 pt-2.5 text-xs font-semibold text-slate-600">
-                    Entidad otorgante: <strong className="text-[#04213C]">{item.entity}</strong>
-                  </p>
-                </div>
-              </details>
-            ))}
+                    {/* Barra de título de cada distinción */}
+                    <button
+                      type="button"
+                      onClick={() => toggleItem(item.slug)}
+                      aria-expanded={isOpen}
+                      className={`touch-target m-btn flex w-full items-center justify-between gap-4 rounded-xl px-5 py-3.5 text-left text-base font-extrabold transition-all sm:text-xl ${
+                        isOpen
+                          ? 'bg-[#F6C826] text-[#04213C] shadow-lg'
+                          : 'border-[1.5px] border-white/85 bg-[#04213C]/75 text-white hover:border-[#F6C826]'
+                      }`}
+                    >
+                      <span>{item.title}</span>
+                      {isOpen ? (
+                        <ChevronUp className="h-5 w-5 shrink-0 stroke-[2.5]" aria-hidden="true" />
+                      ) : (
+                        <ChevronDown className="h-5 w-5 shrink-0 stroke-[2.5]" aria-hidden="true" />
+                      )}
+                    </button>
+
+                    {/* Tarjeta crema desplegable con botón X en la esquina superior derecha como en Canva */}
+                    {isOpen && (
+                      <div className="animate-panel-enter relative mt-1.5 rounded-2xl bg-[#FAF5E8] p-5 pr-12 text-[#04213C] shadow-xl sm:p-6 sm:pr-14">
+                        <button
+                          type="button"
+                          onClick={() => setOpenSlug(null)}
+                          aria-label={`Cerrar detalle de ${item.title}`}
+                          className="
+                            absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full
+                            text-[#04213C] transition hover:bg-[#04213C]/10
+                          "
+                        >
+                          <X className="h-5 w-5 stroke-[2.4]" />
+                        </button>
+
+                        <h3 className="text-base font-extrabold text-[#04213C] sm:text-lg">El logro</h3>
+                        <p className="mt-0.5 text-sm font-medium text-[#04213C]/90 sm:text-base">
+                          {item.achievement}
+                        </p>
+
+                        <h3 className="mt-3.5 text-base font-extrabold text-[#04213C] sm:text-lg">
+                          ¿Cómo se obtuvo?
+                        </h3>
+                        <p className="mt-0.5 text-sm leading-relaxed text-[#04213C]/90 sm:text-base">
+                          {item.howObtained}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          <p className="mt-6 text-right text-base font-extrabold text-[#F5B800]">{SLOGAN}</p>
+          <p className="mt-7 text-xl font-extrabold text-[#F6C826] sm:text-2xl">{SLOGAN}</p>
         </Reveal>
       </div>
     </section>

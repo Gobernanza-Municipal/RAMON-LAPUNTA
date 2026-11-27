@@ -11,18 +11,28 @@ export const GALERIA_PHOTOS = [
     date: 'Julio de 2025',
     location: 'Malecón Wiese – Malecón Pardo',
     credit: 'Municipalidad Distrital de La Punta y Gobierno Regional del Callao',
-    image: '/img/malecon-pardo-noche.jpg',
-    alt: 'Recorrido nocturno por la Unión de Malecones iluminada frente al mar'
+    image: '/img/galeria-foto-1.jpg',
+    alt: 'Vecinos recorriendo de noche la Unión de Malecones iluminada en La Punta'
   },
   {
-    slug: 'patrullaje-malecon-vecinos',
-    title: 'Patrullaje mixto con vecinos',
+    slug: 'corte-cinta-inauguracion-malecones',
+    title: 'Ceremonia de inauguración de obras costeras',
+    album: 'Malecones',
+    date: 'Julio de 2025',
+    location: 'Borde costero, La Punta',
+    credit: 'Municipalidad Distrital de La Punta y Gobierno Regional del Callao',
+    image: '/img/galeria-foto-2.jpg',
+    alt: 'Ceremonia oficial de corte de cinta junto a vecinos y autoridades en La Punta'
+  },
+  {
+    slug: 'encuentro-vecinal-auditorio',
+    title: 'Participación vecinal en jornada comunitaria',
     album: 'Juntas vecinales',
-    date: 'Agosto de 2025',
-    location: 'Malecón Pardo, La Punta',
-    credit: 'Municipalidad Distrital de La Punta',
-    image: '/img/impacto-patrullaje.jpg',
-    alt: 'Serenazgo, PNP y vecinos caminando juntos por el malecón de La Punta'
+    date: '16 de agosto de 2025',
+    location: 'La Punta',
+    credit: 'Municipalidad Distrital de La Punta y Gobierno Regional del Callao',
+    image: '/img/galeria-foto-3.jpg',
+    alt: 'Vecinos de La Punta reunidos durante la ceremonia municipal de juntas vecinales'
   },
   {
     slug: 'entrega-credenciales-juntas-vecinales',
@@ -31,28 +41,38 @@ export const GALERIA_PHOTOS = [
     date: '16 de agosto de 2025',
     location: 'La Punta',
     credit: 'Municipalidad Distrital de La Punta y Gobierno Regional del Callao',
-    image: '/img/galeria-juntas.jpg',
+    image: '/img/galeria-foto-4.jpg',
     alt: 'Ceremonia de entrega de credenciales a las juntas vecinales de La Punta el 16 de agosto de 2025',
     featured: true
   },
   {
-    slug: 'inauguracion-union-malecones',
-    title: 'Inauguración de la Unión de Malecones',
-    album: 'Malecones',
-    date: '2025',
-    location: 'Borde costero, La Punta',
+    slug: 'reconocimiento-integrante-junta-vecinal',
+    title: 'Reconocimiento a representantes vecinales',
+    album: 'Juntas vecinales',
+    date: '16 de agosto de 2025',
+    location: 'La Punta',
     credit: 'Municipalidad Distrital de La Punta y Gobierno Regional del Callao',
-    image: '/img/la-punta-hero-mar.jpg',
-    alt: 'Vista diurna de los 366 metros de la Unión de Malecones junto al océano'
+    image: '/img/galeria-foto-5.jpg',
+    alt: 'Ramón Garay entregando diploma de acreditación a representante vecinal de La Punta'
   },
   {
-    slug: 'mirador-pardo-plan-verano',
-    title: 'Cuidado del litoral y Mirador Pardo',
+    slug: 'palabras-alcalde-sesion-vecinal',
+    title: 'Diálogo directo con las juntas vecinales',
+    album: 'CIAM y OMAPED',
+    date: '16 de agosto de 2025',
+    location: 'La Punta',
+    credit: 'Municipalidad Distrital de La Punta y Gobierno Regional del Callao',
+    image: '/img/galeria-foto-6.jpg',
+    alt: 'Alcalde Ramón Garay dirigiéndose a los vecinos en sesión institucional'
+  },
+  {
+    slug: 'exposicion-nocturna-mirador-malecon',
+    title: 'Exposición fotográfica en la Unión de Malecones',
     album: 'Plan Verano',
-    date: 'Temporada 2026',
-    location: 'Mirador Pardo, La Punta',
-    credit: 'Municipalidad Distrital de La Punta',
-    image: '/img/mirador-pardo-mar.jpg',
-    alt: 'Mirador Pardo sobre el mar de La Punta en jornada de Plan Verano'
+    date: '2025',
+    location: 'Mirador y Unión de Malecones, La Punta',
+    credit: 'Municipalidad Distrital de La Punta y Gobierno Regional del Callao',
+    image: '/img/galeria-foto-7.jpg',
+    alt: 'Vecinos visitando la estructura y muestra fotográfica nocturna en el malecón de La Punta'
   }
 ];
