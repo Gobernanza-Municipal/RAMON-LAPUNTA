@@ -7,11 +7,13 @@ export const MAP_TILE_LAYERS = {
     fallbackUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     options: {
       subdomains: ['0', '1', '2', '3'],
-      maxZoom: 19,
+      maxNativeZoom: 19,
+      maxZoom: 21,
       attribution: '© Google Maps · La Punta, Callao'
     },
     fallbackOptions: {
-      maxZoom: 19,
+      maxNativeZoom: 19,
+      maxZoom: 21,
       attribution: '© Esri World Imagery · La Punta, Callao'
     }
   },
@@ -20,12 +22,14 @@ export const MAP_TILE_LAYERS = {
     fallbackUrl: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
     options: {
       subdomains: ['0', '1', '2', '3'],
-      maxZoom: 19,
+      maxNativeZoom: 19,
+      maxZoom: 21,
       attribution: '© Google Maps · La Punta, Callao'
     },
     fallbackOptions: {
       subdomains: ['a', 'b', 'c'],
-      maxZoom: 19,
+      maxNativeZoom: 19,
+      maxZoom: 21,
       attribution: '© OpenStreetMap · La Punta, Callao'
     }
   }
@@ -53,14 +57,19 @@ export function createCoastalMap(container, { center, zoom = 15, initialLayer = 
   const map = L.map(container, {
     center,
     zoom,
+    minZoom: 13,
+    maxZoom: 21,
+    zoomSnap: 0.25,
+    zoomDelta: 0.5,
     zoomControl: true,
-    scrollWheelZoom: false
+    scrollWheelZoom: true
   });
 
   const tileLayer = attachTileLayerWithFallback(map, initialLayer);
   const overlayGroup = L.layerGroup().addTo(map);
+  const drawGroup = L.layerGroup().addTo(map);
 
-  return { map, tileLayer, overlayGroup };
+  return { map, tileLayer, overlayGroup, drawGroup };
 }
 
 export function switchGoogleTileLayer(map, currentTileLayer, layerKey) {
@@ -73,6 +82,7 @@ export function switchGoogleTileLayer(map, currentTileLayer, layerKey) {
 export function destroyCoastalMap(instance) {
   if (!instance?.map) return;
   instance.overlayGroup?.clearLayers();
+  instance.drawGroup?.clearLayers();
   instance.map.off();
   instance.map.remove();
 }

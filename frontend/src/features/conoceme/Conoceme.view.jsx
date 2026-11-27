@@ -39,8 +39,8 @@ export function ConocemeView() {
       className="relative overflow-hidden bg-white text-white"
     >
       {/* CAPA 1 (FONDO SEPARADO): Vista aérea de la bahía y malecón de La Punta al atardecer */}
-      <div className="relative">
-        <div className="absolute inset-0 bottom-14">
+      <div className="relative overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden">
           <img
             src="/img/hero-avanza-fondo.jpg"
             alt="Vista aérea del malecón y bahía de La Punta al atardecer con botes en el mar"
@@ -60,29 +60,14 @@ export function ConocemeView() {
           />
         </div>
 
-        {/* Franja inferior blanca donde se apoyan las 4 tarjetas como en la portada de Canva */}
-        <div aria-hidden="true" className=" pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-white" />
-
-        <div className="relative mx-auto max-w-7xl px-4 pb-6 pt-6 sm:px-6 lg:pt-8">
-          {/* CAPA 2 (LOGO Y NOMBRE EN LA ESQUINA SUPERIOR IZQUIERDA): Municipalidad de La Punta + Escudo Oficial */}
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
-            <div className="inline-flex items-center gap-3 rounded-2xl bg-white/30 px-3.5 py-2 backdrop-blur-md ring-1 ring-white/40">
-              <div className="leading-none text-[#0F253E]">
-                <span className="block text-xs font-semibold tracking-wide sm:text-sm">
-                  Municipalidad de
-                </span>
-                <span className="mt-0.5 block text-xl font-extrabold tracking-tight sm:text-2xl">
-                  La Punta
-                </span>
-              </div>
-              <img
-                src="/img/escudo-la-punta.png"
-                alt="Escudo Oficial de la Municipalidad Distrital de La Punta"
-                width="46"
-                height="48"
-                className="h-11 w-auto object-contain drop-shadow"
-              />
-            </div>
+        <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 sm:pb-20 lg:pt-8">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <p
+              style={{ '--delay': '0ms' }}
+              className="hero-stagger-item inline-block rounded-lg bg-white/35 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#0F253E] backdrop-blur-sm sm:text-sm"
+            >
+              {MAYOR_PROFILE.heroEyebrow}
+            </p>
 
             <a
               href="#cifras"
@@ -92,66 +77,61 @@ export function ConocemeView() {
             </a>
           </div>
 
-          <div className="grid items-end gap-6 lg:grid-cols-12">
+          <div className="mt-2 grid items-end gap-6 sm:grid-cols-12 sm:items-stretch">
             {/* CAPA 3 (PALABRAS Y BOTONES SEPARADOS): Textos y CTAs independientes con animación por capas */}
-            <div className="pb-6 pt-2 lg:col-span-7 lg:pb-20">
-              <p
-                style={{ '--delay': '0ms' }}
-                className="hero-stagger-item inline-block rounded-lg bg-white/35 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#0F253E] backdrop-blur-sm sm:text-sm"
-              >
-                {MAYOR_PROFILE.heroEyebrow}
-              </p>
+            <div className="flex flex-col justify-between sm:col-span-7">
+              <div>
+                <h1
+                  id="conoceme-title"
+                  className="text-3xl font-extrabold uppercase leading-[1.04] tracking-tight text-white drop-shadow-[0_3px_14px_rgba(4,33,60,0.45)] sm:text-4xl lg:text-[3.5rem]"
+                >
+                  <span className="block">
+                    {MAYOR_PROFILE.heroHeadlineLine1.split(' ').map((word, idx) => (
+                      <React.Fragment key={word}>
+                        <span className="hero-word-mask">
+                          <span style={{ '--word-delay': `${idx * 65}ms` }} className="hero-word-inner">
+                            {word}
+                          </span>
+                        </span>{' '}
+                      </React.Fragment>
+                    ))}
+                  </span>
+                  <span className="block">
+                    {MAYOR_PROFILE.heroHeadlineLine2.split(' ').map((word, idx) => (
+                      <React.Fragment key={word}>
+                        <span className="hero-word-mask">
+                          <span style={{ '--word-delay': `${(idx + 3) * 65}ms` }} className="hero-word-inner">
+                            {word}
+                          </span>
+                        </span>{' '}
+                      </React.Fragment>
+                    ))}
+                  </span>
+                </h1>
 
-              <h1
-                id="conoceme-title"
-                className="mt-3 text-4xl font-extrabold uppercase leading-[1.04] tracking-tight text-white drop-shadow-[0_3px_14px_rgba(4,33,60,0.45)] sm:text-5xl lg:text-[3.65rem]"
-              >
-                <span className="block">
-                  {MAYOR_PROFILE.heroHeadlineLine1.split(' ').map((word, idx) => (
-                    <React.Fragment key={word}>
-                      <span className="hero-word-mask">
-                        <span style={{ '--word-delay': `${idx * 65}ms` }} className="hero-word-inner">
-                          {word}
-                        </span>
-                      </span>{' '}
-                    </React.Fragment>
-                  ))}
-                </span>
-                <span className="block">
-                  {MAYOR_PROFILE.heroHeadlineLine2.split(' ').map((word, idx) => (
-                    <React.Fragment key={word}>
-                      <span className="hero-word-mask">
-                        <span style={{ '--word-delay': `${(idx + 3) * 65}ms` }} className="hero-word-inner">
-                          {word}
-                        </span>
-                      </span>{' '}
-                    </React.Fragment>
-                  ))}
-                </span>
-              </h1>
+                <p
+                  style={{ '--delay': '220ms' }}
+                  className="hero-stagger-item mt-4 max-w-xl text-base font-medium leading-relaxed text-white drop-shadow-[0_2px_8px_rgba(4,33,60,0.55)] sm:text-lg lg:text-xl"
+                >
+                  {MAYOR_PROFILE.heroSubtext}
+                </p>
 
-              <p
-                style={{ '--delay': '220ms' }}
-                className="hero-stagger-item mt-4 max-w-xl text-base font-medium leading-relaxed text-white drop-shadow-[0_2px_8px_rgba(4,33,60,0.55)] sm:text-xl"
-              >
-                {MAYOR_PROFILE.heroSubtext}
-              </p>
-
-              <p
-                style={{ '--delay': '290ms' }}
-                className="hero-stagger-item mt-3 max-w-xl text-xs leading-relaxed text-white/95 drop-shadow-[0_1px_6px_rgba(4,33,60,0.65)] sm:text-sm"
-              >
-                <strong className="text-[#F6C915]">{MAYOR_PROFILE.role}:</strong> {MAYOR_PROFILE.heroIntro}
-              </p>
+                <p
+                  style={{ '--delay': '290ms' }}
+                  className="hero-stagger-item mt-3 max-w-xl text-xs leading-relaxed text-white/95 drop-shadow-[0_1px_6px_rgba(4,33,60,0.65)] sm:text-sm"
+                >
+                  <strong className="text-[#F6C915]">{MAYOR_PROFILE.role}:</strong> {MAYOR_PROFILE.heroIntro}
+                </p>
+              </div>
 
               {/* Dos botones píldora independientes idénticos a Canva: "Ver los Resultados" y "Conoce mi Historia" */}
               <div
                 style={{ '--delay': '360ms' }}
-                className="hero-stagger-item mt-6 flex flex-wrap items-center gap-3.5"
+                className="hero-stagger-item mt-6 flex flex-wrap items-center gap-3"
               >
                 <a
                   href="#impacto"
-                  className="touch-target m-btn inline-flex items-center justify-center rounded-full bg-[#F6C915] px-7 py-3.5 text-sm font-extrabold text-[#0F253E] shadow-xl hover:bg-[#E5B80B] sm:text-base"
+                  className="touch-target m-btn inline-flex items-center justify-center rounded-full bg-[#F6C915] px-6 py-3 text-sm font-extrabold text-[#0F253E] shadow-xl hover:bg-[#E5B80B] lg:px-7 lg:py-3.5 lg:text-base"
                 >
                   Ver los Resultados
                 </a>
@@ -159,16 +139,16 @@ export function ConocemeView() {
                 <button
                   type="button"
                   onClick={openStory}
-                  className="touch-target m-btn inline-flex items-center justify-center rounded-full border-[1.5px] border-white bg-[#0F253E]/55 px-7 py-3.5 text-sm font-bold text-white shadow-lg backdrop-blur-md hover:bg-[#0F253E]/75 sm:text-base"
+                  className="touch-target m-btn inline-flex items-center justify-center rounded-full border-[1.5px] border-white bg-[#0F253E]/55 px-6 py-3 text-sm font-bold text-white shadow-lg backdrop-blur-md hover:bg-[#0F253E]/75 lg:px-7 lg:py-3.5 lg:text-base"
                 >
                   Conoce mi Historia
                 </button>
               </div>
             </div>
 
-            {/* CAPA 4 (PERSONAJE SEPARADO): Retrato PNG transparente de Ramón Garay con camisa blanca */}
-            <div className="hero-photo-settle relative z-10 flex items-end justify-center self-end lg:col-span-5 lg:-mb-12 lg:justify-end">
-              <div className="relative w-full max-w-[360px] sm:max-w-[430px] lg:max-w-[490px]">
+            {/* CAPA 4 (PERSONAJE SEPARADO): Retrato PNG transparente de Ramón Garay más grande y prominente */}
+            <div className="hero-photo-settle relative z-10 flex items-end justify-center sm:col-span-5 sm:justify-end">
+              <div className="relative w-full max-w-[340px] sm:h-full sm:w-full sm:max-w-none">
                 <img
                   src="/img/candidato-ramon-recorte.png"
                   alt="Ramón Ricardo Garay León, Alcalde distrital de La Punta"
@@ -177,14 +157,17 @@ export function ConocemeView() {
                   fetchPriority="high"
                   loading="eager"
                   decoding="async"
-                  className="relative mx-auto block w-full select-none object-contain object-bottom drop-shadow-[0_20px_32px_rgba(4,33,60,0.45)] transition-transform duration-500 hover:scale-[1.015]"
+                  className="mx-auto block w-full select-none object-contain object-bottom drop-shadow-[0_20px_32px_rgba(4,33,60,0.45)] transition-transform duration-500 hover:scale-[1.015] sm:absolute sm:-bottom-8 sm:right-0 sm:h-[118%] sm:w-[115%] sm:max-w-none sm:object-contain sm:object-bottom lg:-bottom-12 lg:h-[128%] lg:w-[122%]"
                 />
               </div>
             </div>
           </div>
+        </div>
+      </div>
 
-          {/* CAPA 5 (4 TARJETAS BLANCAS DE ESTADÍSTICAS SUPERPUESTAS EN LA BASE): +50 Obras, +15,000 Vecinos, 7 Reconocimientos, Plan Verano */}
-          <div className="relative z-20 -mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* CAPA 5 (4 TARJETAS BLANCAS DE ESTADÍSTICAS SUPERPUESTAS EN LA BASE): se adapta a cualquier ancho */}
+      <div className="relative z-20 mx-auto -mt-10 max-w-7xl px-4 pb-6 sm:-mt-12 sm:px-6">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {MAYOR_PROFILE.previewCards.map((card, idx) => (
               <Reveal key={card.id} variant="up" delay={idx * 75}>
                 <a
@@ -211,7 +194,6 @@ export function ConocemeView() {
                 </a>
               </Reveal>
             ))}
-          </div>
         </div>
       </div>
 

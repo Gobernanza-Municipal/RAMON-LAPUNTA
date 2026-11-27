@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Crosshair, ExternalLink, Grid2x2, Layers } from 'lucide-react';
+import { Check, Copy, Crosshair, Grid2x2, Layers, PenTool, Redo2, Trash2, Undo2, X } from 'lucide-react';
 import { LA_PUNTA_CENTER, LA_PUNTA_DISTRICT_BOUNDARY } from '@ramon-lapunta/shared';
 import { createCoastalMap, destroyCoastalMap, switchGoogleTileLayer } from './map.engine.js';
-import { renderCoastalOverlays } from './map.layers.js';
+import { renderCoastalOverlays, renderDrawnPoints } from './map.layers.js';
 
 export function CoastalGoogleMapView({
   markers,
@@ -14,8 +14,21 @@ export function CoastalGoogleMapView({
 }) {
   const containerRef = useRef(null);
   const instanceRef = useRef(null);
-  const [layerMode, setLayerMode] = useState('hybrid');
-  const [showSectors, setShowSectors] = useState(true);
+  const prevSelectedIdRef = useRef(selectedId);
+  const isDrawingRef = useRef(false);
+  const [layerMode, setLayerMode] = useState('roads');
+  const [showSectors, setShowSectors] = useState(false);
+  const [isDrawing, setIsDrawing] = useState(false);
+  const [drawnPoints, setDrawnPoints] = useState([]);
+  const [redoStack, setRedoStack] = useState([]);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    isDrawingRef.current = isDrawing;
+    if (containerRef.current) {
+      containerRef.current.style.cursor = isDrawing ? 'crosshair' : '';
+    }
+  }, [isDrawing]);
 
   const selectedMarker = markers.find((m) => m.id === selectedId) || markers[0];
   const legendSectors = (Array.isArray(sectors) && sectors.length > 0 ? sectors : markers).filter(
@@ -28,9 +41,23 @@ export function CoastalGoogleMapView({
     const instance = createCoastalMap(el, {
       center: LA_PUNTA_CENTER,
       zoom: 15,
-      initialLayer: 'hybrid'
+      initialLayer: 'roads'
     });
     instanceRef.current = instance;
+
+    if (Array.isArray(LA_PUNTA_DISTRICT_BOUNDARY) && LA_PUNTA_DISTRICT_BOUNDARY.length >= 3) {
+      instance.map.fitBounds(LA_PUNTA_DISTRICT_BOUNDARY, { padding: [12, 12], maxZoom: 16 });
+    }
+
+    const handleMapClick = (e) => {
+      if (!isDrawingRef.current) return;
+      const lat = Number(e.latlng.lat.toFixed(6));
+      const lng = Number(e.latlng.lng.toFixed(6));
+      setDrawnPoints((prev) => [...prev, [lat, lng]]);
+      setRedoStack([]);
+    };
+
+    instance.map.on('click', handleMapClick);
 
     const refreshSize = () => {
       instance.map.invalidateSize({ animate: false });
@@ -86,39 +113,93 @@ export function CoastalGoogleMapView({
       onSelect
     });
 
-    if (selectedMarker?.coords) {
-      inst.map.flyTo(selectedMarker.coords, 16, { duration: 0.65 });
+    if (prevSelectedIdRef.current !== selectedId && selectedMarker?.coords) {
+      prevSelectedIdRef.current = selectedId;
+      inst.map.flyTo(selectedMarker.coords, 16.5, { duration: 0.65 });
     }
   }, [markers, selectedId, sectors, routeCoords, showSectors, onSelect, selectedMarker]);
+
+  useEffect(() => {
+    const inst = instanceRef.current;
+    if (!inst) return;
+    renderDrawnPoints(inst.drawGroup, drawnPoints);
+  }, [drawnPoints]);
 
   const handleRecenter = () => {
     const inst = instanceRef.current;
     if (!inst) return;
-    inst.map.fitBounds(LA_PUNTA_DISTRICT_BOUNDARY, { padding: [26, 26], maxZoom: 16 });
+    inst.map.fitBounds(LA_PUNTA_DISTRICT_BOUNDARY, { padding: [12, 12], maxZoom: 17 });
   };
 
-  const gmapsUrl = selectedMarker?.coords
-    ? `https://www.google.com/maps/search/?api=1&query=${selectedMarker.coords[0]},${selectedMarker.coords[1]}`
-    : `https://www.google.com/maps/search/?api=1&query=${LA_PUNTA_CENTER[0]},${LA_PUNTA_CENTER[1]}`;
+  const handleUndo = () => {
+    if (!drawnPoints.length) return;
+    const last = drawnPoints[drawnPoints.length - 1];
+    setDrawnPoints((prev) => prev.slice(0, -1));
+    setRedoStack((prev) => [...prev, last]);
+  };
+
+  const handleRedo = () => {
+    if (!redoStack.length) return;
+    const nextPt = redoStack[redoStack.length - 1];
+    setRedoStack((prev) => prev.slice(0, -1));
+    setDrawnPoints((prev) => [...prev, nextPt]);
+  };
+
+  const handleRemovePoint = (indexToRemove) => {
+    setDrawnPoints((prev) => prev.filter((_, idx) => idx !== indexToRemove));
+  };
+
+  const handleClearPoints = () => {
+    setDrawnPoints([]);
+    setRedoStack([]);
+  };
+
+  const formattedCoords =
+    drawnPoints.length === 0
+      ? ''
+      : `[\n${drawnPoints.map(([lat, lng]) => `  [${lat}, ${lng}]`).join(',\n')}\n]`;
+
+  const handleCopyCoords = async () => {
+    if (!drawnPoints.length) return;
+    try {
+      await navigator.clipboard.writeText(formattedCoords);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   return (
     <div className="relative flex h-full min-h-[380px] flex-col overflow-hidden rounded-2xl border border-white/25 bg-[#04213C] shadow-xl">
       <div
         ref={containerRef}
         aria-label="Mapa sectorizado de Google Maps del distrito de La Punta"
-        className={`w-full flex-1 ${heightClass} z-0`}
+        className={`w-full min-h-[380px] flex-1 ${heightClass} z-0`}
       />
 
       <div className="absolute right-3 top-3 z-[400] flex flex-wrap items-center justify-end gap-1.5">
         <button
           type="button"
+          onClick={() => setIsDrawing((prev) => !prev)}
+          aria-pressed={isDrawing}
+          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold shadow-lg backdrop-blur-md transition ${isDrawing
+            ? 'border-[#22D3EE] bg-[#22D3EE] text-[#04213C]'
+            : 'border-white/25 bg-[#04213C]/90 text-white hover:bg-[#0D5E8C]'
+            }`}
+        >
+          <PenTool className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>{isDrawing ? 'Trazando...' : 'Trazar puntos'}</span>
+        </button>
+
+        <button
+          type="button"
           onClick={() => setShowSectors((prev) => !prev)}
           aria-pressed={showSectors}
-          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold shadow-lg backdrop-blur-md transition ${
-            showSectors
-              ? 'border-[#F5B800] bg-[#F5B800] text-[#04213C]'
-              : 'border-white/25 bg-[#04213C]/90 text-white hover:bg-[#0D5E8C]'
-          }`}
+          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold shadow-lg backdrop-blur-md transition ${showSectors
+            ? 'border-[#F5B800] bg-[#F5B800] text-[#04213C]'
+            : 'border-white/25 bg-[#04213C]/90 text-white hover:bg-[#0D5E8C]'
+            }`}
         >
           <Grid2x2 className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Sectores</span>
@@ -129,18 +210,16 @@ export function CoastalGoogleMapView({
           <button
             type="button"
             onClick={() => setLayerMode('hybrid')}
-            className={`rounded-full px-2.5 py-1 transition ${
-              layerMode === 'hybrid' ? 'bg-[#F5B800] text-[#04213C]' : 'text-white/85 hover:text-white'
-            }`}
+            className={`rounded-full px-2.5 py-1 transition ${layerMode === 'hybrid' ? 'bg-[#F5B800] text-[#04213C]' : 'text-white/85 hover:text-white'
+              }`}
           >
             Satélite
           </button>
           <button
             type="button"
             onClick={() => setLayerMode('roads')}
-            className={`rounded-full px-2.5 py-1 transition ${
-              layerMode === 'roads' ? 'bg-[#F5B800] text-[#04213C]' : 'text-white/85 hover:text-white'
-            }`}
+            className={`rounded-full px-2.5 py-1 transition ${layerMode === 'roads' ? 'bg-[#F5B800] text-[#04213C]' : 'text-white/85 hover:text-white'
+              }`}
           >
             Mapa
           </button>
@@ -165,13 +244,12 @@ export function CoastalGoogleMapView({
                     type="button"
                     disabled={!isSelectable}
                     onClick={() => isSelectable && onSelect?.(sec.id)}
-                    className={`flex w-full items-center gap-1.5 rounded-md px-1.5 py-0.5 text-left transition ${
-                      isActive
-                        ? 'bg-white/15 font-extrabold text-white'
-                        : isSelectable
-                          ? 'text-white/85 hover:bg-white/10'
-                          : 'cursor-default text-white/80'
-                    }`}
+                    className={`flex w-full items-center gap-1.5 rounded-md px-1.5 py-0.5 text-left transition ${isActive
+                      ? 'bg-white/15 font-extrabold text-white'
+                      : isSelectable
+                        ? 'text-white/85 hover:bg-white/10'
+                        : 'cursor-default text-white/80'
+                      }`}
                   >
                     <span
                       aria-hidden="true"
@@ -190,7 +268,83 @@ export function CoastalGoogleMapView({
         </div>
       )}
 
-      <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-[400] flex flex-wrap items-center justify-between gap-2">
+      {(isDrawing || drawnPoints.length > 0) && (
+        <div className="absolute bottom-14 right-3 z-[400] w-80 max-w-[calc(100%-1.5rem)] rounded-xl border border-[#22D3EE]/50 bg-[#04213C]/95 p-3 text-[11px] text-white shadow-2xl backdrop-blur-md">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-extrabold text-[#22D3EE]">
+              Puntos ({drawnPoints.length})
+            </span>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={handleUndo}
+                disabled={!drawnPoints.length}
+                title="Retroceder un punto"
+                aria-label="Retroceder un punto"
+                className="rounded-md bg-white/10 p-1 text-white transition hover:bg-white/20 disabled:opacity-35"
+              >
+                <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={handleRedo}
+                disabled={!redoStack.length}
+                title="Avanzar un punto"
+                aria-label="Avanzar un punto"
+                className="rounded-md bg-white/10 p-1 text-white transition hover:bg-white/20 disabled:opacity-35"
+              >
+                <Redo2 className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={handleClearPoints}
+                disabled={!drawnPoints.length && !redoStack.length}
+                title="Limpiar todo"
+                aria-label="Limpiar todo"
+                className="rounded-md bg-white/10 p-1 text-white transition hover:bg-red-500/80 disabled:opacity-35"
+              >
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyCoords}
+                disabled={!drawnPoints.length}
+                className="inline-flex items-center gap-1 rounded-md bg-[#F5B800] px-2.5 py-1 text-[10px] font-extrabold text-[#04213C] transition hover:bg-[#E0A600] disabled:opacity-35"
+              >
+                {copied ? <Check className="h-3 w-3" aria-hidden="true" /> : <Copy className="h-3 w-3" aria-hidden="true" />}
+                <span>{copied ? '¡Copiado!' : 'Copiar'}</span>
+              </button>
+            </div>
+          </div>
+
+          {drawnPoints.length === 0 ? (
+            <p className="mt-2 rounded-lg border border-white/10 bg-[#021426] px-2.5 py-2 text-[10px] text-slate-300">
+              Haz clic en el mapa para ir agregando puntos uno por uno.
+            </p>
+          ) : (
+            <ol className="mt-2 max-h-32 space-y-1 overflow-y-auto rounded-lg border border-white/15 bg-[#021426] p-2 font-mono text-[10px] text-[#7DD3FC]">
+              {drawnPoints.map(([lat, lng], idx) => (
+                <li key={`${idx}-${lat}-${lng}`} className="flex items-center justify-between gap-2 rounded px-1 py-0.5 hover:bg-white/5">
+                  <span className="truncate">
+                    <strong className="text-[#F5B800]">{idx + 1}.</strong> [{lat}, {lng}]
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleRemovePoint(idx)}
+                    title={`Quitar punto ${idx + 1}`}
+                    aria-label={`Quitar punto ${idx + 1}`}
+                    className="shrink-0 rounded p-0.5 text-slate-400 transition hover:bg-red-500/20 hover:text-red-300"
+                  >
+                    <X className="h-3 w-3" aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      )}
+
+      <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-[400] flex flex-wrap items-center justify-start gap-2">
         <button
           type="button"
           onClick={handleRecenter}
@@ -199,16 +353,6 @@ export function CoastalGoogleMapView({
           <Crosshair className="h-3.5 w-3.5 text-[#F5B800]" aria-hidden="true" />
           <span>Ver toda La Punta</span>
         </button>
-
-        <a
-          href={gmapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-extrabold text-[#04213C] shadow-md transition hover:bg-[#F5B800]"
-        >
-          <span>Abrir en Google Maps</span>
-          <ExternalLink className="h-3 w-3" aria-hidden="true" />
-        </a>
       </div>
     </div>
   );

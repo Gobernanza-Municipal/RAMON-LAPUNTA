@@ -26,6 +26,7 @@ export function renderCoastalOverlays({
   districtBoundary,
   sectors,
   showSectors = true,
+  drawnPoints = [],
   onSelect
 }) {
   overlayGroup.clearLayers();
@@ -103,5 +104,43 @@ export function renderCoastalOverlays({
     }).addTo(overlayGroup);
 
     pin.on('click', () => onSelect?.(item.id));
+  });
+}
+
+export function renderDrawnPoints(drawGroup, drawnPoints = []) {
+  if (!drawGroup) return;
+  drawGroup.clearLayers();
+  if (!Array.isArray(drawnPoints) || drawnPoints.length === 0) return;
+
+  if (drawnPoints.length >= 2) {
+    L.polyline(drawnPoints, {
+      color: '#22D3EE',
+      weight: 3.5,
+      opacity: 0.95,
+      interactive: false
+    }).addTo(drawGroup);
+  }
+
+  if (drawnPoints.length >= 3) {
+    L.polyline([drawnPoints[drawnPoints.length - 1], drawnPoints[0]], {
+      color: '#22D3EE',
+      weight: 2,
+      dashArray: '5, 5',
+      opacity: 0.7,
+      interactive: false
+    }).addTo(drawGroup);
+  }
+
+  drawnPoints.forEach((pt, idx) => {
+    L.marker(pt, {
+      interactive: false,
+      zIndexOffset: 700,
+      icon: L.divIcon({
+        className: 'coastal-leaflet-pin',
+        html: `<div style="display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:9999px;background:#22D3EE;color:#04213C;border:2px solid #04213C;font-size:10px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,0.45);">${idx + 1}</div>`,
+        iconSize: [20, 20],
+        iconAnchor: [10, 10]
+      })
+    }).addTo(drawGroup);
   });
 }

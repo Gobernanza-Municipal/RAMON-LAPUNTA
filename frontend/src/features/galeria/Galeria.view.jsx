@@ -9,10 +9,10 @@ const SLOT_LAYOUT = {
   '-3': { x: -535, w: 175, h: 320, rotateY: 36, scale: 0.96, z: 10 },
   '-2': { x: -362, w: 160, h: 252, rotateY: 26, scale: 0.97, z: 15 },
   '-1': { x: -202, w: 150, h: 200, rotateY: 16, scale: 0.98, z: 20 },
-  '0':  { x: 0,    w: 248, h: 174, rotateY: 0,  scale: 1.0,  z: 30 },
-  '1':  { x: 202,  w: 150, h: 200, rotateY: -16, scale: 0.98, z: 20 },
-  '2':  { x: 362,  w: 160, h: 252, rotateY: -26, scale: 0.97, z: 15 },
-  '3':  { x: 535,  w: 175, h: 320, rotateY: -36, scale: 0.96, z: 10 }
+  '0': { x: 0, w: 248, h: 174, rotateY: 0, scale: 1.0, z: 30 },
+  '1': { x: 202, w: 150, h: 200, rotateY: -16, scale: 0.98, z: 20 },
+  '2': { x: 362, w: 160, h: 252, rotateY: -26, scale: 0.97, z: 15 },
+  '3': { x: 535, w: 175, h: 320, rotateY: -36, scale: 0.96, z: 10 }
 };
 
 export function GaleriaView() {
@@ -127,11 +127,10 @@ export function GaleriaView() {
                   key={album}
                   type="button"
                   onClick={() => selectAlbum(album)}
-                  className={`m-btn rounded-full px-3.5 py-1.5 text-xs font-bold ${
-                    activeAlbum === album
-                      ? 'bg-[#04213C] text-white shadow'
-                      : 'border border-[#04213C]/20 bg-white text-[#04213C] hover:bg-slate-100'
-                  }`}
+                  className={`m-btn rounded-full px-3.5 py-1.5 text-xs font-bold ${activeAlbum === album
+                    ? 'bg-[#04213C] text-white shadow'
+                    : 'border border-[#04213C]/20 bg-white text-[#04213C] hover:bg-slate-100'
+                    }`}
                 >
                   {album}
                 </button>
@@ -148,9 +147,8 @@ export function GaleriaView() {
             onPointerUp={finishDrag}
             onPointerCancel={finishDrag}
             style={{ touchAction: 'pan-y' }}
-            className={`relative mx-auto h-[355px] w-full max-w-[1280px] overflow-hidden select-none [perspective:1100px] ${
-              isDragging ? 'cursor-grabbing' : 'cursor-grab'
-            }`}
+            className={`relative mx-auto h-[355px] w-full max-w-[1280px] overflow-hidden select-none [perspective:1100px] ${isDragging ? 'cursor-grabbing' : 'cursor-grab'
+              }`}
           >
             {photos.map((photo, idx) => {
               let offset = idx - activeIndex;
@@ -187,9 +185,8 @@ export function GaleriaView() {
                       ? 'none'
                       : 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1), width 480ms cubic-bezier(0.22, 1, 0.36, 1), height 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease, box-shadow 380ms ease'
                   }}
-                  className={`group absolute left-1/2 top-1/2 overflow-hidden rounded-2xl bg-white p-1.5 shadow-[0_18px_38px_-12px_rgba(4,33,60,0.32)] ring-1 focus-visible:outline-2 focus-visible:outline-[#0D5E8C] ${
-                    isCenter ? 'ring-2 ring-[#F6C826]' : 'ring-slate-200/90'
-                  }`}
+                  className={`group absolute left-1/2 top-1/2 overflow-hidden rounded-2xl bg-white p-1.5 shadow-[0_18px_38px_-12px_rgba(4,33,60,0.32)] ring-1 focus-visible:outline-2 focus-visible:outline-[#0D5E8C] ${isCenter ? 'ring-2 ring-[#F6C826]' : 'ring-slate-200/90'
+                    }`}
                 >
                   <div className="h-full w-full overflow-hidden rounded-xl bg-slate-100">
                     <img
@@ -228,9 +225,8 @@ export function GaleriaView() {
                   onClick={() => setActiveIndex(idx)}
                   aria-label={`Ir a ${photo.title}`}
                   aria-current={isSelected ? 'true' : undefined}
-                  className={`rounded-full transition-all duration-300 ${
-                    isSelected ? 'h-3 w-3 bg-[#F5B800] scale-110' : 'h-2.5 w-2.5 bg-slate-400/70 hover:bg-slate-500'
-                  }`}
+                  className={`rounded-full transition-all duration-300 ${isSelected ? 'h-3 w-3 bg-[#F5B800] scale-110' : 'h-2.5 w-2.5 bg-slate-400/70 hover:bg-slate-500'
+                    }`}
                 />
               );
             })}

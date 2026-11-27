@@ -58,23 +58,36 @@ export function HablemosView() {
     <section
       id="hablemos"
       aria-labelledby="hablemos-title"
-      className="below-fold-section relative overflow-hidden bg-gradient-to-br from-[#EAF6FC] via-[#FAF7F2] to-[#FEF3C7]/45 pt-16 text-[#04213C]"
+      className="below-fold-section relative overflow-hidden bg-[#EAF6FC] pt-16 text-[#04213C]"
     >
-      <div className="mx-auto grid max-w-7xl items-end gap-10 px-4 pb-16 sm:px-6 lg:grid-cols-12">
-        <Reveal variant="left" className="flex justify-center lg:col-span-5">
-          <figure className="group w-full max-w-sm overflow-hidden rounded-3xl border-2 border-white bg-white shadow-2xl">
-            <div className="overflow-hidden">
-              <img
-                src="/img/alcalde-contacto.jpg"
-                alt="Ramón Garay junto al litoral marino de La Punta"
-                loading="lazy"
-                decoding="async"
-                className="img-zoom aspect-[3/4] w-full object-cover object-top"
-              />
-            </div>
-            <figcaption className="bg-[#04213C] px-4 py-2.5 text-center text-[11px] font-medium text-white/85">
-              Ramón Garay · Cerca de los vecinos de La Punta
-            </figcaption>
+      {/* CAPA 1 (FONDO SEPARADO EN BUENA CALIDAD): Litoral costero de La Punta con degradado luminoso */}
+      <div className="absolute inset-0">
+        <img
+          src="/img/la-punta-hero-mar.jpg"
+          alt="Litoral costero y mar de La Punta"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-left opacity-35"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#EAF6FC]/65 via-[#FAF7F2]/92 via-45% to-[#FEF3C7]/90"
+        />
+      </div>
+
+      <div className="relative mx-auto grid max-w-7xl items-end gap-10 px-4 pb-16 sm:px-6 lg:grid-cols-12">
+        {/* CAPA 2 (PERSONAJE RECORTADO EN PNG TRANSPARENTE): Ramón Garay sin marco */}
+        <Reveal variant="left" className="relative flex justify-center lg:col-span-5 lg:-mb-16">
+          <figure className="relative w-full max-w-md lg:max-w-none">
+            <img
+              src="/img/alcalde-contacto-cutout.png"
+              alt="Ramón Garay junto al litoral marino de La Punta"
+              width="994"
+              height="1330"
+              loading="lazy"
+              decoding="async"
+              className="mx-auto block w-full select-none object-contain object-bottom drop-shadow-[0_18px_28px_rgba(4,33,60,0.28)] transition-transform duration-500 hover:scale-[1.015]"
+            />
           </figure>
         </Reveal>
 
@@ -234,9 +247,8 @@ export function HablemosView() {
                   rel="noopener noreferrer"
                   aria-label={`Seguir en ${social.name}`}
                   style={!social.color.startsWith('bg-') ? { backgroundColor: social.color } : undefined}
-                  className={`touch-target flex h-13 w-13 items-center justify-center rounded-full shadow-lg transition-transform duration-300 hover:-translate-y-1 hover:scale-110 focus-visible:outline-2 focus-visible:outline-[#F5B800] ${
-                    social.color.startsWith('bg-') ? social.color : ''
-                  } ${social.hoverBg}`}
+                  className={`touch-target flex h-13 w-13 items-center justify-center rounded-full shadow-lg transition-transform duration-300 hover:-translate-y-1 hover:scale-110 focus-visible:outline-2 focus-visible:outline-[#F5B800] ${social.color.startsWith('bg-') ? social.color : ''
+                    } ${social.hoverBg}`}
                 >
                   {social.svg}
                 </a>

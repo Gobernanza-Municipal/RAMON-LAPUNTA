@@ -173,6 +173,7 @@ dialog::backdrop {
     opacity: 0;
     transform: translate3d(0, 14px, 0);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
@@ -184,6 +185,7 @@ dialog::backdrop {
     opacity: 0;
     transform: translate3d(0, 105%, 0);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
@@ -195,6 +197,7 @@ dialog::backdrop {
     opacity: 0;
     transform: translate3d(0, 14px, 0) scale(0.975);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -288,9 +291,17 @@ dialog::backdrop {
 
 /* Ken Burns sutil para fondos marítimos */
 @keyframes heroKenBurns {
-  0% { transform: scale(1.02) translate3d(0, 0, 0); }
-  50% { transform: scale(1.08) translate3d(-1%, -0.8%, 0); }
-  100% { transform: scale(1.02) translate3d(0, 0, 0); }
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.08) translate3d(-1%, -0.8%, 0);
+  }
+
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
 }
 
 .hero-ken-burns {
@@ -304,6 +315,7 @@ dialog::backdrop {
     opacity: 0;
     transform: translate3d(0, 18px, 0) scale(0.97);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -317,9 +329,20 @@ dialog::backdrop {
 
 /* Ondas concéntricas del preloader y botón Play */
 @keyframes maritimeRipple {
-  0% { transform: scale(0.92); opacity: 0.8; }
-  75% { transform: scale(1.55); opacity: 0; }
-  100% { transform: scale(1.55); opacity: 0; }
+  0% {
+    transform: scale(0.92);
+    opacity: 0.8;
+  }
+
+  75% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
 }
 
 .maritime-ripple::after {
@@ -334,8 +357,15 @@ dialog::backdrop {
 
 /* Gradiente vivo para el banner de cierre */
 @keyframes coastalShimmer {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 .coastal-shimmer {
@@ -405,6 +435,7 @@ dialog::backdrop {
 }
 
 @media (hover: hover) and (pointer: fine) {
+
   .group:hover .img-zoom,
   .m-zoom:hover .img-zoom {
     transform: scale(1.035);

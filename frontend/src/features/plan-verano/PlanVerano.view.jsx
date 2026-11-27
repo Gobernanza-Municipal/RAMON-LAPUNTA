@@ -43,22 +43,33 @@ export function PlanVeranoView() {
           <div
             role="group"
             aria-label="Selector de temporada Plan Verano"
-            className="inline-flex rounded-full border border-[#04213C]/20 bg-white p-1 shadow-sm"
+            className="relative inline-grid rounded-full border border-[#04213C]/20 bg-white p-1 shadow-sm"
+            style={{ gridTemplateColumns: `repeat(${seasons.length}, minmax(0, 1fr))` }}
           >
-            {seasons.map((season) => (
-              <button
-                key={season}
-                type="button"
-                onClick={() => setSelectedSeason(season)}
-                aria-pressed={selectedSeason === season}
-                className={`touch-target m-btn rounded-full px-4 py-1.5 text-xs font-extrabold ${selectedSeason === season
-                  ? 'bg-[#F5B800] text-[#04213C] shadow-sm'
-                  : 'text-[#04213C]/75 hover:text-[#04213C]'
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-1 left-1 top-1 rounded-full bg-[#F5B800] shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{
+                width: `calc((100% - 0.5rem) / ${seasons.length})`,
+                transform: `translate3d(${Math.max(0, seasons.indexOf(selectedSeason)) * 100}%, 0, 0)`
+              }}
+            />
+            {seasons.map((season) => {
+              const isActive = selectedSeason === season;
+              return (
+                <button
+                  key={season}
+                  type="button"
+                  onClick={() => setSelectedSeason(season)}
+                  aria-pressed={isActive}
+                  className={`touch-target relative z-10 rounded-full px-4 py-1.5 text-xs font-extrabold transition-colors duration-300 ${
+                    isActive ? 'text-[#04213C]' : 'text-[#04213C]/75 hover:text-[#04213C]'
                   }`}
-              >
-                {season}
-              </button>
-            ))}
+                >
+                  {season}
+                </button>
+              );
+            })}
           </div>
         </Reveal>
 

@@ -79,16 +79,14 @@ export function ReconocimientosView() {
                       type="button"
                       onClick={() => toggleItem(item.slug)}
                       aria-label={`Alternar ${item.title}`}
-                      className={`absolute -left-9 top-3.5 flex items-center justify-center rounded-full transition-all duration-300 sm:-left-11 ${
-                        isOpen
-                          ? 'h-7 w-7 scale-110 border-[3px] border-[#F6C826] bg-[#FAF5E8] shadow-[0_0_0_5px_rgba(246,200,38,0.3)]'
-                          : 'left-[-33px] sm:left-[-41px] h-5 w-5 border-[3px] border-[#F6C826] bg-[#FAF5E8] hover:scale-110'
-                      }`}
+                      className={`absolute -left-9 top-3.5 flex items-center justify-center rounded-full transition-all duration-300 sm:-left-11 ${isOpen
+                        ? 'h-7 w-7 scale-110 border-[3px] border-[#F6C826] bg-[#FAF5E8] shadow-[0_0_0_5px_rgba(246,200,38,0.3)]'
+                        : 'left-[-33px] sm:left-[-41px] h-5 w-5 border-[3px] border-[#F6C826] bg-[#FAF5E8] hover:scale-110'
+                        }`}
                     >
                       <span
-                        className={`rounded-full bg-[#F6C826] transition-transform duration-300 ${
-                          isOpen ? 'h-2.5 w-2.5 scale-100' : 'h-2 w-2 scale-0'
-                        }`}
+                        className={`rounded-full bg-[#F6C826] transition-transform duration-300 ${isOpen ? 'h-2.5 w-2.5 scale-100' : 'h-2 w-2 scale-0'
+                          }`}
                       />
                     </button>
 
@@ -97,17 +95,15 @@ export function ReconocimientosView() {
                       type="button"
                       onClick={() => toggleItem(item.slug)}
                       aria-expanded={isOpen}
-                      className={`touch-target m-btn flex w-full items-center justify-between gap-4 rounded-xl px-5 py-3.5 text-left text-base font-extrabold transition-all duration-300 sm:text-xl ${
-                        isOpen
-                          ? 'bg-[#F6C826] text-[#04213C] shadow-lg ring-2 ring-[#F6C826]'
-                          : 'border-[1.5px] border-white/85 bg-[#04213C]/75 text-white hover:translate-x-1 hover:border-[#F6C826] hover:bg-[#073358]/85'
-                      }`}
+                      className={`touch-target m-btn flex w-full items-center justify-between gap-4 rounded-xl px-5 py-3.5 text-left text-base font-extrabold transition-all duration-300 sm:text-xl ${isOpen
+                        ? 'bg-[#F6C826] text-[#04213C] shadow-lg ring-2 ring-[#F6C826]'
+                        : 'border-[1.5px] border-white/85 bg-[#04213C]/75 text-white hover:translate-x-1 hover:border-[#F6C826] hover:bg-[#073358]/85'
+                        }`}
                     >
                       <span>{item.title}</span>
                       <ChevronDown
-                        className={`h-5 w-5 shrink-0 stroke-[2.5] transition-transform duration-300 ${
-                          isOpen ? 'rotate-180 text-[#04213C]' : 'rotate-0 text-white'
-                        }`}
+                        className={`h-5 w-5 shrink-0 stroke-[2.5] transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#04213C]' : 'rotate-0 text-white'
+                          }`}
                         aria-hidden="true"
                       />
                     </button>
@@ -115,15 +111,13 @@ export function ReconocimientosView() {
                     {/* Contenedor animado con transición suave CSS Grid (0fr -> 1fr) + opacidad y desplazamiento */}
                     <div
                       aria-hidden={!isOpen}
-                      className={`grid transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        isOpen ? 'mt-1.5 grid-rows-[1fr] opacity-100' : 'mt-0 grid-rows-[0fr] opacity-0 pointer-events-none'
-                      }`}
+                      className={`grid transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? 'mt-1.5 grid-rows-[1fr] opacity-100' : 'mt-0 grid-rows-[0fr] opacity-0 pointer-events-none'
+                        }`}
                     >
                       <div className="overflow-hidden">
                         <div
-                          className={`relative rounded-2xl bg-[#FAF5E8] p-5 pr-12 text-[#04213C] shadow-xl transition-transform duration-350 sm:p-6 sm:pr-14 ${
-                            isOpen ? 'translate-y-0 scale-100' : '-translate-y-2 scale-[0.98]'
-                          }`}
+                          className={`relative rounded-2xl bg-[#FAF5E8] p-5 pr-12 text-[#04213C] shadow-xl transition-transform duration-350 sm:p-6 sm:pr-14 ${isOpen ? 'translate-y-0 scale-100' : '-translate-y-2 scale-[0.98]'
+                            }`}
                         >
                           <button
                             type="button"

@@ -74,19 +74,17 @@ export function CifrasView() {
                   <li key={item.slug} className="relative">
                     <span
                       aria-hidden="true"
-                      className={`absolute -left-[33px] top-4 h-4 w-4 rounded-full border-2 border-[#F5B800] ${
-                        item.highlight ? 'bg-[#F5B800] ring-4 ring-[#F5B800]/25' : 'bg-white'
-                      }`}
+                      className={`absolute -left-[33px] top-4 h-4 w-4 rounded-full border-2 border-[#F5B800] ${item.highlight ? 'bg-[#F5B800] ring-4 ring-[#F5B800]/25' : 'bg-white'
+                        }`}
                     />
                     <Reveal variant="up" delay={idx * 90}>
                       <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
                         <span className="w-16 shrink-0 pt-2 text-xl font-extrabold text-[#04213C]">{item.year}</span>
                         <article
-                          className={`gpu-card flex-1 rounded-2xl p-4 shadow-sm ${
-                            item.highlight
-                              ? 'bg-[#FDE047] text-[#04213C] ring-2 ring-[#F5B800]'
-                              : 'bg-white text-[#04213C] ring-1 ring-slate-200'
-                          }`}
+                          className={`gpu-card flex-1 rounded-2xl p-4 shadow-sm ${item.highlight
+                            ? 'bg-[#FDE047] text-[#04213C] ring-2 ring-[#F5B800]'
+                            : 'bg-white text-[#04213C] ring-1 ring-slate-200'
+                            }`}
                         >
                           <div className="flex items-center gap-3">
                             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#04213C] text-[#F5B800]">
