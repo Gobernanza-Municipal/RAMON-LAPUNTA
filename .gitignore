@@ -10,8 +10,9 @@ build/
 *.env
 !.env.example
 
-# Datos de auditoría runtime y logs
+# Datos de auditoría runtime, binarios locales y logs
 backend/data/*.json
+bin/*.exe
 *.log
 .bat_test_*.txt
 .DS_Store

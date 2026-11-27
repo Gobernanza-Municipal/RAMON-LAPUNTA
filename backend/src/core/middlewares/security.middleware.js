@@ -14,9 +14,20 @@ export function applySecurityMiddlewares(app) {
     res.removeHeader('Server');
     next();
   });
+  const allowedOrigins = ENV.CORS_ORIGIN.split(',').map((origin) => origin.trim());
   app.use(
     cors({
-      origin: ENV.CORS_ORIGIN.split(',').map((origin) => origin.trim()),
+      origin(origin, callback) {
+        if (
+          !origin ||
+          allowedOrigins.includes(origin) ||
+          origin.endsWith('.trycloudflare.com') ||
+          origin.endsWith('.loca.lt')
+        ) {
+          return callback(null, true);
+        }
+        return callback(null, false);
+      },
       methods: ['GET', 'POST', 'OPTIONS']
     })
   );
