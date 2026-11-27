@@ -86,12 +86,12 @@ export function PlanVeranoView() {
         </div>
 
         <Reveal variant="scale" delay={100} className="mt-5 grid items-stretch gap-6 rounded-3xl border-2 border-[#0D5E8C]/20 bg-gradient-to-br from-[#064E77] via-[#0B6E99] to-[#084469] p-4 shadow-2xl sm:p-6 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="flex flex-col lg:col-span-7">
             <CoastalGoogleMapView
               markers={points}
               selectedId={selectedPointId}
               onSelect={setSelectedPointId}
-              heightClass="h-[360px] sm:h-[430px]"
+              heightClass="min-h-[380px] lg:min-h-full"
             />
           </div>
 

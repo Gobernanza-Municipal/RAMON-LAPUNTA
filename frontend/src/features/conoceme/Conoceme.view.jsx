@@ -30,9 +30,9 @@ export function ConocemeView() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#04213C] via-[#04213C]/85 to-[#04213C]/25" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 lg:pt-16">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <Reveal variant="left" className="lg:col-span-7">
+      <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 lg:pt-12">
+        <div className="grid items-end gap-8 lg:grid-cols-12">
+          <Reveal variant="left" className="pb-4 lg:col-span-6 lg:pb-10">
             <p className="inline-flex items-center gap-2 rounded-full border border-[#14B8C4]/40 bg-[#073358]/80 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#7DD3FC]">
               <span>01 · Conóceme</span>
             </p>
@@ -63,32 +63,27 @@ export function ConocemeView() {
             </div>
           </Reveal>
 
-          <Reveal variant="right" delay={120} className="flex justify-center lg:col-span-5 lg:justify-end">
-            <figure className="coastal-float group relative w-full max-w-sm sm:max-w-md">
+          <Reveal variant="right" delay={120} className="flex items-end justify-center self-end lg:col-span-6 lg:justify-end">
+            <div className="relative w-full max-w-md sm:max-w-lg lg:max-w-[560px] xl:max-w-[600px]">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 rounded-full bg-radial from-[#14B8C4]/30 via-[#F5B800]/12 to-transparent blur-2xl"
+                className="pointer-events-none absolute inset-x-8 bottom-0 top-12 rounded-full bg-radial from-[#14B8C4]/30 via-[#F5B800]/12 to-transparent blur-2xl"
               />
-              <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-white/10 via-[#073358]/40 to-[#04213C]/90 pt-4 shadow-2xl backdrop-blur-[2px]">
-                <img
-                  src="/img/candidato-ramon-recorte.png"
-                  alt="Retrato recortado de Ramón Ricardo Garay León frente al mar de La Punta"
-                  width="800"
-                  height="763"
-                  fetchPriority="high"
-                  loading="eager"
-                  decoding="async"
-                  className="img-zoom mx-auto w-full object-contain object-bottom drop-shadow-[0_18px_28px_rgba(4,33,60,0.65)]"
-                />
-                <figcaption className="border-t border-[#F5B800]/30 bg-[#04213C]/95 px-4 py-2.5 text-center text-xs font-semibold text-[#FAF7F2]">
-                  Gestión distrital {MAYOR_PROFILE.period} · Frente al mar de La Punta
-                </figcaption>
-              </div>
-            </figure>
+              <img
+                src="/img/candidato-ramon-recorte.png"
+                alt="Ramón Ricardo Garay León, Alcalde distrital de La Punta"
+                width="800"
+                height="763"
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
+                className="relative mx-auto block w-full select-none object-contain object-bottom drop-shadow-[0_24px_34px_rgba(4,33,60,0.75)] transition-transform duration-500 hover:scale-[1.015]"
+              />
+            </div>
           </Reveal>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="relative z-10 mt-0 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {MAYOR_PROFILE.previewCards.map((card, idx) => {
             const Icon = CARD_ICONS[card.icon] || Waves;
             return (

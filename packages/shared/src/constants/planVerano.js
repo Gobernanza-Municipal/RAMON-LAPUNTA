@@ -3,22 +3,40 @@ export const PLAN_VERANO_INTRO =
 
 export const PLAN_VERANO_SEASONS = ['2023', '2024', '2025', '2026'];
 
-export const LA_PUNTA_CENTER = [-12.0715, -77.1634];
+export const LA_PUNTA_CENTER = [-12.0716, -77.1632];
+
+/**
+ * Perímetro real ajustado al litoral de la península de La Punta en Google Maps
+ * (Malecón Figueredo / Cantolao al norte, Escuela Naval al oeste, Malecón Pardo / Wiese / Poza de la Arenilla al sur).
+ */
+export const LA_PUNTA_DISTRICT_BOUNDARY = [
+  [-12.0693, -77.1570],
+  [-12.0697, -77.1606],
+  [-12.0704, -77.1646],
+  [-12.0711, -77.1684],
+  [-12.0719, -77.1695],
+  [-12.0731, -77.1691],
+  [-12.0738, -77.1670],
+  [-12.0737, -77.1636],
+  [-12.0732, -77.1602],
+  [-12.0724, -77.1571]
+];
 
 export const PLAN_VERANO_POINTS = [
   {
     id: 'transito',
+    sectorCode: 'S1',
     label: 'Tránsito',
-    sector: 'Sector 1 · Ingreso Av. Grau y Plaza Gálvez',
-    coords: [-12.0696, -77.1588],
+    sector: 'Sector 1 · Ingreso Av. Grau, Bolognesi y Plaza Gálvez',
+    coords: [-12.0708, -77.1588],
     color: '#F5B800',
     image: '/img/serenazgo-fronteras.jpg',
     alt: 'Control vial y desvíos de verano en el ingreso distrital de La Punta',
     polygon: [
-      [-12.0686, -77.1574],
-      [-12.0688, -77.1604],
-      [-12.0708, -77.1602],
-      [-12.0706, -77.1574]
+      [-12.0693, -77.1570],
+      [-12.0697, -77.1606],
+      [-12.0720, -77.1604],
+      [-12.0716, -77.1571]
     ],
     seasons: {
       '2023': { title: 'Ordenamiento vial costero', team: 'Inspectores de Tránsito MDLP', beneficiaries: 'Vecinos y conductores', detail: 'Control de accesos y parqueo ordenado en el ingreso distrital por Av. Grau.', badge: 'Operativo documentado' },
@@ -29,17 +47,19 @@ export const PLAN_VERANO_POINTS = [
   },
   {
     id: 'vigilancia',
+    sectorCode: 'S2',
     label: 'Vigilancia',
-    sector: 'Sector 2 · Malecón Figueredo y Cantolao Norte',
-    coords: [-12.0698, -77.1646],
+    sector: 'Sector 2 · Malecón Figueredo y Playa Cantolao Norte',
+    coords: [-12.0709, -77.1631],
     color: '#38BDF8',
     image: '/img/vigilancia-verano.jpg',
     alt: 'Serenazgo de La Punta vigilando las playas y malecones durante el verano',
     polygon: [
-      [-12.0687, -77.1620],
-      [-12.0693, -77.1670],
-      [-12.0712, -77.1665],
-      [-12.0706, -77.1618]
+      [-12.0697, -77.1606],
+      [-12.0704, -77.1646],
+      [-12.0707, -77.1660],
+      [-12.0722, -77.1656],
+      [-12.0720, -77.1604]
     ],
     seasons: {
       '2023': { title: 'Patrullaje en malecones', team: 'Serenazgo de La Punta', beneficiaries: 'Familias en malecón', detail: 'Presencia disuasiva en Malecón Figueredo, Malecón Pardo y accesos peatonales.', badge: 'Temporada 2023' },
@@ -50,17 +70,21 @@ export const PLAN_VERANO_POINTS = [
   },
   {
     id: 'salvataje',
+    sectorCode: 'S3',
     label: 'Salvataje',
-    sector: 'Sector 3 · Playa Cantolao y Mirador Pardo',
-    coords: [-12.0728, -77.1662],
+    sector: 'Sector 3 · Punta Oeste, Escuela Naval y Mirador Pardo',
+    coords: [-12.0724, -77.1674],
     color: '#EF4444',
     image: '/img/mirador-pardo-mar.jpg',
     alt: 'Litoral de Playa Cantolao y Mirador Pardo con operativo de salvataje PNP',
     polygon: [
-      [-12.0713, -77.1646],
-      [-12.0718, -77.1684],
-      [-12.0742, -77.1678],
-      [-12.0736, -77.1642]
+      [-12.0707, -77.1660],
+      [-12.0711, -77.1684],
+      [-12.0719, -77.1695],
+      [-12.0731, -77.1691],
+      [-12.0738, -77.1670],
+      [-12.0737, -77.1654],
+      [-12.0722, -77.1656]
     ],
     seasons: {
       '2023': { title: 'Rescate acuático preventivo', team: 'Salvataje PNP y Defensa Civil', beneficiaries: 'Bañistas en Cantolao', detail: 'Puestos de auxilio rápido y señalización de banderas en el litoral.', badge: 'Temporada 2023' },
@@ -71,17 +95,21 @@ export const PLAN_VERANO_POINTS = [
   },
   {
     id: 'limpieza',
+    sectorCode: 'S4',
     label: 'Limpieza',
-    sector: 'Sector 4 · Malecón Wiese, Pardo y Playa Arenilla',
-    coords: [-12.0734, -77.1618],
+    sector: 'Sector 4 · Malecón Pardo, Wiese y Poza de la Arenilla',
+    coords: [-12.0728, -77.1624],
     color: '#14B8C4',
     image: '/img/la-punta-hero-mar.jpg',
     alt: 'Borde costero y malecones limpios frente al mar de La Punta',
     polygon: [
-      [-12.0720, -77.1598],
-      [-12.0724, -77.1640],
-      [-12.0746, -77.1636],
-      [-12.0742, -77.1594]
+      [-12.0720, -77.1604],
+      [-12.0722, -77.1656],
+      [-12.0737, -77.1654],
+      [-12.0737, -77.1636],
+      [-12.0732, -77.1602],
+      [-12.0724, -77.1571],
+      [-12.0716, -77.1571]
     ],
     seasons: {
       '2023': { title: 'Playas limpias todo el día', team: 'Limpieza Pública MDLP', beneficiaries: 'Bañistas y ecosistema marino', detail: 'Recolección continua de residuos en playas y malecones.', badge: 'Temporada 2023' },

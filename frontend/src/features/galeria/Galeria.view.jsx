@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Calendar, X } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight, Hand, MapPin, Calendar, X } from 'lucide-react';
 import { GALERIA_INTRO } from '@ramon-lapunta/shared';
 import { Reveal } from '../../components/Reveal.view.jsx';
 import { useGaleria } from './useGaleria.hook.js';
@@ -22,6 +22,52 @@ export function GaleriaView() {
     openLightbox,
     closeLightbox
   } = useGaleria();
+
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStateRef = useRef({ active: false, startX: 0, moved: false });
+
+  const handlePointerDown = (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    dragStateRef.current = { active: true, startX: e.clientX, moved: false };
+    setIsDragging(true);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+
+  const handlePointerMove = (e) => {
+    if (!dragStateRef.current.active) return;
+    const delta = e.clientX - dragStateRef.current.startX;
+    if (Math.abs(delta) > 8) {
+      dragStateRef.current.moved = true;
+    }
+    setDragOffset(Math.max(-180, Math.min(180, delta)));
+  };
+
+  const finishDrag = (e) => {
+    if (!dragStateRef.current.active) return;
+    const delta = e.clientX - dragStateRef.current.startX;
+    dragStateRef.current.active = false;
+    setIsDragging(false);
+    setDragOffset(0);
+
+    if (delta <= -45) {
+      goNext();
+    } else if (delta >= 45) {
+      goPrev();
+    }
+  };
+
+  const handleCardClick = (photo, idx, isCenter) => {
+    if (dragStateRef.current.moved) {
+      dragStateRef.current.moved = false;
+      return;
+    }
+    if (isCenter) {
+      openLightbox(photo);
+    } else {
+      setActiveIndex(idx);
+    }
+  };
 
   return (
     <section
@@ -56,11 +102,10 @@ export function GaleriaView() {
                   key={album}
                   type="button"
                   onClick={() => selectAlbum(album)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
-                    activeAlbum === album
-                      ? 'scale-105 bg-[#04213C] text-white shadow'
-                      : 'border border-[#04213C]/20 bg-white text-[#04213C] hover:bg-slate-100'
-                  }`}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${activeAlbum === album
+                    ? 'scale-105 bg-[#04213C] text-white shadow'
+                    : 'border border-[#04213C]/20 bg-white text-[#04213C] hover:bg-slate-100'
+                    }`}
                 >
                   {album}
                 </button>
@@ -69,43 +114,90 @@ export function GaleriaView() {
           )}
         </Reveal>
 
-        <Reveal variant="scale" delay={100} className="mt-10 flex items-center justify-center gap-3 overflow-hidden py-6 [perspective:1200px]">
-          {photos.map((photo, idx) => {
-            const offset = idx - activeIndex;
-            const isCenter = offset === 0;
-            const rotateY = offset * -14;
-            const scale = isCenter ? 1 : Math.max(0.78, 1 - Math.abs(offset) * 0.11);
+        <Reveal variant="scale" delay={100} className="mt-8">
+          <div
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={finishDrag}
+            onPointerCancel={finishDrag}
+            style={{ touchAction: 'pan-y' }}
+            className={`relative mx-auto h-[230px] w-full overflow-hidden select-none [perspective:1200px] sm:h-[300px] md:h-[340px] ${isDragging ? 'cursor-grabbing' : 'cursor-grab'
+              }`}
+          >
+            {photos.map((photo, idx) => {
+              let offset = idx - activeIndex;
+              if (photos.length > 2) {
+                const half = Math.floor(photos.length / 2);
+                if (offset > half) offset -= photos.length;
+                if (offset < -half) offset += photos.length;
+              }
+              const isCenter = offset === 0;
+              const absOffset = Math.abs(offset);
+              const stepPx = 230;
+              const xPos = offset * stepPx + dragOffset * 0.85;
+              const rotateY = offset * -28 + dragOffset / 20;
+              const scale = isCenter ? 1 : Math.max(0.68, 1 - absOffset * 0.16);
+              const opacity = absOffset > 3 ? 0 : isCenter ? 1 : absOffset === 1 ? 0.92 : 0.65;
+              const zIndex = 30 - absOffset * 8;
 
-            return (
-              <button
-                key={photo.slug}
-                type="button"
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${idx + 1} de ${photos.length}: ${photo.title}`}
-                onClick={() => (isCenter ? openLightbox(photo) : setActiveIndex(idx))}
-                style={{ transform: `rotateY(${rotateY}deg) scale(${scale})` }}
-                className={`group relative shrink-0 overflow-hidden rounded-2xl shadow-xl transition-all duration-500 ease-out focus-visible:outline-2 focus-visible:outline-[#0D5E8C] ${
-                  isCenter
-                    ? 'z-20 w-72 ring-4 ring-[#F5B800] sm:w-[26rem]'
-                    : 'z-10 hidden w-44 opacity-75 hover:opacity-100 md:block lg:w-52'
-                }`}
-              >
-                <img
-                  src={photo.image}
-                  alt={photo.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="img-zoom aspect-[16/10] w-full object-cover object-center"
-                />
-                {isCenter && (
-                  <span className="absolute bottom-2.5 right-2.5 rounded-full bg-[#04213C]/85 px-3 py-1 text-[10px] font-bold text-white backdrop-blur-sm">
-                    Ampliar foto
-                  </span>
-                )}
-              </button>
-            );
-          })}
+              // Trapezoidal perspective clip like the Canva whiteboard mockup
+              let clipPath = 'none';
+              if (offset === -2) {
+                clipPath = 'polygon(0% 12%, 100% 28%, 100% 72%, 0% 88%)';
+              } else if (offset === -1) {
+                clipPath = 'polygon(0% 6%, 100% 16%, 100% 84%, 0% 94%)';
+              } else if (offset === 0) {
+                clipPath = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
+              } else if (offset === 1) {
+                clipPath = 'polygon(0% 16%, 100% 6%, 100% 94%, 0% 84%)';
+              } else if (offset === 2) {
+                clipPath = 'polygon(0% 28%, 100% 12%, 100% 88%, 0% 72%)';
+              }
+
+              return (
+                <button
+                  key={photo.slug}
+                  type="button"
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${idx + 1} de ${photos.length}: ${photo.title}`}
+                  onClick={() => handleCardClick(photo, idx, isCenter)}
+                  style={{
+                    zIndex,
+                    opacity,
+                    clipPath,
+                    pointerEvents: absOffset > 3 ? 'none' : 'auto',
+                    transform: `translate3d(calc(-50% + ${xPos}px), -50%, 0) rotateY(${rotateY}deg) scale(${scale})`,
+                    transition: isDragging
+                      ? 'none'
+                      : 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease, clip-path 420ms ease'
+                  }}
+                  className={`group absolute left-1/2 top-1/2 w-[72vw] max-w-[340px] overflow-hidden rounded-xl shadow-2xl focus-visible:outline-2 focus-visible:outline-[#0D5E8C] sm:w-[320px] md:w-[350px] ${
+                    isCenter ? 'ring-4 ring-[#F5B800]' : 'ring-1 ring-black/20'
+                  }`}
+                >
+                  <img
+                    src={photo.image}
+                    alt={photo.alt}
+                    draggable={false}
+                    loading="lazy"
+                    decoding="async"
+                    className="img-zoom pointer-events-none aspect-[16/10] w-full object-cover object-center"
+                  />
+                  {isCenter && (
+                    <span className="absolute bottom-2.5 right-2.5 rounded-full bg-[#04213C]/85 px-3 py-1 text-[10px] font-bold text-white backdrop-blur-sm">
+                      Ampliar foto
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="mt-1 flex items-center justify-center gap-1.5 text-[11px] font-semibold text-slate-500">
+            <Hand className="h-3.5 w-3.5 text-[#0D5E8C]" aria-hidden="true" />
+            <span>Arrastra con el mouse o desliza para recorrer la galería</span>
+          </p>
         </Reveal>
 
         <div className="mt-3 flex items-center justify-center gap-4">
@@ -126,9 +218,8 @@ export function GaleriaView() {
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Ir a ${photo.title}`}
                 aria-current={idx === activeIndex ? 'true' : undefined}
-                className={`h-3 rounded-full transition-all duration-300 ${
-                  idx === activeIndex ? 'w-7 bg-[#F5B800]' : 'w-3 bg-slate-300 hover:bg-slate-400'
-                }`}
+                className={`h-3 rounded-full transition-all duration-300 ${idx === activeIndex ? 'w-7 bg-[#F5B800]' : 'w-3 bg-slate-300 hover:bg-slate-400'
+                  }`}
               />
             ))}
           </div>

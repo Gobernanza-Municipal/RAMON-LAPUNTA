@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { ArrowRight, MapPin } from 'lucide-react';
-import { IMPACTO_INTRO, UNION_MALECONES_ROUTE } from '@ramon-lapunta/shared';
+import { IMPACTO_INTRO, PLAN_VERANO_POINTS, UNION_MALECONES_ROUTE } from '@ramon-lapunta/shared';
 import { Reveal } from '../../components/Reveal.view.jsx';
 import { CoastalGoogleMapView } from '../../core/map/CoastalGoogleMap.view.jsx';
 import { useImpacto } from './useImpacto.hook.js';
@@ -131,14 +131,15 @@ export function ImpactoView() {
             </div>
           </>
         ) : (
-          <div className="animate-panel-enter mt-8 grid items-center gap-6 rounded-3xl border border-white/20 bg-[#04213C]/85 p-5 backdrop-blur-md lg:grid-cols-12">
-            <div className="lg:col-span-7">
+          <div className="animate-panel-enter mt-8 grid items-stretch gap-6 rounded-3xl border border-white/20 bg-[#04213C]/85 p-5 backdrop-blur-md lg:grid-cols-12">
+            <div className="flex flex-col lg:col-span-7">
               <CoastalGoogleMapView
                 markers={mapMarkers}
                 selectedId={selectedPoint.id}
                 onSelect={setSelectedPointId}
+                sectors={PLAN_VERANO_POINTS}
                 routeCoords={UNION_MALECONES_ROUTE}
-                heightClass="h-[360px] sm:h-[430px]"
+                heightClass="min-h-[380px] lg:min-h-full"
               />
             </div>
 

@@ -11,21 +11,37 @@ export function ReconocimientosView() {
       className="below-fold-section relative overflow-hidden bg-gradient-to-br from-[#04213C] via-[#073358] to-[#04213C] py-16 text-white"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
-        <Reveal variant="left" className="flex justify-center lg:col-span-5">
-          <figure className="group relative w-full max-w-sm overflow-hidden rounded-3xl border-2 border-[#F5B800]/55 bg-[#04213C] shadow-2xl">
-            <div className="overflow-hidden">
+        <Reveal variant="left" className="relative flex justify-center lg:col-span-5">
+          {/* Tarjeta mitad fondo fotográfico del mar con degradado azul al centro como en Canva */}
+          <div className="relative w-full max-w-md overflow-hidden rounded-3xl border-2 border-[#F5B800]/40 bg-[#04213C] shadow-2xl">
+            {/* Mitad izquierda: mar de La Punta */}
+            <div className="absolute inset-0">
               <img
                 src="/img/alcalde-sello.jpg"
+                alt="Fondo del mar y malecón de La Punta"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-left"
+              />
+              {/* Degradado azul horizontal intenso hacia la derecha exactamente como en Canva */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#04213C]/80 to-[#04213C]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#04213C] via-transparent to-transparent" />
+            </div>
+
+            {/* Recorte del personaje sosteniendo el reconocimiento y medalla */}
+            <div className="relative pt-4">
+              <img
+                src="/img/alcalde-reconocimiento-canva.png"
                 alt="Ramón Garay sosteniendo el reconocimiento Sello Municipal frente al mar de La Punta"
                 loading="lazy"
                 decoding="async"
-                className="img-zoom aspect-[3/4] w-full object-cover object-top"
+                className="img-zoom mx-auto aspect-[4/5] w-full object-contain object-bottom drop-shadow-[0_20px_25px_rgba(4,33,60,0.85)]"
               />
             </div>
-            <figcaption className="bg-[#04213C]/95 px-4 py-2.5 text-center text-[11px] text-white/80">
+            <figcaption className="relative border-t border-white/10 bg-[#04213C]/95 px-4 py-2 text-center text-[11px] text-white/80">
               Distinciones institucionales 2024–2026 · La Punta
             </figcaption>
-          </figure>
+          </div>
         </Reveal>
 
         <Reveal variant="right" delay={100} className="lg:col-span-7">
