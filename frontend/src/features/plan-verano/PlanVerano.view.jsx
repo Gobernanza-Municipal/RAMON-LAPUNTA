@@ -51,7 +51,7 @@ export function PlanVeranoView() {
                 type="button"
                 onClick={() => setSelectedSeason(season)}
                 aria-pressed={selectedSeason === season}
-                className={`touch-target rounded-full px-4 py-1.5 text-xs font-extrabold transition-all duration-200 ${selectedSeason === season
+                className={`touch-target m-btn rounded-full px-4 py-1.5 text-xs font-extrabold ${selectedSeason === season
                   ? 'bg-[#F5B800] text-[#04213C] shadow-sm'
                   : 'text-[#04213C]/75 hover:text-[#04213C]'
                   }`}
@@ -73,7 +73,7 @@ export function PlanVeranoView() {
                 key={pt.id}
                 type="button"
                 onClick={() => setSelectedPointId(pt.id)}
-                className={`touch-target inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold transition-all ${isSelected
+                className={`touch-target m-btn inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold ${isSelected
                   ? 'bg-[#04213C] text-[#F5B800] shadow-md ring-2 ring-[#F5B800]'
                   : 'border border-[#04213C]/15 bg-white text-[#04213C] hover:bg-slate-100'
                   }`}
@@ -172,10 +172,10 @@ export function PlanVeranoView() {
                   href={card.actionHref}
                   target={card.external ? '_blank' : undefined}
                   rel={card.external ? 'noopener noreferrer' : undefined}
-                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0D5E8C] hover:text-[#04213C]"
+                  className="m-link-draw mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0D5E8C] hover:text-[#04213C]"
                 >
                   <span>{card.actionLabel}</span>
-                  {card.external && <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />}
+                  {card.external && <ExternalLink className="m-arrow-icon h-3.5 w-3.5" aria-hidden="true" />}
                 </a>
               </article>
             </Reveal>

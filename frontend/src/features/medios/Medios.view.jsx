@@ -20,14 +20,17 @@ export function MediosView() {
     closeItem
   } = useMedios();
 
-  // Vertical drag state for mobile phone view
+  // Vertical drag state for mobile phone view with velocity flick & damping (Emil Kowalski RECIPES.md)
   const [dragY, setDragY] = useState(0);
   const [isDraggingY, setIsDraggingY] = useState(false);
   const dragStartYRef = useRef(0);
+  const dragStartTimeRef = useRef(0);
   const movedYRef = useRef(false);
 
   const handlePointerDownY = (e) => {
+    if (isDraggingY) return;
     dragStartYRef.current = e.clientY;
+    dragStartTimeRef.current = Date.now();
     movedYRef.current = false;
     setIsDraggingY(true);
     e.currentTarget.setPointerCapture?.(e.pointerId);
@@ -37,15 +40,21 @@ export function MediosView() {
     if (!isDraggingY) return;
     const dy = e.clientY - dragStartYRef.current;
     if (Math.abs(dy) > 6) movedYRef.current = true;
-    setDragY(Math.max(-120, Math.min(120, dy)));
+    const sign = Math.sign(dy);
+    const abs = Math.abs(dy);
+    const damped = abs <= 90 ? abs : 90 + (abs - 90) * 0.35;
+    setDragY(sign * Math.min(145, damped));
   };
 
-  const handlePointerUpY = () => {
+  const handlePointerUpY = (e) => {
     if (!isDraggingY) return;
+    const dy = (e?.clientY ?? dragStartYRef.current) - dragStartYRef.current;
+    const elapsed = Math.max(1, Date.now() - dragStartTimeRef.current);
+    const velocity = Math.abs(dy) / elapsed;
     setIsDraggingY(false);
-    if (dragY < -40) {
+    if (dragY < -40 || (dy < -16 && velocity > 0.14)) {
       next();
-    } else if (dragY > 40) {
+    } else if (dragY > 40 || (dy > 16 && velocity > 0.14)) {
       prev();
     }
     setDragY(0);

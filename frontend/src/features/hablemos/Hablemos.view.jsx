@@ -176,9 +176,9 @@ export function HablemosView() {
                   type="checkbox"
                   checked={form.acceptTerms}
                   onChange={handleChange}
-                  className="mt-1 h-4 w-4 accent-[#0D5E8C]"
+                  className="m-check mt-0.5"
                 />
-                <label htmlFor="accept-terms" className="text-xs leading-relaxed text-slate-700">
+                <label htmlFor="accept-terms" className="cursor-pointer text-xs leading-relaxed text-slate-700">
                   He leído y acepto los <strong>Términos y Condiciones del Servicio</strong>.
                 </label>
               </div>
@@ -189,22 +189,22 @@ export function HablemosView() {
                   type="checkbox"
                   checked={form.acceptPrivacy}
                   onChange={handleChange}
-                  className="mt-1 h-4 w-4 accent-[#0D5E8C]"
+                  className="m-check mt-0.5"
                 />
-                <label htmlFor="accept-privacy" className="text-xs leading-relaxed text-slate-700">
+                <label htmlFor="accept-privacy" className="cursor-pointer text-xs leading-relaxed text-slate-700">
                   Acepto el uso de mis datos para fines de contacto conforme a la <strong>Política de Privacidad (Ley N° 29733)</strong>.
                 </label>
               </div>
             </fieldset>
 
             {error && (
-              <p role="alert" className="animate-panel-enter rounded-xl bg-red-50 px-4 py-2.5 text-xs font-bold text-red-700">
+              <p role="alert" className="coastal-toast rounded-xl bg-red-50 px-4 py-2.5 text-xs font-bold text-red-700">
                 {error}
               </p>
             )}
 
             {success && (
-              <p role="status" aria-live="polite" className="animate-panel-enter flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-800">
+              <p role="status" aria-live="polite" className="coastal-toast flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-800">
                 <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{success}</span>
               </p>
@@ -213,7 +213,7 @@ export function HablemosView() {
             <button
               type="submit"
               disabled={loading}
-              className="touch-target w-full rounded-full bg-[#F5B800] px-6 py-3.5 text-sm font-extrabold text-[#04213C] shadow-md transition hover:-translate-y-0.5 hover:bg-[#E0A600] disabled:cursor-not-allowed disabled:opacity-60"
+              className="touch-target m-btn w-full rounded-full bg-[#F5B800] px-6 py-3.5 text-sm font-extrabold text-[#04213C] shadow-md hover:bg-[#E0A600] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? 'Registrando tus datos...' : 'Registrar mis datos'}
             </button>

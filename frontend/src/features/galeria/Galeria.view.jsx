@@ -25,11 +25,20 @@ export function GaleriaView() {
 
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
-  const dragStateRef = useRef({ active: false, startX: 0, moved: false });
+  const dragStateRef = useRef({ active: false, startX: 0, startTime: 0, moved: false });
+
+  // Damping past boundaries (Emil Kowalski RECIPES.md: Drag to dismiss / Friction, not a wall)
+  const dampDelta = (delta) => {
+    const sign = Math.sign(delta);
+    const abs = Math.abs(delta);
+    const damped = abs <= 120 ? abs : 120 + (abs - 120) * 0.35;
+    return sign * Math.min(220, damped);
+  };
 
   const handlePointerDown = (e) => {
+    if (dragStateRef.current.active) return; // Multi-touch protection
     if (e.button !== undefined && e.button !== 0) return;
-    dragStateRef.current = { active: true, startX: e.clientX, moved: false };
+    dragStateRef.current = { active: true, startX: e.clientX, startTime: Date.now(), moved: false };
     setIsDragging(true);
     e.currentTarget.setPointerCapture?.(e.pointerId);
   };
@@ -40,19 +49,21 @@ export function GaleriaView() {
     if (Math.abs(delta) > 8) {
       dragStateRef.current.moved = true;
     }
-    setDragOffset(Math.max(-180, Math.min(180, delta)));
+    setDragOffset(dampDelta(delta));
   };
 
   const finishDrag = (e) => {
     if (!dragStateRef.current.active) return;
     const delta = e.clientX - dragStateRef.current.startX;
+    const elapsed = Math.max(1, Date.now() - dragStateRef.current.startTime);
+    const velocity = Math.abs(delta) / elapsed;
     dragStateRef.current.active = false;
     setIsDragging(false);
     setDragOffset(0);
 
-    if (delta <= -45) {
+    if (delta <= -45 || (delta < -18 && velocity > 0.14)) {
       goNext();
-    } else if (delta >= 45) {
+    } else if (delta >= 45 || (delta > 18 && velocity > 0.14)) {
       goPrev();
     }
   };

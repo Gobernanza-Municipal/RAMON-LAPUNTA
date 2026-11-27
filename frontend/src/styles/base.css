@@ -129,32 +129,99 @@ dialog::backdrop {
   animation: seaWaveFront 7.5s ease-in-out infinite;
 }
 
-/* Scroll-Reveal GPU (exclusivamente transform + opacity) */
+/* Scroll-Reveal GPU (exclusivamente transform + opacity + clip-path) */
 .reveal {
   opacity: 0;
   will-change: transform, opacity;
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.62s var(--m-ease-enter), transform 0.62s var(--m-ease-enter), clip-path 0.65s var(--ease-in-out);
 }
 
 .reveal-up {
-  transform: translate3d(0, 28px, 0);
+  transform: translate3d(0, 22px, 0);
 }
 
 .reveal-left {
-  transform: translate3d(-28px, 0, 0);
+  transform: translate3d(-24px, 0, 0);
 }
 
 .reveal-right {
-  transform: translate3d(28px, 0, 0);
+  transform: translate3d(24px, 0, 0);
 }
 
 .reveal-scale {
-  transform: scale(0.94) translate3d(0, 12px, 0);
+  transform: scale(0.955) translate3d(0, 10px, 0);
+}
+
+.reveal-clip {
+  opacity: 1;
+  clip-path: inset(0 0 100% 0 round 1.25rem);
+  transform: translate3d(0, 10px, 0);
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+.reveal-clip.is-visible {
+  clip-path: inset(0 0 0 0 round 1.25rem);
+}
+
+/* Hero Choreographed Entrance (design-taste-frontend motion.md & skills-main/choreograph) */
+@keyframes heroItemEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroWordMaskRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroPhotoSettle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hero-stagger-item {
+  animation: heroItemEnter 0.56s var(--m-ease-enter) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.hero-word-mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.hero-word-inner {
+  display: inline-block;
+  animation: heroWordMaskRise 0.68s var(--m-ease-enter) both;
+  animation-delay: var(--word-delay, 0ms);
+}
+
+.hero-photo-settle {
+  animation: heroPhotoSettle 0.9s var(--m-ease-enter) 140ms both;
 }
 
 /* Animación de entrada de panel/pestaña */
@@ -287,14 +354,26 @@ dialog::backdrop {
   .hero-ken-burns,
   .stagger-card,
   .maritime-ripple::after,
-  .coastal-shimmer {
+  .coastal-shimmer,
+  .hero-stagger-item,
+  .hero-word-inner,
+  .hero-photo-settle {
     animation: none !important;
   }
 
-  .reveal {
+  .reveal,
+  .reveal-clip {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
     transition: none !important;
+  }
+
+  .gpu-card:hover,
+  .m-btn:hover,
+  .m-btn:active,
+  .group:hover .img-zoom {
+    transform: none !important;
   }
 }
 
@@ -306,19 +385,29 @@ dialog::backdrop {
 .gpu-card {
   contain: layout style;
   transform: translateZ(0);
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.25s ease;
+  transition:
+    transform var(--m-out) var(--m-ease),
+    box-shadow var(--m-out) var(--m-ease),
+    border-color var(--m-out) var(--m-ease);
 }
 
-.gpu-card:hover {
-  transform: translate3d(0, -5px, 0);
-  box-shadow: 0 22px 44px -18px rgba(4, 33, 60, 0.35);
+@media (hover: hover) and (pointer: fine) {
+  .gpu-card:hover {
+    transform: translate3d(0, -3px, 0);
+    box-shadow: 0 22px 44px -18px rgba(4, 33, 60, 0.35);
+    transition-duration: 180ms;
+  }
 }
 
 .img-zoom {
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--m-image-out) var(--m-ease);
   will-change: transform;
 }
 
-.group:hover .img-zoom {
-  transform: scale(1.06);
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .img-zoom,
+  .m-zoom:hover .img-zoom {
+    transform: scale(1.035);
+    transition-duration: var(--m-image);
+  }
 }

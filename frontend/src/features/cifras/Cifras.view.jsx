@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowDown, Bus, HeartPulse, LifeBuoy, Umbrella } from 'lucide-react';
 import { CIFRAS_INTRO, CIFRAS_RESUMEN, CIFRAS_TIMELINE, SLOGAN } from '@ramon-lapunta/shared';
 import { Reveal } from '../../components/Reveal.view.jsx';
+import { AnimatedMetric } from '../../components/AnimatedMetric.view.jsx';
 
 const TIMELINE_ICONS = {
   umbrella: Umbrella,
@@ -44,7 +45,9 @@ export function CifrasView() {
               <div className="mt-5 grid grid-cols-3 gap-2">
                 {CIFRAS_RESUMEN.map((stat) => (
                   <div key={stat.value} className="rounded-xl bg-white/10 p-2.5 text-center transition hover:bg-white/15">
-                    <strong className="block text-sm font-extrabold text-[#F5B800]">{stat.value}</strong>
+                    <strong className="block text-sm font-extrabold text-[#F5B800]">
+                      <AnimatedMetric value={stat.value} />
+                    </strong>
                     <span className="mt-0.5 block text-[10px] leading-tight text-slate-200">{stat.label}</span>
                   </div>
                 ))}
@@ -54,7 +57,7 @@ export function CifrasView() {
             <div className="mt-6 flex flex-col gap-3">
               <a
                 href="#galeria"
-                className="group inline-flex items-center justify-center gap-2 rounded-full border border-[#F5B800] px-4 py-2 text-xs font-bold text-[#F5B800] transition hover:bg-[#F5B800] hover:text-[#04213C]"
+                className="m-btn group inline-flex items-center justify-center gap-2 rounded-full border border-[#F5B800] px-4 py-2 text-xs font-bold text-[#F5B800] hover:bg-[#F5B800] hover:text-[#04213C]"
               >
                 <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
                 <span>Desplázate para explorar</span>
@@ -98,7 +101,9 @@ export function CifrasView() {
                           <div className="mt-3 grid gap-2 sm:grid-cols-2">
                             {item.metrics.map((metric) => (
                               <div key={metric.label} className="rounded-xl bg-white/85 p-3">
-                                <strong className="block text-lg font-extrabold text-[#04213C]">{metric.value}</strong>
+                                <strong className="block text-lg font-extrabold text-[#04213C]">
+                                  <AnimatedMetric value={metric.value} />
+                                </strong>
                                 <span className="block text-xs font-bold text-[#0D5E8C]">{metric.label}</span>
                                 <span className="mt-1 block text-[10px] text-slate-600">
                                   {metric.unit} · {metric.period} · {metric.source}

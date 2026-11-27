@@ -88,7 +88,7 @@ export function NavbarView() {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-all duration-200 ${
+                  className={`m-btn rounded-full px-3.5 py-2 text-xs font-semibold ${
                     isActive
                       ? 'bg-white/15 text-[#F5B800] ring-1 ring-[#F5B800]/50'
                       : 'text-slate-200 hover:bg-white/10 hover:text-white'
@@ -100,7 +100,7 @@ export function NavbarView() {
             })}
             <a
               href="#hablemos"
-              className={`ml-2 rounded-full px-4 py-2 text-xs font-extrabold transition-all duration-200 hover:-translate-y-0.5 ${
+              className={`m-btn ml-2 rounded-full px-4 py-2 text-xs font-extrabold ${
                 activeId === 'hablemos'
                   ? 'bg-[#FAF7F2] text-[#04213C] ring-2 ring-[#F5B800]'
                   : 'bg-[#F5B800] text-[#04213C] hover:bg-[#E0A600]'

@@ -60,15 +60,145 @@
   box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15);
 }
 
-/* Microinteracción elástica Thumb-Zone */
+/* Microinteracción elástica Thumb-Zone y botones (design-taste-frontend motion.css + Emil Kowalski RECIPES.md) */
 .touch-target {
   min-width: 48px;
   min-height: 48px;
-  transition: transform 0.16s ease, background-color 0.2s ease;
+  transition:
+    transform var(--m-press) var(--m-ease),
+    background-color var(--m-out) var(--m-ease),
+    border-color var(--m-out) var(--m-ease),
+    color var(--m-out) var(--m-ease),
+    box-shadow var(--m-out) var(--m-ease);
 }
 
-.touch-target:active {
-  transform: scale(0.96);
+.touch-target:active,
+.m-btn:active {
+  transform: translate3d(0, 1px, 0) scale(0.975);
+}
+
+.m-btn {
+  transition:
+    transform var(--m-press) var(--m-ease),
+    background-color var(--m-out) var(--m-ease),
+    border-color var(--m-out) var(--m-ease),
+    color var(--m-out) var(--m-ease),
+    box-shadow var(--m-out) var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .m-btn:hover {
+    transform: translate3d(0, -1.5px, 0);
+    transition-duration: var(--m-in), var(--m-in), var(--m-in), var(--m-in), var(--m-in);
+  }
+
+  .m-btn:active {
+    transform: translate3d(0, 1px, 0) scale(0.975);
+  }
+
+  .m-btn:hover .m-arrow-icon,
+  .m-link-draw:hover .m-arrow-icon {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+
+.m-arrow-icon {
+  transition: transform var(--m-out) var(--m-ease);
+}
+
+/* Subrayado dibujado de izquierda a derecha (design-taste-frontend motion.css) */
+.m-link-draw {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  background-position: right 0 bottom 0;
+  padding-bottom: 2px;
+  transition: background-size var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease);
+}
+
+.m-link-draw:is(:hover, :focus-visible) {
+  background-size: 100% 1.5px;
+  background-position: left 0 bottom 0;
+  transition-duration: var(--m-in);
+}
+
+/* Checkbox táctico animado (.m-check de design-taste-frontend motion.css) */
+.m-check {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  margin: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1.5px solid #94a3b8;
+  background: #ffffff;
+  display: inline-grid;
+  place-items: center;
+  transition: background-color var(--m-in) var(--m-ease), border-color var(--m-in) var(--m-ease), transform var(--m-press) var(--m-ease);
+}
+
+.m-check::before {
+  content: "";
+  width: 10px;
+  height: 6px;
+  margin-top: -2px;
+  border: solid #04213C;
+  border-width: 0 0 2.2px 2.2px;
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.7);
+  transform-origin: 50% 50%;
+  transition: transform 160ms var(--m-ease), opacity 100ms var(--m-ease);
+}
+
+.m-check:hover:not(:checked) {
+  border-color: #0D5E8C;
+}
+
+.m-check:checked {
+  background-color: #F5B800;
+  border-color: #F5B800;
+}
+
+.m-check:checked::before {
+  opacity: 1;
+  transform: rotate(-45deg) scale(1);
+}
+
+.m-check:active {
+  transform: scale(0.92);
+}
+
+/* Anillo de foco instantáneo y halo en inputs (.m-input de design-taste-frontend motion.css) */
+.coastal-input {
+  transition: border-color var(--m-out) var(--m-ease), box-shadow var(--m-out) var(--m-ease), background-color var(--m-out) var(--m-ease);
+}
+
+.coastal-input:hover {
+  border-color: #64748b;
+}
+
+.coastal-input:focus {
+  outline: none;
+  border-color: #0D5E8C;
+  box-shadow: 0 0 0 1px #0D5E8C, 0 0 0 4px rgba(20, 184, 196, 0.22);
+  transition-duration: 0s;
+}
+
+/* Toast de estado con @starting-style (Emil Kowalski RECIPES.md) */
+.coastal-toast {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 380ms ease, transform 380ms var(--ease-out);
+}
+
+@starting-style {
+  .coastal-toast {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
 }
 
 /* Pulso sonar en pines georreferenciados de Leaflet */

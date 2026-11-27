@@ -54,7 +54,7 @@ export function ImpactoView() {
             <button
               type="button"
               onClick={() => setViewMode('cards')}
-              className={`rounded-full px-4 py-2 text-xs font-bold transition-all duration-200 ${viewMode === 'cards' ? 'bg-[#F5B800] text-[#04213C] shadow' : 'text-white/85 hover:text-white'
+              className={`m-btn rounded-full px-4 py-2 text-xs font-bold ${viewMode === 'cards' ? 'bg-[#F5B800] text-[#04213C] shadow' : 'text-white/85 hover:text-white'
                 }`}
             >
               Acciones por categoría
@@ -62,7 +62,7 @@ export function ImpactoView() {
             <button
               type="button"
               onClick={() => setViewMode('map')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all duration-200 ${viewMode === 'map' ? 'bg-[#F5B800] text-[#04213C] shadow' : 'text-white/85 hover:text-white'
+              className={`m-btn inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold ${viewMode === 'map' ? 'bg-[#F5B800] text-[#04213C] shadow' : 'text-white/85 hover:text-white'
                 }`}
             >
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
@@ -83,7 +83,7 @@ export function ImpactoView() {
                     type="button"
                     aria-selected={isActive}
                     onClick={() => setActiveCategoryId(cat.id)}
-                    className={`touch-target rounded-xl px-4 py-2.5 text-xs font-extrabold transition-all duration-200 ${isActive
+                    className={`touch-target m-btn rounded-xl px-4 py-2.5 text-xs font-extrabold ${isActive
                       ? 'scale-105 bg-[#F5B800] text-[#04213C] shadow-lg'
                       : 'border border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20'
                       }`}
@@ -107,7 +107,7 @@ export function ImpactoView() {
                     <p className="mt-1 text-xs leading-relaxed text-slate-200">{card.benefit}</p>
                   </div>
                   <div className="mt-4">
-                    <div className="overflow-hidden rounded-xl ring-1 ring-white/20">
+                    <div className="m-zoom overflow-hidden rounded-xl ring-1 ring-white/20">
                       <img
                         src={card.image}
                         alt={card.alt}
@@ -119,10 +119,10 @@ export function ImpactoView() {
                     {card.linkHref && (
                       <a
                         href={card.linkHref}
-                        className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#7DD3FC] transition hover:text-[#F5B800]"
+                        className="m-link-draw mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#7DD3FC] hover:text-[#F5B800]"
                       >
                         <span>{card.linkLabel}</span>
-                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                        <ArrowRight className="m-arrow-icon h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     )}
                   </div>

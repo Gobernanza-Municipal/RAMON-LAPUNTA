@@ -7,6 +7,7 @@ export function Reveal({ children, variant = 'up', delay = 0, className = '' }) 
   return (
     <div
       ref={ref}
+      data-visible={visible ? 'true' : undefined}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
       className={`reveal reveal-${variant} ${visible ? 'is-visible' : ''} ${className}`}
     >

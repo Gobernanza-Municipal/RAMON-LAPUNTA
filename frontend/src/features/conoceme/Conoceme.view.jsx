@@ -32,38 +32,68 @@ export function ConocemeView() {
 
       <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 lg:pt-12">
         <div className="grid items-end gap-8 lg:grid-cols-12">
-          <Reveal variant="left" className="pb-4 lg:col-span-6 lg:pb-10">
-            <p className="inline-flex items-center gap-2 rounded-full border border-[#14B8C4]/40 bg-[#073358]/80 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#7DD3FC]">
+          <div className="pb-4 lg:col-span-6 lg:pb-10">
+            <p
+              style={{ '--delay': '0ms' }}
+              className="hero-stagger-item inline-flex items-center gap-2 rounded-full border border-[#14B8C4]/40 bg-[#073358]/80 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#7DD3FC]"
+            >
               <span>01 · Conóceme</span>
             </p>
             <h1 id="conoceme-title" className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              {MAYOR_PROFILE.fullName}
+              {MAYOR_PROFILE.fullName.split(' ').map((word, idx) => (
+                <React.Fragment key={word}>
+                  <span className="hero-word-mask">
+                    <span
+                      style={{ '--word-delay': `${idx * 65}ms` }}
+                      className="hero-word-inner"
+                    >
+                      {word}
+                    </span>
+                  </span>{' '}
+                </React.Fragment>
+              ))}
             </h1>
-            <p className="mt-2 text-lg font-bold text-[#38BDF8] sm:text-xl">{MAYOR_PROFILE.role}</p>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-100/95 sm:text-base">
+            <p
+              style={{ '--delay': '180ms' }}
+              className="hero-stagger-item mt-2 text-lg font-bold text-[#38BDF8] sm:text-xl"
+            >
+              {MAYOR_PROFILE.role}
+            </p>
+            <p
+              style={{ '--delay': '260ms' }}
+              className="hero-stagger-item mt-4 max-w-2xl text-sm leading-relaxed text-slate-100/95 sm:text-base"
+            >
               {MAYOR_PROFILE.heroIntro}
             </p>
-            <p className="mt-5 text-lg font-extrabold text-[#F5B800] sm:text-xl">{SLOGAN}</p>
+            <p
+              style={{ '--delay': '330ms' }}
+              className="hero-stagger-item mt-5 text-lg font-extrabold text-[#F5B800] sm:text-xl"
+            >
+              {SLOGAN}
+            </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-4">
+            <div
+              style={{ '--delay': '400ms' }}
+              className="hero-stagger-item mt-6 flex flex-wrap items-center gap-4"
+            >
               <button
                 type="button"
                 onClick={openStory}
-                className="touch-target group inline-flex items-center gap-2 rounded-full bg-[#F5B800] px-6 py-3 text-sm font-extrabold text-[#04213C] shadow-lg transition hover:bg-[#E0A600] focus-visible:outline-2 focus-visible:outline-white"
+                className="touch-target m-btn group inline-flex items-center gap-2 rounded-full bg-[#F5B800] px-6 py-3 text-sm font-extrabold text-[#04213C] shadow-lg hover:bg-[#E0A600] focus-visible:outline-2 focus-visible:outline-white"
               >
                 <span>Ver mi historia completa</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                <ArrowRight className="m-arrow-icon h-4 w-4" aria-hidden="true" />
               </button>
               <a
                 href="#plan-verano"
-                className="touch-target inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
+                className="touch-target m-btn inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/20"
               >
                 <span>Explorar Plan Verano</span>
               </a>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal variant="right" delay={120} className="flex items-end justify-center self-end lg:col-span-6 lg:justify-end">
+          <div className="hero-photo-settle flex items-end justify-center self-end lg:col-span-6 lg:justify-end">
             <div className="relative w-full max-w-md sm:max-w-lg lg:max-w-[560px] xl:max-w-[600px]">
               <div
                 aria-hidden="true"
@@ -80,7 +110,7 @@ export function ConocemeView() {
                 className="relative mx-auto block w-full select-none object-contain object-bottom drop-shadow-[0_24px_34px_rgba(4,33,60,0.75)] transition-transform duration-500 hover:scale-[1.015]"
               />
             </div>
-          </Reveal>
+          </div>
         </div>
 
         <div className="relative z-10 mt-0 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
