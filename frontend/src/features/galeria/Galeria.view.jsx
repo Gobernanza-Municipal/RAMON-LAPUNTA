@@ -3,16 +3,15 @@ import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Calendar, X } from 'luci
 import { Reveal } from '../../components/Reveal.view.jsx';
 import { useGaleria } from './useGaleria.hook.js';
 
-// Geometría 3D en abanico cóncavo de 7 tarjetas: cada foto mantiene sus esquinas redondeadas de tarjeta
-// al moverse y rotar en perspectiva 3D (rotateY), sin perder forma de tarjeta durante la transición.
+// Geometría 3D en abanico equilibrado: las tarjetas respetan la proporción real de cada foto sin recorte extremo.
 const SLOT_LAYOUT = {
-  '-3': { x: -535, w: 175, h: 320, rotateY: 36, scale: 0.96, z: 10 },
-  '-2': { x: -362, w: 160, h: 252, rotateY: 26, scale: 0.97, z: 15 },
-  '-1': { x: -202, w: 150, h: 200, rotateY: 16, scale: 0.98, z: 20 },
-  '0': { x: 0, w: 248, h: 174, rotateY: 0, scale: 1.0, z: 30 },
-  '1': { x: 202, w: 150, h: 200, rotateY: -16, scale: 0.98, z: 20 },
-  '2': { x: 362, w: 160, h: 252, rotateY: -26, scale: 0.97, z: 15 },
-  '3': { x: 535, w: 175, h: 320, rotateY: -36, scale: 0.96, z: 10 }
+  '-3': { x: -510, w: 185, h: 255, rotateY: 32, scale: 0.9, z: 10 },
+  '-2': { x: -355, w: 200, h: 270, rotateY: 22, scale: 0.94, z: 15 },
+  '-1': { x: -195, w: 215, h: 285, rotateY: 12, scale: 0.97, z: 20 },
+  '0': { x: 0, w: 265, h: 320, rotateY: 0, scale: 1.0, z: 30 },
+  '1': { x: 195, w: 215, h: 285, rotateY: -12, scale: 0.97, z: 20 },
+  '2': { x: 355, w: 200, h: 270, rotateY: -22, scale: 0.94, z: 15 },
+  '3': { x: 510, w: 185, h: 255, rotateY: -32, scale: 0.9, z: 10 }
 };
 
 export function GaleriaView() {
@@ -162,6 +161,9 @@ export function GaleriaView() {
               const slot = SLOT_LAYOUT[clampedKey];
               const isCenter = offset === 0;
               const isVisible = Math.abs(offset) <= 3;
+              const isWide = Boolean(photo.featured);
+              const cardW = isCenter && isWide ? 390 : slot.w;
+              const cardH = isCenter && isWide ? 245 : slot.h;
               const xPos = slot.x + dragOffset * 0.72;
               const dynRotateY = slot.rotateY - dragOffset * 0.06;
 
@@ -174,8 +176,8 @@ export function GaleriaView() {
                   aria-label={`${idx + 1} de ${photos.length}: ${photo.title}`}
                   onClick={() => handleCardClick(photo, idx, isCenter)}
                   style={{
-                    width: `${slot.w}px`,
-                    height: `${slot.h}px`,
+                    width: `${cardW}px`,
+                    height: `${cardH}px`,
                     zIndex: slot.z,
                     opacity: isVisible ? 1 : 0,
                     pointerEvents: isVisible ? 'auto' : 'none',
@@ -188,14 +190,14 @@ export function GaleriaView() {
                   className={`group absolute left-1/2 top-1/2 overflow-hidden rounded-2xl bg-white p-1.5 shadow-[0_18px_38px_-12px_rgba(4,33,60,0.32)] ring-1 focus-visible:outline-2 focus-visible:outline-[#0D5E8C] ${isCenter ? 'ring-2 ring-[#F6C826]' : 'ring-slate-200/90'
                     }`}
                 >
-                  <div className="h-full w-full overflow-hidden rounded-xl bg-slate-100">
+                  <div className="h-full w-full overflow-hidden rounded-xl bg-slate-900">
                     <img
                       src={photo.image}
                       alt={photo.alt}
                       draggable={false}
                       loading="lazy"
                       decoding="async"
-                      className="img-zoom pointer-events-none h-full w-full object-cover object-center"
+                      className="img-zoom pointer-events-none h-full w-full object-cover object-top"
                     />
                   </div>
                 </button>

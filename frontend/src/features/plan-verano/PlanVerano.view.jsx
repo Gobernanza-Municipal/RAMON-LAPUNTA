@@ -2,7 +2,7 @@ import React from 'react';
 import { Car, CheckCircle2, ExternalLink, LifeBuoy, MapPin, Shield, Sparkles, Users, Waves } from 'lucide-react';
 import { PLAN_VERANO_INTRO, PREVENCION_CARDS } from '@ramon-lapunta/shared';
 import { Reveal } from '../../components/Reveal.view.jsx';
-import { CoastalGoogleMapView } from '../../core/map/CoastalGoogleMap.view.jsx';
+import { GeovisorPreviewCard } from '../../components/GeovisorPreviewCard.view.jsx';
 import { usePlanVerano } from './usePlanVerano.hook.js';
 
 const POINT_ICONS = {
@@ -98,11 +98,14 @@ export function PlanVeranoView() {
 
         <Reveal variant="scale" delay={100} className="mt-5 grid items-stretch gap-6 rounded-3xl border-2 border-[#0D5E8C]/20 bg-gradient-to-br from-[#064E77] via-[#0B6E99] to-[#084469] p-4 shadow-2xl sm:p-6 lg:grid-cols-12">
           <div className="flex flex-col lg:col-span-7">
-            <CoastalGoogleMapView
-              markers={points}
-              selectedId={selectedPointId}
-              onSelect={setSelectedPointId}
-              heightClass="min-h-[380px] lg:min-h-full"
+            <GeovisorPreviewCard
+              title="Geovisor · Plan Verano"
+              subtitle="Abre el Geovisor en pantalla completa para recorrer los 4 sectores del operativo costero, el perímetro de La Punta y Poza de la Arenilla."
+              activeLabel={`${activePoint.sectorCode} · ${activePoint.label} (${selectedSeason})`}
+              activeSector={activePoint.sector}
+              coords={activePoint.coords}
+              image={activePoint.image || '/img/la-punta-hero-mar.jpg'}
+              href="/?vista=geovisor&modo=plan-verano"
             />
           </div>
 

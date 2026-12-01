@@ -201,33 +201,115 @@
   }
 }
 
-/* Pulso sonar en pines georreferenciados de Leaflet */
-.coastal-leaflet-pin {
-  background: transparent !important;
-  border: 0 !important;
+/* Mapa 3D MapLibre + Three.js del Geovisor */
+.coastal-map-canvas .maplibregl-ctrl-top-left {
+  top: 10px;
+  left: 10px;
 }
 
-.leaflet-pin-pulse {
-  position: absolute;
-  inset: -4px;
+.coastal-map-canvas.is-coord-mode,
+.coastal-map-canvas.is-coord-mode .maplibregl-canvas-container,
+.coastal-map-canvas.is-coord-mode .maplibregl-canvas {
+  cursor: crosshair !important;
+}
+
+.coastal-pin3d {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transform-origin: bottom center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coastal-pin3d:hover,
+.coastal-pin3d.is-active {
+  transform: translate3d(0, -5px, 0) scale(1.1);
+  z-index: 20;
+}
+
+.coastal-pin3d-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 4px 10px;
   border-radius: 9999px;
-  border: 2px solid #F5B800;
-  animation: oceanPulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  background: rgba(4, 33, 60, 0.95);
+  color: #ffffff;
+  border: 2px solid var(--pin-c, #F5B800);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 10px 22px -6px rgba(4, 33, 60, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.coastal-pin3d.is-active .coastal-pin3d-card {
+  background: #F5B800;
+  color: #04213C;
+  box-shadow: 0 0 0 3px #ffffff, 0 12px 26px rgba(4, 33, 60, 0.6);
+}
+
+.coastal-pin3d-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--pin-c, #F5B800);
+  color: #04213C;
+  font-size: 9.5px;
+  font-weight: 900;
+}
+
+.coastal-pin3d.is-active .coastal-pin3d-code {
+  background: #04213C;
+  color: #F5B800;
+}
+
+.coastal-pin3d-stem {
+  width: 2px;
+  height: 12px;
+  background: var(--pin-c, #F5B800);
+}
+
+.coastal-pin3d-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--pin-c, #F5B800);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 4px rgba(245, 184, 0, 0.28), 0 4px 10px rgba(4, 33, 60, 0.5);
+}
+
+.coastal-map-canvas.hide-coastal-names .coastal-pin3d-text {
+  display: none !important;
+}
+
+.coastal-map-canvas.hide-coastal-names .coastal-pin3d-card {
+  padding: 4px;
+}
+
+.coastal-draw-pin {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #22D3EE;
+  color: #04213C;
+  border: 2px solid #04213C;
+  font-size: 10px;
+  font-weight: 900;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
   pointer-events: none;
 }
 
-/* Tooltip de sectores en Google Maps */
-.coastal-sector-tooltip {
-  background: rgba(4, 33, 60, 0.94) !important;
-  color: #FAF7F2 !important;
-  border: 1px solid rgba(245, 184, 0, 0.7) !important;
-  border-radius: 0.75rem !important;
-  padding: 6px 10px !important;
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif !important;
-  font-size: 11px !important;
-  box-shadow: 0 10px 24px rgba(4, 33, 60, 0.45) !important;
-}
-
-.coastal-sector-tooltip::before {
-  border-top-color: rgba(4, 33, 60, 0.94) !important;
+.coastal-orbit-active {
+  box-shadow: 0 0 0 4px rgba(20, 184, 196, 0.35), 0 10px 20px -6px rgba(4, 33, 60, 0.45);
 }

@@ -82,8 +82,8 @@ export function HablemosView() {
             <img
               src="/img/alcalde-contacto-cutout.png"
               alt="Ramón Garay junto al litoral marino de La Punta"
-              width="994"
-              height="1330"
+              width="896"
+              height="1200"
               loading="lazy"
               decoding="async"
               className="mx-auto block w-full select-none object-contain object-bottom drop-shadow-[0_18px_28px_rgba(4,33,60,0.28)] transition-transform duration-500 hover:scale-[1.015]"

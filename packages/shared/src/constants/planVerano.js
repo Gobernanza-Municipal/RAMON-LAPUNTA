@@ -242,7 +242,10 @@ export const PREVENCION_CARDS = [
     external: false
   }
 ];
-/*[
+/**
+ * Perímetro separado del Humedal Costero Poza de la Arenilla / espigón sur de La Punta.
+ */
+export const LA_PUNTA_ARENILLA_BOUNDARY = [
   [-12.074929, -77.162652],
   [-12.074914, -77.162774],
   [-12.074995, -77.162721],
@@ -392,4 +395,9 @@ export const PREVENCION_CARDS = [
   [-12.074744, -77.162113],
   [-12.074861, -77.162411],
   [-12.074895, -77.1625]
-]*/
+];
+
+export const LA_PUNTA_BOUNDARIES = [
+  LA_PUNTA_DISTRICT_BOUNDARY,
+  LA_PUNTA_ARENILLA_BOUNDARY
+];

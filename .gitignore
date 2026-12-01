@@ -17,3 +17,5 @@ bin/*.exe
 .bat_test_*.txt
 .DS_Store
 Thumbs.db
+topoexport-*/
+topoexport-*.zip

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { PreloaderView } from './components/Preloader.view.jsx';
 import { NavbarView } from './components/Navbar.view.jsx';
 import { OceanWaveDivider } from './components/OceanWaveDivider.view.jsx';
@@ -13,7 +13,35 @@ import { GaleriaView } from './features/galeria/index.js';
 import { MediosView } from './features/medios/index.js';
 import { HablemosView } from './features/hablemos/index.js';
 
+const GeovisorPageView = lazy(() => import('./features/geovisor/GeovisorPage.view.jsx'));
+
+function isGeovisorRoute() {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  const vista = params.get('vista');
+  return (
+    vista === 'geovisor' ||
+    vista === 'mapa-3d' ||
+    window.location.pathname === '/geovisor' ||
+    window.location.pathname === '/mapa-3d'
+  );
+}
+
 export default function App() {
+  if (isGeovisorRoute()) {
+    return (
+      <Suspense
+        fallback={
+          <div className="flex h-[100dvh] w-screen items-center justify-center bg-[#04213C] text-sm font-extrabold text-[#F5B800]">
+            Cargando Geovisor 3D de La Punta...
+          </div>
+        }
+      >
+        <GeovisorPageView />
+      </Suspense>
+    );
+  }
+
   return (
     <>
       <div className="scroll-progress-bar" aria-hidden="true" />

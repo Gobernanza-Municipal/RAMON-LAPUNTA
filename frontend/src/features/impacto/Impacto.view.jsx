@@ -1,8 +1,7 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { ArrowRight, HardHat, HeartPulse, MapPin, Shield, TrendingUp, Users, CircleDot } from 'lucide-react';
-import { PLAN_VERANO_POINTS, UNION_MALECONES_ROUTE } from '@ramon-lapunta/shared';
 import { Reveal } from '../../components/Reveal.view.jsx';
-import { CoastalGoogleMapView } from '../../core/map/CoastalGoogleMap.view.jsx';
+import { GeovisorPreviewCard } from '../../components/GeovisorPreviewCard.view.jsx';
 import { useImpacto } from './useImpacto.hook.js';
 
 const CATEGORY_ICONS = {
@@ -26,11 +25,6 @@ export function ImpactoView() {
     selectedPoint,
     setSelectedPointId
   } = useImpacto();
-
-  const mapMarkers = useMemo(
-    () => mapaPuntos.map((pt) => ({ ...pt, label: pt.name, badgeText: `${pt.id}. ${pt.name}` })),
-    [mapaPuntos]
-  );
 
   return (
     <section
@@ -156,13 +150,14 @@ export function ImpactoView() {
         ) : (
           <div className="animate-panel-enter mt-8 grid items-stretch gap-6 rounded-3xl border border-white/20 bg-[#04213C]/85 p-5 backdrop-blur-md lg:grid-cols-12">
             <div className="flex flex-col lg:col-span-7">
-              <CoastalGoogleMapView
-                markers={mapMarkers}
-                selectedId={selectedPoint.id}
-                onSelect={setSelectedPointId}
-                sectors={PLAN_VERANO_POINTS}
-                routeCoords={UNION_MALECONES_ROUTE}
-                heightClass="min-h-[380px] lg:min-h-full"
+              <GeovisorPreviewCard
+                title="Geovisor · Obras en La Punta"
+                subtitle="Abre el Geovisor en una ventana independiente para explorar las obras georreferenciadas, los sectores trazados y la ruta Unión de Malecones."
+                activeLabel={`Punto ${selectedPoint.id} · ${selectedPoint.name}`}
+                activeSector={selectedPoint.sector}
+                coords={selectedPoint.coords}
+                image="/img/impacto-fondo-limpio.jpg"
+                href="/?vista=geovisor&modo=obras"
               />
             </div>
 
