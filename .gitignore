@@ -17,5 +17,10 @@ bin/*.exe
 .bat_test_*.txt
 .DS_Store
 Thumbs.db
-topoexport-*/
-topoexport-*.zip
+/topoexport-*/
+/topoexport-*.zip
+/Anfiteatro*/
+/Central de Videovigilancia*/
+/Unión de malecones*/
+/*-2026*Z-1-001/
+/*.zip

@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Calendar, X } from 'lucide-react';
+import { GALERIA_INTRO, GALERIA_TITULAR } from '@ramon-lapunta/shared';
 import { Reveal } from '../../components/Reveal.view.jsx';
 import { useGaleria } from './useGaleria.hook.js';
 
@@ -103,10 +104,10 @@ export function GaleriaView() {
             id="galeria-title"
             className="mt-2 text-3xl font-extrabold tracking-tight text-[#04213C] sm:text-5xl"
           >
-            La Punta en imágenes
+            {GALERIA_TITULAR}
           </h2>
           <p className="mt-2 text-sm font-medium text-[#415A77] sm:text-base">
-            Ramón Garay y los vecinos de La Punta
+            {GALERIA_INTRO}
           </p>
 
           <button

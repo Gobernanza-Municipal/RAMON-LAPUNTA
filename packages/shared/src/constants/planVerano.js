@@ -1,7 +1,32 @@
+export const PLAN_VERANO_TITULAR = 'Antes de que llegues al mar, La Punta ya está en marcha';
+
 export const PLAN_VERANO_INTRO =
-  'Antes de que llegues a la playa, ya hay equipos organizando los accesos, vigilando el litoral y preparando la atención ante emergencias. Elige una temporada y descubre cómo fue el operativo.';
+  'Cuando La Punta recibe a miles de visitantes, el trabajo empieza en los accesos y sigue en los malecones y las playas. Elige una temporada para ver cómo se organizó el tránsito, dónde se reforzó la vigilancia y cómo se prepararon los equipos para responder ante emergencias.';
 
 export const PLAN_VERANO_SEASONS = ['2023', '2024', '2025', '2026'];
+
+export const PLAN_VERANO_SEASON_HIGHLIGHTS = {
+  '2023': {
+    metric: 'Primer verano del periodo',
+    summary: 'El 1 de enero de 2023 sirve como referencia en el balance municipal de la jornada inaugural de 2024.',
+    source: 'Balance municipal Plan Verano'
+  },
+  '2024': {
+    metric: '25 000 ingresos en el primer día',
+    summary: 'Aproximadamente 25 000 personas ingresaron el 1 de enero de 2024. Se dispusieron cambios de sentido en Gamarra y Miguel Grau.',
+    source: 'Notas municipales Plan Verano 2024'
+  },
+  '2025': {
+    metric: '35 agentes · S/ 325 420,50',
+    summary: 'Entre enero y abril se desplegaron 35 agentes en playas y puestos de control clave con presupuesto aprobado de S/ 325 420,50.',
+    source: 'Audiencia Pública I 2025'
+  },
+  '2026': {
+    metric: '47,6 % menos incidencias',
+    summary: 'El comparativo municipal reportó 5 184 incidencias en 2025 y 2 718 en 2026: 2 466 incidencias menos.',
+    source: 'Audiencias Públicas I y II 2026'
+  }
+};
 
 export const LA_PUNTA_CENTER = [-12.0716, -77.1632];
 
@@ -224,10 +249,27 @@ export const PLAN_VERANO_POINTS = [
 
 export const PREVENCION_CARDS = [
   {
+    slug: 'plan-verano-operativo',
+    title: 'Plan Verano',
+    subtitle: 'Tránsito y salvataje',
+    metric: '47,6 % menos incidencias en 2026',
+    image: '/img/vigilancia-verano.jpg',
+    alt: 'Operativo municipal Plan Verano en playas y accesos de La Punta',
+    description:
+      'Ingreso ordenado por av. Gamarra y salida por av. Miguel Grau, puestos fijos en Malecón Pardo, La Bocana y Parque Delfín, y salvataje con PNP y motos acuáticas.',
+    actionLabel: 'Explorar Geovisor Plan Verano',
+    actionHref: '/?vista=geovisor&modo=plan-verano',
+    external: false
+  },
+  {
     slug: 'oleajes-anomalos',
     title: 'Oleajes anómalos',
-    subtitle: 'Prevención en Cantolao y litoral',
-    description: 'Monitoreo de avisos de la Dirección de Hidrografía y Navegación (DHN), cierre preventivo de accesos a playas y colocación de barreras de contención en el borde costero.',
+    subtitle: 'Prevención en el litoral',
+    metric: '160 sacos de arena · 60 canalizadores',
+    image: '/img/la-punta-hero-mar.jpg',
+    alt: 'Defensa costera y prevención ante oleajes anómalos en la Poza La Arenilla',
+    description:
+      'Despliegue preventivo en la Poza La Arenilla con 160 sacos de arena y 60 canalizadores, monitoreo de avisos DHN y cierre preventivo de accesos a playas.',
     actionLabel: 'Ver avisos oficiales DHN',
     actionHref: 'https://www.dhn.mil.pe/',
     external: true
@@ -235,9 +277,13 @@ export const PREVENCION_CARDS = [
   {
     slug: 'sismo-y-tsunami',
     title: 'Sismo y tsunami',
-    subtitle: 'Simulacros y rutas de evacuación',
-    description: 'Simulacros vecinales, señalización de rutas oficiales y edificios de evacuación vertical articulados con la certificación internacional Tsunami Ready.',
-    actionLabel: 'Ver reconocimiento Tsunami Ready',
+    subtitle: 'Simulacros de evacuación',
+    metric: '4 745 participantes · May–ago 2026',
+    image: '/img/tsunami-ready-foto.jpg',
+    alt: 'Simulacro de evacuación vertical ante sismo y tsunami en La Punta',
+    description:
+      'Prepararnos también es cuidar La Punta: 4 745 participantes en simulacros entre mayo y agosto de 2026, rutas señalizadas y certificación UNESCO Tsunami Ready.',
+    actionLabel: 'Conoce cómo se prepara La Punta',
     actionHref: '#reconocimientos',
     external: false
   }

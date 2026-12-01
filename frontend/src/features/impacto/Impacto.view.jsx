@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, HardHat, HeartPulse, MapPin, Shield, TrendingUp, Users, CircleDot } from 'lucide-react';
+import { IMPACTO_INTRO, IMPACTO_TITULAR } from '@ramon-lapunta/shared';
 import { Reveal } from '../../components/Reveal.view.jsx';
 import { GeovisorPreviewCard } from '../../components/GeovisorPreviewCard.view.jsx';
 import { useImpacto } from './useImpacto.hook.js';
@@ -50,8 +51,11 @@ export function ImpactoView() {
             Impacto en la comunidad
           </h2>
           <div className="mx-auto mt-3 h-1.5 w-32 rounded-full bg-[#FBC91B]" />
-          <p className="mt-3 text-base font-medium text-white sm:text-lg">
-            La Punta · Resultados documentados de 2025
+          <p className="mt-3 text-base font-extrabold text-[#FBC91B] sm:text-lg">
+            {IMPACTO_TITULAR}
+          </p>
+          <p className="mt-1.5 text-sm font-medium text-white/90 sm:text-base">
+            {IMPACTO_INTRO}
           </p>
 
           <div className="mt-4 inline-flex rounded-full border border-white/25 bg-[#04213C]/70 p-1 backdrop-blur-sm">
@@ -170,6 +174,9 @@ export function ImpactoView() {
                   <span className="text-[11px] font-bold text-[#0D5E8C]">{selectedPoint.sector}</span>
                 </div>
                 <h3 className="mt-2 text-lg font-extrabold">{selectedPoint.name}</h3>
+                {selectedPoint.period && (
+                  <p className="mt-1 text-[11px] font-bold text-slate-600">{selectedPoint.period}</p>
+                )}
                 <p className="mt-2 text-xs font-bold text-[#0D5E8C]">¿Por qué se hizo?</p>
                 <p className="text-xs leading-relaxed text-slate-700">{selectedPoint.why}</p>
                 <p className="mt-2 text-xs font-bold text-[#0D5E8C]">¿Qué aporta a la comunidad?</p>

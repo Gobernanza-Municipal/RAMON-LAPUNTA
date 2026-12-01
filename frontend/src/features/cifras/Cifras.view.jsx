@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDown, Bus, HeartPulse, LifeBuoy, Umbrella } from 'lucide-react';
+import { ArrowDown, Bus, ExternalLink, HeartPulse, LifeBuoy, Umbrella } from 'lucide-react';
 import { CIFRAS_INTRO, CIFRAS_RESUMEN, CIFRAS_TIMELINE, SLOGAN } from '@ramon-lapunta/shared';
 import { Reveal } from '../../components/Reveal.view.jsx';
 import { AnimatedMetric } from '../../components/AnimatedMetric.view.jsx';
@@ -117,6 +117,18 @@ export function CifrasView() {
                                 <strong>{item.mobilityNote.title}:</strong> {item.mobilityNote.detail}
                               </span>
                             </div>
+                          )}
+
+                          {item.sourceUrl && (
+                            <a
+                              href={item.sourceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="m-link-draw mt-3 inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#0D5E8C] hover:text-[#04213C]"
+                            >
+                              <span>{item.sourceLabel || 'Ver audiencia oficial'}</span>
+                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                            </a>
                           )}
                         </article>
                       </div>

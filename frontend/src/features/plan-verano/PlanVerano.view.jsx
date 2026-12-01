@@ -1,6 +1,11 @@
 import React from 'react';
 import { Car, CheckCircle2, ExternalLink, LifeBuoy, MapPin, Shield, Sparkles, Users, Waves } from 'lucide-react';
-import { PLAN_VERANO_INTRO, PREVENCION_CARDS } from '@ramon-lapunta/shared';
+import {
+  PLAN_VERANO_INTRO,
+  PLAN_VERANO_SEASON_HIGHLIGHTS,
+  PLAN_VERANO_TITULAR,
+  PREVENCION_CARDS
+} from '@ramon-lapunta/shared';
 import { Reveal } from '../../components/Reveal.view.jsx';
 import { GeovisorPreviewCard } from '../../components/GeovisorPreviewCard.view.jsx';
 import { usePlanVerano } from './usePlanVerano.hook.js';
@@ -25,6 +30,7 @@ export function PlanVeranoView() {
   } = usePlanVerano();
 
   const ActiveIcon = POINT_ICONS[activePoint.id] || LifeBuoy;
+  const seasonHighlight = PLAN_VERANO_SEASON_HIGHLIGHTS[selectedSeason];
 
   return (
     <section id="plan-verano" aria-labelledby="plan-verano-title" className="below-fold-section bg-[#FAF7F2] py-16 text-[#04213C]">
@@ -34,9 +40,10 @@ export function PlanVeranoView() {
             <div className="flex items-center gap-3">
               <span className="rounded-xl bg-[#F5B800] px-3 py-1 text-lg font-extrabold text-[#04213C]">03.</span>
               <h2 id="plan-verano-title" className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Plan Verano en La Punta
+                Plan Verano y prevención
               </h2>
             </div>
+            <p className="mt-1.5 text-sm font-bold text-[#0D5E8C] sm:text-base">{PLAN_VERANO_TITULAR}</p>
             <div className="mt-2 h-1.5 w-44 rounded-full bg-[#14B8C4]" />
           </div>
 
@@ -74,6 +81,21 @@ export function PlanVeranoView() {
         </Reveal>
 
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-700">{PLAN_VERANO_INTRO}</p>
+
+        {seasonHighlight && (
+          <div
+            key={selectedSeason}
+            className="animate-panel-enter mt-4 flex flex-col justify-between gap-2 rounded-2xl border border-[#0D5E8C]/20 bg-white px-5 py-3.5 shadow-sm sm:flex-row sm:items-center"
+          >
+            <div>
+              <span className="inline-block rounded-full bg-[#F5B800]/25 px-2.5 py-0.5 text-[11px] font-extrabold text-[#04213C]">
+                Temporada {selectedSeason} · {seasonHighlight.metric}
+              </span>
+              <p className="mt-1 text-xs leading-relaxed text-slate-700 sm:text-sm">{seasonHighlight.summary}</p>
+            </div>
+            <span className="shrink-0 text-[11px] font-bold text-[#0D5E8C]">{seasonHighlight.source}</span>
+          </div>
+        )}
 
         <div className="mt-5 flex flex-wrap gap-2">
           {points.map((pt) => {
@@ -170,27 +192,47 @@ export function PlanVeranoView() {
           </article>
         </Reveal>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
           {PREVENCION_CARDS.map((card, idx) => (
-            <Reveal key={card.slug} variant="up" delay={idx * 110}>
-              <article className="gpu-card flex h-full flex-col justify-between rounded-2xl border border-[#14B8C4]/30 bg-white p-6 shadow-sm">
+            <Reveal key={card.slug} variant="up" delay={idx * 90}>
+              <article className="gpu-card group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#14B8C4]/30 bg-white shadow-sm">
                 <div>
-                  <div className="flex items-center gap-2 text-[#0D5E8C]">
-                    <Waves className="h-5 w-5" aria-hidden="true" />
-                    <span className="text-xs font-extrabold uppercase tracking-wider">{card.subtitle}</span>
+                  {card.image && (
+                    <div className="relative overflow-hidden bg-[#04213C]">
+                      <img
+                        src={card.image}
+                        alt={card.alt || card.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="img-zoom aspect-[16/10] w-full object-cover object-center"
+                      />
+                      {card.metric && (
+                        <span className="absolute bottom-2.5 left-2.5 rounded-full bg-[#04213C]/90 px-3 py-1 text-[10px] font-extrabold text-[#F5B800] backdrop-blur-sm">
+                          {card.metric}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                  <div className="p-5">
+                    <div className="flex items-center gap-2 text-[#0D5E8C]">
+                      <Waves className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span className="text-[11px] font-extrabold uppercase tracking-wider">{card.subtitle}</span>
+                    </div>
+                    <h3 className="mt-1.5 text-lg font-extrabold text-[#04213C]">{card.title}</h3>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">{card.description}</p>
                   </div>
-                  <h3 className="mt-2 text-lg font-extrabold text-[#04213C]">{card.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{card.description}</p>
                 </div>
-                <a
-                  href={card.actionHref}
-                  target={card.external ? '_blank' : undefined}
-                  rel={card.external ? 'noopener noreferrer' : undefined}
-                  className="m-link-draw mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0D5E8C] hover:text-[#04213C]"
-                >
-                  <span>{card.actionLabel}</span>
-                  {card.external && <ExternalLink className="m-arrow-icon h-3.5 w-3.5" aria-hidden="true" />}
-                </a>
+                <div className="px-5 pb-5">
+                  <a
+                    href={card.actionHref}
+                    target={card.external ? '_blank' : undefined}
+                    rel={card.external ? 'noopener noreferrer' : undefined}
+                    className="m-link-draw inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0D5E8C] hover:text-[#04213C]"
+                  >
+                    <span>{card.actionLabel}</span>
+                    {card.external && <ExternalLink className="m-arrow-icon h-3.5 w-3.5" aria-hidden="true" />}
+                  </a>
+                </div>
               </article>
             </Reveal>
           ))}

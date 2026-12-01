@@ -1,5 +1,7 @@
+export const RECONOCIMIENTOS_TITULAR = 'El trabajo detrás de cada reconocimiento';
+
 export const RECONOCIMIENTOS_INTRO =
-  'Detrás de cada reconocimiento hay un trabajo que puedes conocer. Abre una distinción para ver qué se logró y cómo se obtuvo.';
+  'Dos ediciones del Sello Municipal y un reconocimiento internacional por la preparación ante tsunamis cuentan distintas partes de esta historia. Abre cada distinción para conocer quién la otorgó y qué trabajo hubo detrás.';
 
 export const RECONOCIMIENTOS_LIST = [
   {
@@ -7,9 +9,9 @@ export const RECONOCIMIENTOS_LIST = [
     year: '2024',
     title: '2024 · Sello Municipal Platinum',
     entity: 'Ministerio de Desarrollo e Inclusión Social (MIDIS)',
-    achievement: 'Insignia Platinum del MIDIS',
+    achievement: 'Insignia Platinum del Premio Sello Municipal «Incluir para Crecer»',
     howObtained:
-      'Por superar las metas nacionales de gestión local orientada a resultados en servicios públicos, protección social y atención oportuna al ciudadano.',
+      'Reconoce acciones municipales de desarrollo e inclusión social orientadas a resultados en servicios públicos y atención oportuna al ciudadano (Audiencia I 2025).',
     defaultOpen: false
   },
   {
@@ -17,19 +19,19 @@ export const RECONOCIMIENTOS_LIST = [
     year: '2025',
     title: '2025 · Sello Municipal Platinum',
     entity: 'Ministerio de Desarrollo e Inclusión Social (MIDIS)',
-    achievement: 'Insignia Platinum del Midis',
+    achievement: 'Insignia Platinum por segundo año consecutivo (2023–2026)',
     howObtained:
-      'Por cumplir metas de desarrollo infantil temprano e inclusión social.',
+      'La Punta volvió a obtener la insignia del MIDIS cumpliendo metas de desarrollo infantil temprano e inclusión social, entre más de 1 850 municipalidades participantes y 600 premiadas (Audiencia I 2026).',
     defaultOpen: true
   },
   {
     slug: 'tsunami-ready-2026',
     year: '2026',
-    title: '2026 · Tsunami Ready',
-    entity: 'INDECI y Comisión Oceanográfica Intergubernamental (UNESCO-COI)',
-    achievement: 'Reconocimiento internacional de comunidad preparada frente a tsunamis',
+    title: '2026 · Tsunami Ready: una comunidad preparada',
+    entity: 'Comisión Oceanográfica Intergubernamental (UNESCO-COI) e INDECI',
+    achievement: 'Reconocimiento internacional de comunidad preparada frente a tsunamis (Marzo 2026)',
     howObtained:
-      'Mediante mapas oficiales de inundación y evacuación, señalización en todo el distrito, simulacros ciudadanos y protocolos activos frente al mar.',
+      'El proceso incluyó 12 indicadores con avances verificados en alerta temprana, señalización, rutas de evacuación vertical y preparación comunitaria.',
     defaultOpen: false
   }
 ];

@@ -10,12 +10,12 @@ export const MAYOR_PROFILE = {
   heroHeadlineLine1: '¡LA PUNTA AVANZA',
   heroHeadlineLine2: 'CON HECHOS!',
   heroSubtext:
-    '4 años de obras, seguridad y bienestar que transformaron nuestro distrito de corazón. ¡Gracias por ser parte del cambio!',
-  headline: 'Soy Ramón Garay: vecino antes que alcalde, y punteño de corazón.',
+    'Soy Ramón Garay. El 1 de enero de 2023 juramenté como alcalde de La Punta para el periodo 2023–2026. Recorre esta etapa junto a tus vecinos.',
+  headline: 'Soy Ramón Garay. Punteño de corazón, vecino de La Punta.',
   subheadline:
-    'Cuatro años sirviendo al distrito que me vio crecer, con la convicción de que las grandes transformaciones empiezan escuchando en la calle y cumpliendo en los hechos.',
+    'Aquí te invito a recorrer esta etapa conmigo: desde la Unión de Malecones y los servicios municipales hasta el trabajo de los equipos que cuidan nuestras playas y nos ayudan a prepararnos ante una emergencia.',
   heroIntro:
-    'Soy Ramón Garay. En 2021 asumí la alcaldía de La Punta para completar el periodo municipal. El 1 de enero de 2023 juramenté para el periodo 2023–2026. Te invito a conocer esta etapa a través de los lugares y servicios que compartimos.',
+    'Soy Ramón Garay. El 1 de enero de 2023 juramenté como alcalde de La Punta para el periodo 2023–2026. Aquí te invito a recorrer esta etapa conmigo: desde la Unión de Malecones y los servicios municipales hasta el trabajo de los equipos que cuidan nuestras playas y nos ayudan a prepararnos ante una emergencia.',
   storySections: [
     {
       id: 'puntono-conviccion',
@@ -25,62 +25,62 @@ export const MAYOR_PROFILE = {
     {
       id: 'buena-gestion',
       title: 'Mi mayor logro: demostrar que la buena gestión cambia vidas',
-      body: 'Logramos convertir a La Punta en un referente de orden y modernidad. Desde un Plan Verano exitoso hasta programas que abrazan a quienes más lo necesitan en el CIAM y OMAPED, demostramos que cuando se trabaja de la mano con el buen vecino, todo es posible.'
+      body: 'Logramos convertir a La Punta en un referente de orden y modernidad. Desde la Unión de Malecones y el Plan Verano hasta programas que acompañan a quienes más lo necesitan en el CIAM, el Comedor del Abuelo y OMAPED, demostramos que trabajando con los vecinos todo es posible.'
     }
   ],
   timelineMilestones: [
     {
       year: '2021',
-      title: 'Sucesión municipal con responsabilidad',
+      title: 'Sucesión municipal tras el fallecimiento de su antecesor',
       description:
-        'Asumió la alcaldía distrital de La Punta tras el fallecimiento de Pío Salazar Villarán, garantizando continuidad institucional y atención directa al vecino.'
+        'Asumió la alcaldía distrital de La Punta por sucesión tras el fallecimiento de Pío Salazar Villarán, garantizando continuidad institucional y atención directa al vecino.'
     },
     {
       year: '1 de enero de 2023',
       title: 'Juramentación periodo 2023–2026',
       description:
-        'Juramentó como alcalde electo para el periodo 2023–2026, consolidando obras costeras, seguridad ciudadana, inclusión social y prevención frente al mar.'
+        'Juramentó como alcalde electo para el periodo 2023–2026 (nota municipal «Juramentación», 03/01/2023), consolidando obras costeras, seguridad ciudadana, inclusión social y prevención frente al mar.'
     }
   ],
   previewCards: [
     {
       id: 'obras',
       icon: 'briefcase',
-      metric: '+50',
-      inlineLabel: 'Obras',
-      line1: 'Entregadas',
-      title: '+50 Obras',
-      subtitle: 'Entregadas · Unión de Malecones',
+      metric: '6',
+      inlineLabel: 'Puntos',
+      line1: 'Unión de Malecones',
+      title: 'Unión de Malecones',
+      subtitle: 'Un espacio recuperado para volver a encontrarnos frente al mar',
       targetHref: '#impacto'
     },
     {
       id: 'vecinos',
       icon: 'handUsers',
-      metric: '+15,000',
-      line1: 'Vecinos',
-      line2: 'Beneficiados',
-      title: '+15,000 Vecinos',
-      subtitle: 'Beneficiados en la comunidad',
+      metric: '130',
+      line1: 'Beneficiarios',
+      line2: 'Comedor del Abuelo',
+      title: '130 beneficiarios',
+      subtitle: 'Comedor del Abuelo · Enero–agosto 2025',
       targetHref: '#cifras'
     },
     {
       id: 'reconocimiento',
       icon: 'award',
-      metric: '7',
-      line1: 'Reconocimientos',
-      line2: 'Nacionales',
-      title: '7 Reconocimientos',
-      subtitle: 'Nacionales · Sello Municipal Platinum',
+      metric: '2',
+      line1: 'Ediciones Platinum',
+      line2: 'Sello Municipal',
+      title: '2 ediciones Platinum',
+      subtitle: 'Sello Municipal MIDIS · 2024 y 2025',
       targetHref: '#reconocimientos'
     },
     {
       id: 'plan-verano',
       icon: 'sun',
-      metric: '',
-      line1: 'Plan Verano',
-      line2: '100% Exitoso',
-      title: 'Plan Verano',
-      subtitle: '100% Exitoso · Temporada 2026',
+      metric: '4',
+      line1: 'Veranos para',
+      line2: 'explorar',
+      title: '4 veranos para explorar',
+      subtitle: 'Plan Verano y prevención · 2023–2026',
       targetHref: '#plan-verano'
     }
   ]

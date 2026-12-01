@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Clock,
   Compass,
+  ExternalLink,
   Images,
   Lock,
   MessageCircle,
@@ -15,7 +16,7 @@ import {
   Wifi,
   X
 } from 'lucide-react';
-import { calculateReadingTime } from '@ramon-lapunta/shared';
+import { calculateReadingTime, MEDIOS_INTRO, MEDIOS_TITULAR } from '@ramon-lapunta/shared';
 import { Reveal } from '../../components/Reveal.view.jsx';
 import { useMedios } from './useMedios.hook.js';
 
@@ -100,7 +101,10 @@ export function MediosView() {
             Blog y medios
           </h2>
           <p className="mt-2 text-base font-semibold text-[#081F3F] sm:text-xl">
-            Entrevistas y presentaciones de Ramón Garay
+            {MEDIOS_TITULAR}
+          </p>
+          <p className="mt-1.5 text-xs font-medium text-[#1E3A5F] sm:text-sm">
+            {MEDIOS_INTRO}
           </p>
           <div className="mx-auto mt-3 h-1.5 w-32 rounded-full bg-[#F6C826]" />
         </Reveal>
@@ -379,6 +383,17 @@ export function MediosView() {
               <h1 id="medio-modal-title" className="mt-3 text-2xl font-extrabold">{selectedItem.title}</h1>
               <p className="mt-3 text-sm font-semibold text-slate-700">{selectedItem.summary}</p>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">{selectedItem.body}</p>
+              {selectedItem.externalUrl && (
+                <a
+                  href={selectedItem.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="touch-target m-btn mt-5 inline-flex items-center gap-2 rounded-full bg-[#F6C826] px-5 py-2.5 text-xs font-extrabold text-[#04213C] shadow hover:bg-[#E5B716]"
+                >
+                  <span>{selectedItem.ctaLabel} en gob.pe</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
         )}

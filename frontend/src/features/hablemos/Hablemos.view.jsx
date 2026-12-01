@@ -99,11 +99,13 @@ export function HablemosView() {
             <div>
               <p className="text-xs font-extrabold uppercase tracking-widest text-[#0D5E8C]">08 · Hablemos</p>
               <h2 id="hablemos-title" className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Sigamos en contacto
+                Vecino, sigamos en contacto
               </h2>
             </div>
           </div>
-          <p className="mt-2 text-sm font-semibold text-slate-700">Déjanos tus datos para mantenernos en contacto.</p>
+          <p className="mt-2 text-sm font-semibold text-slate-700">
+            Gracias por recorrer conmigo el legado de La Punta. Si quieres que sigamos en contacto, déjame tus datos.
+          </p>
 
           <form
             onSubmit={handleSubmit}

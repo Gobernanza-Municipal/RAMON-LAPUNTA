@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown, X } from 'lucide-react';
-import { RECONOCIMIENTOS_LIST, SLOGAN } from '@ramon-lapunta/shared';
+import { RECONOCIMIENTOS_INTRO, RECONOCIMIENTOS_LIST, RECONOCIMIENTOS_TITULAR, SLOGAN } from '@ramon-lapunta/shared';
 import { Reveal } from '../../components/Reveal.view.jsx';
 
 export function ReconocimientosView() {
@@ -50,7 +50,10 @@ export function ReconocimientosView() {
             Reconocimientos
           </h2>
           <p className="mt-1 text-lg font-extrabold text-[#F6C826] sm:text-2xl">
-            El trabajo detrás de cada distinción
+            {RECONOCIMIENTOS_TITULAR}
+          </p>
+          <p className="mt-2 max-w-2xl text-xs leading-relaxed text-slate-200 sm:text-sm">
+            {RECONOCIMIENTOS_INTRO}
           </p>
 
           <div className="relative mt-7 pl-9 sm:pl-11">
