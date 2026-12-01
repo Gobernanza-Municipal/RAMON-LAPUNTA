@@ -201,6 +201,37 @@
   }
 }
 
+/* Pulso sonar en pines georreferenciados de Leaflet */
+.coastal-leaflet-pin {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.leaflet-pin-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid #F5B800;
+  animation: oceanPulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+/* Tooltip de perímetros en Leaflet */
+.coastal-sector-tooltip {
+  background: rgba(4, 33, 60, 0.94) !important;
+  color: #FAF7F2 !important;
+  border: 1px solid rgba(245, 184, 0, 0.7) !important;
+  border-radius: 0.75rem !important;
+  padding: 6px 10px !important;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif !important;
+  font-size: 11px !important;
+  box-shadow: 0 10px 24px rgba(4, 33, 60, 0.45) !important;
+}
+
+.coastal-sector-tooltip::before {
+  border-top-color: rgba(4, 33, 60, 0.94) !important;
+}
+
 /* Mapa 3D MapLibre + Three.js del Geovisor */
 .coastal-map-canvas .maplibregl-ctrl-top-left {
   top: 10px;

@@ -21,7 +21,7 @@ export function buildBoundariesGeoJSON(boundaries = []) {
       properties: {
         id: entry?.id || `boundary-${idx}`,
         label: entry?.label || (idx === 0 ? 'Distrito de La Punta' : 'Poza de la Arenilla'),
-        color: entry?.color || (idx === 0 ? '#F5B800' : '#14B8C4')
+        color: entry?.color || '#F5B800'
       },
       geometry: {
         type: 'Polygon',
