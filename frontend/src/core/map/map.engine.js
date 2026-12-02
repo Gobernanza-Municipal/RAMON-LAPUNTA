@@ -19,6 +19,8 @@ export function createCoastalMap(
   let styleReady = false;
   let is3D = Boolean(initial3D);
   let showNames = true;
+  let showTopo = true;
+  let showLiving = true;
   let orbitRaf = null;
   let threeLayer = null;
   let lastOverlayArgs = null;
@@ -136,6 +138,8 @@ export function createCoastalMap(
       map.addLayer(threeLayer);
     }
     threeLayer.setNamesVisible(showNames);
+    threeLayer.setTopoVisible(showTopo);
+    threeLayer.setLivingVisible(showLiving);
     sync3DVisibility();
   };
 
@@ -239,12 +243,26 @@ export function createCoastalMap(
 
   const setTopoVisible = (vis) => {
     const next = Boolean(vis);
+    showTopo = next;
     if (next && !is3D) {
       is3D = true;
       sync3DVisibility();
       map.easeTo({ pitch: 56, bearing: -16, duration: 650 });
     }
     threeLayer?.setTopoVisible(next);
+    map.triggerRepaint();
+    return next;
+  };
+
+  const setLivingVisible = (vis) => {
+    const next = Boolean(vis);
+    showLiving = next;
+    if (next && !is3D) {
+      is3D = true;
+      sync3DVisibility();
+      map.easeTo({ pitch: 56, bearing: -16, duration: 650 });
+    }
+    threeLayer?.setLivingVisible(next);
     map.triggerRepaint();
     return next;
   };
@@ -306,6 +324,7 @@ export function createCoastalMap(
     setLayerMode,
     set3D,
     setTopoVisible,
+    setLivingVisible,
     toggleOrbit,
     stopOrbit,
     setNamesVisible,

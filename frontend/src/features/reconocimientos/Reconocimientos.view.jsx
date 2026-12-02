@@ -16,7 +16,7 @@ export function ReconocimientosView() {
       aria-labelledby="reconocimientos-title"
       className="below-fold-section relative overflow-hidden bg-[#03203A] py-12 text-white lg:py-16"
     >
-      {/* CAPA 1 (FONDO SEPARADO): Litoral costero de La Punta desenfocado a la izquierda fundiéndose con azul marino #03203A a la derecha */}
+      {/* CAPA 1 (FONDO SEPARADO): Litoral costero nítido de La Punta a la izquierda fundiéndose con azul marino #03203A a la derecha */}
       <div className="absolute inset-0">
         <img
           src="/img/reconocimientos-fondo-limpio.jpg"

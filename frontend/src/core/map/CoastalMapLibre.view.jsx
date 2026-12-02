@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Box,
   Building2,
+  Car,
   Check,
   Copy,
   Crosshair,
@@ -45,6 +46,7 @@ export function CoastalMapLibreView({
   const [layerMode, setLayerMode] = useState('roads');
   const [is3D, setIs3D] = useState(true);
   const [showTopo, setShowTopo] = useState(true);
+  const [showLiving, setShowLiving] = useState(true);
   const [isOrbiting, setIsOrbiting] = useState(false);
   const [showNames, setShowNames] = useState(true);
   const [showBoundaries, setShowBoundaries] = useState(true);
@@ -172,6 +174,14 @@ export function CoastalMapLibreView({
     if (next && !is3D) setIs3D(true);
   };
 
+  const handleToggleLiving = () => {
+    const inst = instanceRef.current;
+    if (!inst) return;
+    const next = inst.setLivingVisible(!showLiving);
+    setShowLiving(next);
+    if (next && !is3D) setIs3D(true);
+  };
+
   const handleToggleOrbit = () => {
     const inst = instanceRef.current;
     if (!inst) return;
@@ -296,7 +306,7 @@ export function CoastalMapLibreView({
           type="button"
           onClick={handleToggleTopo}
           aria-pressed={showTopo && is3D}
-          title="Mostrar u ocultar edificaciones y árboles 3D de TopoExport (glTF)"
+          title="Mostrar u ocultar casas, árboles, pistas y veredas 3D"
           className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold shadow-lg backdrop-blur-md transition ${
             showTopo && is3D
               ? 'border-[#14B8C4] bg-[#14B8C4] text-[#04213C]'
@@ -305,6 +315,21 @@ export function CoastalMapLibreView({
         >
           <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Edificios 3D</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={handleToggleLiving}
+          aria-pressed={showLiving && is3D}
+          title="Mostrar u ocultar vehículos en pistas, peatones en veredas, aves marinas y embarcaciones"
+          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold shadow-lg backdrop-blur-md transition ${
+            showLiving && is3D
+              ? 'border-[#14B8C4] bg-[#14B8C4] text-[#04213C]'
+              : 'border-white/25 bg-[#04213C]/90 text-white hover:bg-[#0D5E8C]'
+          }`}
+        >
+          <Car className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Vida 3D</span>
         </button>
 
         <button

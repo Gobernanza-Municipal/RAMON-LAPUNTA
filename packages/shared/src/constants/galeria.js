@@ -80,8 +80,8 @@ export const GALERIA_PHOTOS = [
     album: 'Prepararnos juntos',
     date: 'Marzo de 2026',
     location: 'Escuela Naval y Unión de Malecones, La Punta',
-    credit: 'INDECI y Marina de Guerra del Perú',
-    image: '/img/galeria-foto-7.jpg',
-    alt: 'Vecinos en jornada de prevención y muestra comunitaria en el malecón de La Punta'
+    credit: 'Municipalidad Distrital de La Punta · INDECI',
+    image: '/img/union-malecones/malecones-06.jpg',
+    alt: 'Atardecer en la Unión de Malecones y el Mirador Pardo junto a la Escuela Naval en La Punta'
   }
 ];

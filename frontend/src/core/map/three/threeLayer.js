@@ -4,11 +4,26 @@ import { MercatorCoordinate } from 'maplibre-gl';
 import { createCoastalPalette } from './parts.js';
 import { buildCoastalThreeItem } from './structures.js';
 import { createCoastalSkyEnvironment } from './textures.js';
+import { createCoastalLivingWorld } from './livingWorld.js';
+import {
+  TOPO_ORIGIN_LAT,
+  TOPO_ORIGIN_LNG,
+  createCoastalStreetscape
+} from './urbanNetwork.js';
 
 const MODEL_SCALE = 0.58;
-const TOPO_ORIGIN_LNG = -77.17068;
-const TOPO_ORIGIN_LAT = -12.07558;
+const TOPO_MODELS = [
+  { id: 'west', url: '/models/la-punta-topoexport.glb', offset: [0, 0, 0] },
+  {
+    id: 'east',
+    url: '/models/la-punta-topoexport-este.glb',
+    // Exact sub-centimeter alignment (388 matched buildings) relative to west model origin
+    offset: [259.496, 194.6, 0],
+    bounds: { minX: 259.496, maxX: 259.496 + 1258.3, minY: 194.6, maxY: 194.6 + 802.3 }
+  }
+];
 const HIDDEN_TOPO_PREFIXES = ['TPX_Ground', 'TPX_Waterways', 'TPX_Contours', 'TPX_Roads'];
+const DEDUP_GROUP_PREFIXES = ['TPX_Buildings', 'TPX_Trees', 'TPX_GreenAreas'];
 
 function isHiddenTopoNode(obj) {
   let cur = obj;
@@ -21,7 +36,69 @@ function isHiddenTopoNode(obj) {
   return false;
 }
 
-export function createCoastalThreeLayer(initialItems = [], { initialTopo = true } = {}) {
+function prepareTopoRoot(root) {
+  root.traverse((obj) => {
+    if (isHiddenTopoNode(obj)) {
+      obj.visible = false;
+      return;
+    }
+    if (obj.isMesh) {
+      obj.frustumCulled = false;
+      obj.castShadow = true;
+      obj.receiveShadow = true;
+      if (obj.material) {
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        mats.forEach((m) => {
+          m.side = THREE.DoubleSide;
+          if (typeof m.roughness === 'number') m.roughness = Math.max(0.55, m.roughness);
+        });
+      }
+    }
+  });
+
+  // Asentar cada casa, árbol y área verde al plano real del suelo (z = 0)
+  // para eliminar la flotación DEM (~4 m) y el desplazamiento de paralaje respecto a pistas y veredas.
+  const box = new THREE.Box3();
+  root.updateMatrixWorld(true);
+  root.children.forEach((group) => {
+    const isGreen = group.name?.startsWith('TPX_GreenAreas');
+    const isGroundedGroup =
+      group.name?.startsWith('TPX_Buildings') ||
+      group.name?.startsWith('TPX_Trees') ||
+      isGreen;
+    if (!isGroundedGroup) return;
+    group.children.forEach((item) => {
+      box.setFromObject(item);
+      if (box.isEmpty()) return;
+      const targetBaseZ = isGreen ? 0.04 : 0.0;
+      item.position.z += targetBaseZ - box.min.z;
+    });
+  });
+}
+
+function deduplicateWestOverlap(westRoot, eastBounds) {
+  const box = new THREE.Box3();
+  const center = new THREE.Vector3();
+  westRoot.updateMatrixWorld(true);
+  westRoot.children.forEach((group) => {
+    if (!DEDUP_GROUP_PREFIXES.some((p) => group.name?.startsWith(p))) return;
+    group.children.forEach((item) => {
+      box.setFromObject(item);
+      if (box.isEmpty()) return;
+      box.getCenter(center);
+      if (
+        center.x >= eastBounds.minX &&
+        center.x <= eastBounds.maxX &&
+        center.y >= eastBounds.minY &&
+        center.y <= eastBounds.maxY
+      ) {
+        item.visible = false;
+      }
+    });
+  });
+}
+
+export function createCoastalThreeLayer(initialItems = [], { initialTopo = true, initialLiving = true } = {}) {
   let mapRef = null;
   let renderer = null;
   let scene = null;
@@ -33,54 +110,59 @@ export function createCoastalThreeLayer(initialItems = [], { initialTopo = true 
   let topoGroup = null;
   let topoMatrix = null;
   let topoVisible = Boolean(initialTopo);
+  let livingWorld = null;
+  let livingVisible = Boolean(initialLiving);
   let lastW = 0;
   let lastH = 0;
   let namesVisible = true;
   const startMs = performance.now();
   const rotX = new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(1, 0, 0), Math.PI / 2);
 
-  const loadTopoModel = () => {
+  const loadTopoModels = () => {
     const loader = new GLTFLoader();
-    loader.load(
-      '/models/la-punta-topoexport.glb',
-      (gltf) => {
-        if (!scene) return;
-        const root = gltf.scene;
-        root.traverse((obj) => {
-          if (isHiddenTopoNode(obj)) {
-            obj.visible = false;
-            return;
-          }
-          if (obj.isMesh) {
-            obj.frustumCulled = false;
-            obj.castShadow = true;
-            obj.receiveShadow = true;
-            if (obj.material) {
-              const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-              mats.forEach((m) => {
-                m.side = THREE.DoubleSide;
-                if (typeof m.roughness === 'number') m.roughness = Math.max(0.55, m.roughness);
-              });
-            }
-          }
-        });
+    const m = MercatorCoordinate.fromLngLat([TOPO_ORIGIN_LNG, TOPO_ORIGIN_LAT], 0);
+    const s = m.meterInMercatorCoordinateUnits();
+    topoMatrix = new THREE.Matrix4()
+      .makeTranslation(m.x, m.y, m.z)
+      .scale(new THREE.Vector3(s, -s, s));
 
-        const m = MercatorCoordinate.fromLngLat([TOPO_ORIGIN_LNG, TOPO_ORIGIN_LAT], 0);
-        const s = m.meterInMercatorCoordinateUnits();
-        topoMatrix = new THREE.Matrix4()
-          .makeTranslation(m.x, m.y, m.z)
-          .scale(new THREE.Vector3(s, -s, s));
+    const container = new THREE.Group();
+    container.name = 'la-punta-topoexport-composite';
+    container.visible = false;
+    container.add(createCoastalStreetscape());
+    scene.add(container);
+    topoGroup = container;
 
-        root.visible = false;
-        scene.add(root);
-        topoGroup = root;
-        mapRef?.triggerRepaint();
-      },
-      undefined,
-      () => {
-        // Ignore if GLB fails to load
+    let westRoot = null;
+    let eastLoaded = false;
+    const eastConfig = TOPO_MODELS.find((cfg) => cfg.id === 'east');
+
+    const applyDedupIfReady = () => {
+      if (westRoot && eastLoaded && eastConfig?.bounds) {
+        deduplicateWestOverlap(westRoot, eastConfig.bounds);
       }
-    );
+    };
+
+    TOPO_MODELS.forEach((cfg) => {
+      loader.load(
+        cfg.url,
+        (gltf) => {
+          if (!scene || topoGroup !== container) return;
+          const root = gltf.scene;
+          prepareTopoRoot(root);
+          root.position.set(cfg.offset[0], cfg.offset[1], cfg.offset[2]);
+          container.add(root);
+          if (cfg.id === 'west') westRoot = root;
+          if (cfg.id === 'east') eastLoaded = true;
+          applyDedupIfReady();
+          mapRef?.triggerRepaint();
+        },
+        undefined,
+        () => {
+          // Ignore individual GLB failure so remaining sector still renders
+        }
+      );
+    });
   };
 
   const populate = (items) => {
@@ -163,7 +245,10 @@ export function createCoastalThreeLayer(initialItems = [], { initialTopo = true 
       scene.environment = createCoastalSkyEnvironment(renderer);
 
       populate(pendingItems);
-      loadTopoModel();
+      loadTopoModels();
+      livingWorld = createCoastalLivingWorld();
+      livingWorld.group.visible = false;
+      scene.add(livingWorld.group);
     },
 
     render(gl, options) {
@@ -188,14 +273,19 @@ export function createCoastalThreeLayer(initialItems = [], { initialTopo = true 
       const bounds = mapRef.getBounds();
       const pad = 0.02;
 
-      // 1. Render TopoExport glTF 3D buildings & trees of La Punta
-      if (topoGroup && topoMatrix && topoVisible) {
-        topoGroup.visible = true;
+      // 1. Render TopoExport glTF 3D (casas, árboles, pistas, veredas) + vehículos, peatones, aves y botes
+      const shouldRenderTopo = Boolean(topoGroup && topoVisible);
+      const shouldRenderLiving = Boolean(livingWorld && livingVisible);
+      if (topoMatrix && (shouldRenderTopo || shouldRenderLiving)) {
+        if (shouldRenderLiving) livingWorld.update(t);
+        if (shouldRenderTopo) topoGroup.visible = true;
+        if (shouldRenderLiving) livingWorld.group.visible = true;
         camera.projectionMatrix.copy(mapMat).multiply(topoMatrix);
         camera.matrixWorldInverse.identity();
         renderer.resetState();
         renderer.render(scene, camera);
-        topoGroup.visible = false;
+        if (shouldRenderTopo) topoGroup.visible = false;
+        if (shouldRenderLiving) livingWorld.group.visible = false;
       }
 
       // 2. Render each obra's custom 3D PBR structure + nameplate
@@ -213,7 +303,9 @@ export function createCoastalThreeLayer(initialItems = [], { initialTopo = true 
         it.group.visible = false;
       }
 
-      if (anims.length && mapRef.getZoom() >= 14.2) mapRef.triggerRepaint();
+      if ((shouldRenderLiving || anims.length) && mapRef.getZoom() >= 13.4) {
+        mapRef.triggerRepaint();
+      }
     },
 
     setItems: populate,
@@ -221,6 +313,11 @@ export function createCoastalThreeLayer(initialItems = [], { initialTopo = true 
       topoVisible = Boolean(vis);
       mapRef?.triggerRepaint();
       return topoVisible;
+    },
+    setLivingVisible(vis) {
+      livingVisible = Boolean(vis);
+      mapRef?.triggerRepaint();
+      return livingVisible;
     },
     setNamesVisible(vis) {
       namesVisible = Boolean(vis);
@@ -236,6 +333,7 @@ export function createCoastalThreeLayer(initialItems = [], { initialTopo = true 
       renderer = null;
       scene = null;
       topoGroup = null;
+      livingWorld = null;
       items3D = [];
       anims = [];
     }
